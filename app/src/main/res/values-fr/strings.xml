@@ -7,7 +7,7 @@
   <string name="a11y_add_trip">Ajouter un trajet</string>
   <string name="a11y_profile_disable_dark_mode">Désactiver le mode sombre</string>
   <string name="a11y_profile_enable_dark_mode">Activer le mode sombre</string>
-  <string name="a11y_start_adventure">Commencer l\'aventure</string>
+  <string name="a11y_start_trail">Commencer la piste</string>
 
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    - Action strings                                                                              -
@@ -16,8 +16,8 @@
   <string name="action_login">Se connecter</string>
   <string name="action_sign_up">S\'inscrire</string>
   <string name="action_verify_code">Verify code</string>
-  <string name="action_start_adventure">Commencer l\'aventure</string>
-  <string name="action_stop_adventure">Terminer l\'aventure</string>
+  <string name="action_start_trail">Commencer la piste</string>
+  <string name="action_stop_trail">Terminer la piste</string>
   <string name="action_upload_picture">Télécharger une image</string>
   <string name="action_save">Sauvegarder</string>
 
@@ -32,7 +32,7 @@
   <string name="dashboard_axis_label_tuesday">Mar</string>
   <string name="dashboard_axis_label_wednesday">Mer</string>
 
-  <string name="diary_adventures_empty">Votre liste d\'aventures est vide, les aventures enregistrées apparaîtront ici.</string>
+  <string name="diary_trails_empty">Votre liste de pistes est vide, les pistes enregistrées apparaîtront ici.</string>
 
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    - Authentication error messages                                                               -
@@ -77,9 +77,9 @@
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    - Label strings                                                                               -
    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-  <string name="label_adventure_date">Date</string>
-  <string name="label_adventure_note">Note</string>
-  <string name="label_adventure_title">Titre d\'aventure</string>
+  <string name="label_trail_date">Date</string>
+  <string name="label_trail_note">Note</string>
+  <string name="label_trail_title">Titre de piste</string>
   <string name="label_calories">Calories</string>
   <string name="label_distance">Distance</string>
   <string name="label_email">Email</string>
@@ -95,7 +95,7 @@
   <string name="login_label_you_have_account">Don\'t have an account?</string>
 
   <string name="map_a11y_show_devices_current_location">Afficher la localisation actuelle des appareils</string>
-  <string name="map_a11y_start_adventure">Commencer une aventure</string>
+  <string name="map_a11y_start_trail">Commencer une piste</string>
 
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    - Alert dialog strings                                                                        -
@@ -133,7 +133,7 @@
   <string name="title_add_photo">Ajouter une photo</string>
   <string name="title_dashboard">Tableau de bord</string>
   <string name="title_diary">Journal</string>
-  <string name="title_edit_adventure">Modifier l\'aventure</string>
+  <string name="title_edit_trail">Modifier la piste</string>
   <string name="title_login">Se connecter</string>
   <string name="title_map">Carte</string>
   <string name="title_profile">Profil</string>
@@ -151,4 +151,14 @@
   <string name="label_challenging">Défi</string>
   <string name="label_difficult">Difficile</string>
   <string name="label_extreme">Extrême</string>
+  <string name="a11y_navigate_back">Retour</string>
+  <string name="auth_portal_page_title">Bienvenue !</string>
+  <string name="auth_portal_page_description">Explorez et partagez vos pistes à vélo</string>
+  <string name="label_close">fermer</string>
+  <string name="tracking_active">Suivi…</string>
+  <string-array name="gender">
+    <item>@string/gender_male</item>
+    <item>@string/gender_female</item>
+    <item>@string/gender_other</item>
+  </string-array>
 </resources>

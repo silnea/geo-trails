@@ -22,48 +22,10 @@
  * SOFTWARE.
  */
 
-buildscript {
-  repositories {
-    google()
-    mavenCentral()
-  }
-
-  dependencies {
-    classpath(libs.android.gradlePlugin)
-    classpath(libs.kotlin.gradlePlugin)
-    classpath(libs.kotlin.serialization.gradlePlugin)
-    classpath(libs.hilt.gradlePlugin)
-    classpath(libs.apollo.gradlePlugin)
-    classpath(libs.dokka)
-    classpath(libs.androidx.navigation.gradlePlugin)
-    // NOTE: Do not place your application dependencies here; they belong
-    // in the individual module build.gradle files
-  }
-}
-
 plugins {
-//  id("com.osacky.doctor") version "0.8.1"
-//  id "com.github.ben-manes.versions" version "0.44.0"
-}
-
-allprojects {
-  repositories {
-    google()
-    mavenCentral()
-    maven {
-      url = uri("https://api.mapbox.com/downloads/v2/releases/maven")
-      authentication {
-        create<BasicAuthentication>("basic")
-      }
-      credentials {
-        username = "mapbox"
-        password = property("MAPBOX_DOWNLOAD_TOKEN") as String?
-      }
-    }
-    maven { url = uri("https://jitpack.io") }
-  }
-}
-
-task("clean") {
-  delete("${rootProject.buildDir}")
+  alias(libs.plugins.android.application) apply false
+  alias(libs.plugins.kotlin.compose) apply false
+  alias(libs.plugins.kotlin.serialization) apply false
+  alias(libs.plugins.dokka) apply false
+  alias(libs.plugins.google.ksp) apply false
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="profile_label_dark_mode">Dark mode</string>
+  <string name="profile_label_fitness_goal">Fitness goals</string>
+  <string name="profile_label_theme_mode">Theme</string>
+  <string name="profile_theme_mode_system">System default</string>
+  <string name="profile_theme_mode_light">Light</string>
+  <string name="profile_theme_mode_dark">Dark</string>
+  <string name="profile_theme_mode_dismiss">Close</string>
+</resources>

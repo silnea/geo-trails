@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geo-Trails — Design Direction</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #e8e8e8; padding: 40px; color: #1a1a1a; }
+  h1 { font-family: 'Plus Jakarta Sans', sans-serif; text-align: center; margin-bottom: 8px; font-size: 28px; font-weight: 700; }
+  .subtitle { text-align: center; color: #888; margin-bottom: 48px; font-size: 14px; }
+
+  /* Palette Section */
+  .palette { background: white; border-radius: 20px; padding: 40px; margin-bottom: 40px; }
+  .palette h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; margin-bottom: 4px; }
+  .palette p { color: #888; font-size: 13px; margin-bottom: 28px; }
+  .color-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 16px; }
+  .color-card { border-radius: 14px; padding: 14px; height: 100px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .color-card .name { font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+  .color-card .hex { font-size: 10px; opacity: 0.7; font-family: 'Inter', monospace; }
+  .light { color: white; }
+  .dark { color: #1a1a1a; }
+
+  /* Phone Mockups */
+  .phones { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+  .phone-wrapper { text-align: center; }
+  .phone-wrapper .label { font-size: 11px; color: #999; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .phone { width: 300px; height: 620px; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 40px rgba(0,0,0,0.12); }
+
+  /* Status bar */
+  .status { height: 50px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 6px; font-size: 12px; font-weight: 600; }
+
+  /* Screens */
+  .screen-content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* Bottom Nav */
+  .bottom-nav { height: 60px; display: flex; align-items: center; justify-content: space-around; padding: 0 16px; }
+  .bottom-nav .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; font-weight: 500; opacity: 0.4; }
+  .bottom-nav .tab.active { opacity: 1; }
+  .bottom-nav .tab .icon { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .bottom-nav .tab.active .pill { width: 52px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+
+  /* Utility */
+  .spacer { height: 16px; }
+  .spacer-sm { height: 8px; }
+</style>
+</head>
+<body>
+
+<h1>Geo-Trails</h1>
+<p class="subtitle">Design direction — calm, minimal, content-first</p>
+
+<!-- COLOR PALETTE -->
+<div class="palette">
+  <h2>Color Palette</h2>
+  <p>Neutral base with muted sage accent. Inspired by editorial fitness apps.</p>
+
+  <div style="font-size:11px; color:#999; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px;">Light Mode</div>
+  <div class="color-grid">
+    <div class="color-card light" style="background:#2C2C2C"><span class="name">Primary</span><span class="hex">#2C2C2C</span></div>
+    <div class="color-card dark" style="background:#E8E8E4"><span class="name">Primary Container</span><span class="hex">#E8E8E4</span></div>
+    <div class="color-card light" style="background:#7C8C6E"><span class="name">Accent (Sage)</span><span class="hex">#7C8C6E</span></div>
+    <div class="color-card dark" style="background:#E4EAD8"><span class="name">Accent Container</span><span class="hex">#E4EAD8</span></div>
+    <div class="color-card dark" style="background:#F6F5F1"><span class="name">Background</span><span class="hex">#F6F5F1</span></div>
+    <div class="color-card dark" style="background:#FFFFFF; border: 1px solid #eee"><span class="name">Surface</span><span class="hex">#FFFFFF</span></div>
+  </div>
+  <div class="color-grid">
+    <div class="color-card dark" style="background:#1A1A1A"><span class="name">On Background</span><span class="hex">#1A1A1A</span></div>
+    <div class="color-card dark" style="background:#6B6B6B"><span class="name">On Surface Variant</span><span class="hex">#6B6B6B</span></div>
+    <div class="color-card dark" style="background:#D4D4D0"><span class="name">Outline</span><span class="hex">#D4D4D0</span></div>
+    <div class="color-card light" style="background:#C4553A"><span class="name">Error</span><span class="hex">#C4553A</span></div>
+    <div class="color-card dark" style="background:#FDE8E1"><span class="name">Error Container</span><span class="hex">#FDE8E1</span></div>
+    <div class="color-card light" style="background:#3A7D44"><span class="name">Success</span><span class="hex">#3A7D44</span></div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div style="font-size:11px; color:#999; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px;">Dark Mode</div>
+  <div class="color-grid">
+    <div class="color-card dark" style="background:#E8E8E4"><span class="name">Primary</span><span class="hex">#E8E8E4</span></div>
+    <div class="color-card light" style="background:#3A3A38"><span class="name">Primary Container</span><span class="hex">#3A3A38</span></div>
+    <div class="color-card dark" style="background:#B0C4A0"><span class="name">Accent (Sage)</span><span class="hex">#B0C4A0</span></div>
+    <div class="color-card light" style="background:#3A4432"><span class="name">Accent Container</span><span class="hex">#3A4432</span></div>
+    <div class="color-card light" style="background:#131312"><span class="name">Background</span><span class="hex">#131312</span></div>
+    <div class="color-card light" style="background:#1E1E1C"><span class="name">Surface</span><span class="hex">#1E1E1C</span></div>
+  </div>
+  <div class="color-grid">
+    <div class="color-card dark" style="background:#E4E4E2"><span class="name">On Background</span><span class="hex">#E4E4E2</span></div>
+    <div class="color-card dark" style="background:#9A9A98"><span class="name">On Surface Variant</span><span class="hex">#9A9A98</span></div>
+    <div class="color-card light" style="background:#3A3A38"><span class="name">Outline</span><span class="hex">#3A3A38</span></div>
+    <div class="color-card dark" style="background:#E8735C"><span class="name">Error</span><span class="hex">#E8735C</span></div>
+    <div class="color-card light" style="background:#3D1F14"><span class="name">Error Container</span><span class="hex">#3D1F14</span></div>
+    <div class="color-card dark" style="background:#7BC47F"><span class="name">Success</span><span class="hex">#7BC47F</span></div>
+  </div>
+</div>
+
+<!-- PHONE MOCKUPS -->
+<div class="palette" style="background: #f0f0ec;">
+  <h2>Screen Previews</h2>
+  <p>Light and dark mode mockups showing the design language in context.</p>
+
+  <div class="phones">
+
+    <!-- LIGHT: Dashboard -->
+    <div class="phone-wrapper">
+      <div class="label">Dashboard — Light</div>
+      <div class="phone" style="background:#F6F5F1;">
+        <div class="status" style="color:#1A1A1A;">
+          <span>9:41</span>
+          <span style="font-size:10px;">&#9679;&#9679;&#9679;</span>
+        </div>
+        <div class="screen-content" style="padding: 0 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <div>
+              <div style="font-size:12px; color:#6B6B6B;">Good morning</div>
+              <div style="font-family:'Plus Jakarta Sans'; font-size:22px; font-weight:700; color:#1A1A1A;">Eric</div>
+            </div>
+            <div style="width:38px; height:38px; border-radius:50%; background:#E8E8E4; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:#2C2C2C;">EA</div>
+          </div>
+
+          <!-- Weekly Chart placeholder -->
+          <div style="background:white; border-radius:16px; padding:16px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <span style="font-size:13px; font-weight:600; color:#1A1A1A;">This Week</span>
+              <span style="font-size:11px; color:#6B6B6B;">24.8 km</span>
+            </div>
+            <div style="display:flex; align-items:flex-end; gap:8px; height:60px;">
+              <div style="flex:1; background:#E4EAD8; border-radius:4px; height:30%;"></div>
+              <div style="flex:1; background:#E4EAD8; border-radius:4px; height:55%;"></div>
+              <div style="flex:1; background:#E4EAD8; border-radius:4px; height:40%;"></div>
+              <div style="flex:1; background:#7C8C6E; border-radius:4px; height:80%;"></div>
+              <div style="flex:1; background:#E8E8E4; border-radius:4px; height:15%;"></div>
+              <div style="flex:1; background:#E8E8E4; border-radius:4px; height:0%;"></div>
+              <div style="flex:1; background:#E8E8E4; border-radius:4px; height:0%;"></div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <span style="flex:1; text-align:center; font-size:9px; color:#999;">M</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#999;">T</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#999;">W</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#1A1A1A; font-weight:600;">T</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#999;">F</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#999;">S</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#999;">S</span>
+            </div>
+          </div>
+
+          <!-- Stat Cards -->
+          <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <div style="flex:1; background:white; border-radius:16px; padding:14px;">
+              <div style="font-size:11px; color:#6B6B6B; margin-bottom:6px;">Distance</div>
+              <div style="font-family:'Plus Jakarta Sans'; font-size:26px; font-weight:700; color:#1A1A1A;">4.2<span style="font-size:13px; font-weight:500; color:#6B6B6B;"> km</span></div>
+            </div>
+            <div style="flex:1; background:white; border-radius:16px; padding:14px;">
+              <div style="font-size:11px; color:#6B6B6B; margin-bottom:6px;">Active Time</div>
+              <div style="font-family:'Plus Jakarta Sans'; font-size:26px; font-weight:700; color:#1A1A1A;">1:24</div>
+            </div>
+          </div>
+
+          <!-- Daily Goals -->
+          <div style="background:white; border-radius:16px; padding:14px;">
+            <div style="font-size:13px; font-weight:600; color:#1A1A1A; margin-bottom:12px;">Daily Goals</div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <div style="width:36px; height:36px; border-radius:50%; border:3px solid #7C8C6E; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#7C8C6E; position:relative; background: conic-gradient(#7C8C6E 65%, #E4EAD8 65%);">
+                <div style="width:28px; height:28px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center;">65%</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px; font-weight:500; color:#1A1A1A;">Calories</div>
+                <div style="font-size:11px; color:#6B6B6B;">650 / 1000 kcal</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#2C2C2C; position:relative; background: conic-gradient(#2C2C2C 40%, #E8E8E4 40%);">
+                <div style="width:28px; height:28px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center;">40%</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px; font-weight:500; color:#1A1A1A;">Distance</div>
+                <div style="font-size:11px; color:#6B6B6B;">4.0 / 10 km</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav" style="background:white; border-top: 1px solid #E8E8E4;">
+          <div class="tab active">
+            <div class="pill" style="background:#E4EAD8; color:#3A4432; font-size:13px;">&#9632;</div>
+            <span style="color:#1A1A1A;">Home</span>
+          </div>
+          <div class="tab"><div class="icon">&#9673;</div><span>Explore</span></div>
+          <div class="tab"><div class="icon" style="background:#2C2C2C; color:white; width:40px; height:40px; border-radius:12px; font-size:18px; margin-top:-8px;">+</div></div>
+          <div class="tab"><div class="icon">&#9776;</div><span>Activity</span></div>
+          <div class="tab"><div class="icon">&#9679;</div><span>Profile</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK: Dashboard -->
+    <div class="phone-wrapper">
+      <div class="label">Dashboard — Dark</div>
+      <div class="phone" style="background:#131312;">
+        <div class="status" style="color:#E4E4E2;">
+          <span>9:41</span>
+          <span style="font-size:10px;">&#9679;&#9679;&#9679;</span>
+        </div>
+        <div class="screen-content" style="padding: 0 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <div>
+              <div style="font-size:12px; color:#9A9A98;">Good morning</div>
+              <div style="font-family:'Plus Jakarta Sans'; font-size:22px; font-weight:700; color:#E4E4E2;">Eric</div>
+            </div>
+            <div style="width:38px; height:38px; border-radius:50%; background:#3A3A38; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:#E8E8E4;">EA</div>
+          </div>
+
+          <div style="background:#1E1E1C; border-radius:16px; padding:16px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <span style="font-size:13px; font-weight:600; color:#E4E4E2;">This Week</span>
+              <span style="font-size:11px; color:#9A9A98;">24.8 km</span>
+            </div>
+            <div style="display:flex; align-items:flex-end; gap:8px; height:60px;">
+              <div style="flex:1; background:#3A4432; border-radius:4px; height:30%;"></div>
+              <div style="flex:1; background:#3A4432; border-radius:4px; height:55%;"></div>
+              <div style="flex:1; background:#3A4432; border-radius:4px; height:40%;"></div>
+              <div style="flex:1; background:#B0C4A0; border-radius:4px; height:80%;"></div>
+              <div style="flex:1; background:#2A2A28; border-radius:4px; height:15%;"></div>
+              <div style="flex:1; background:#2A2A28; border-radius:4px; height:0%;"></div>
+              <div style="flex:1; background:#2A2A28; border-radius:4px; height:0%;"></div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <span style="flex:1; text-align:center; font-size:9px; color:#666;">M</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#666;">T</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#666;">W</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#E4E4E2; font-weight:600;">T</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#666;">F</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#666;">S</span>
+              <span style="flex:1; text-align:center; font-size:9px; color:#666;">S</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <div style="flex:1; background:#1E1E1C; border-radius:16px; padding:14px;">
+              <div style="font-size:11px; color:#9A9A98; margin-bottom:6px;">Distance</div>
+              <div style="font-family:'Plus Jakarta Sans'; font-size:26px; font-weight:700; color:#E4E4E2;">4.2<span style="font-size:13px; font-weight:500; color:#9A9A98;"> km</span></div>
+            </div>
+            <div style="flex:1; background:#1E1E1C; border-radius:16px; padding:14px;">
+              <div style="font-size:11px; color:#9A9A98; margin-bottom:6px;">Active Time</div>
+              <div style="font-family:'Plus Jakarta Sans'; font-size:26px; font-weight:700; color:#E4E4E2;">1:24</div>
+            </div>
+          </div>
+
+          <div style="background:#1E1E1C; border-radius:16px; padding:14px;">
+            <div style="font-size:13px; font-weight:600; color:#E4E4E2; margin-bottom:12px;">Daily Goals</div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <div style="width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#B0C4A0; background: conic-gradient(#B0C4A0 65%, #3A4432 65%);">
+                <div style="width:28px; height:28px; border-radius:50%; background:#1E1E1C; display:flex; align-items:center; justify-content:center;">65%</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px; font-weight:500; color:#E4E4E2;">Calories</div>
+                <div style="font-size:11px; color:#9A9A98;">650 / 1000 kcal</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#E8E8E4; background: conic-gradient(#E8E8E4 40%, #3A3A38 40%);">
+                <div style="width:28px; height:28px; border-radius:50%; background:#1E1E1C; display:flex; align-items:center; justify-content:center;">40%</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:12px; font-weight:500; color:#E4E4E2;">Distance</div>
+                <div style="font-size:11px; color:#9A9A98;">4.0 / 10 km</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav" style="background:#1E1E1C; border-top: 1px solid #2A2A28;">
+          <div class="tab active">
+            <div class="pill" style="background:#3A4432; color:#B0C4A0; font-size:13px;">&#9632;</div>
+            <span style="color:#E4E4E2;">Home</span>
+          </div>
+          <div class="tab" style="color:#666;"><div class="icon">&#9673;</div><span>Explore</span></div>
+          <div class="tab"><div class="icon" style="background:#E8E8E4; color:#131312; width:40px; height:40px; border-radius:12px; font-size:18px; margin-top:-8px;">+</div></div>
+          <div class="tab" style="color:#666;"><div class="icon">&#9776;</div><span>Activity</span></div>
+          <div class="tab" style="color:#666;"><div class="icon">&#9679;</div><span>Profile</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIGHT: Login -->
+    <div class="phone-wrapper">
+      <div class="label">Login — Light</div>
+      <div class="phone" style="background:#F6F5F1;">
+        <div class="status" style="color:#1A1A1A;">
+          <span>9:41</span>
+          <span style="font-size:10px;">&#9679;&#9679;&#9679;</span>
+        </div>
+        <div class="screen-content" style="padding: 0 24px; justify-content: center;">
+          <div style="margin-bottom:32px;">
+            <div style="font-family:'Plus Jakarta Sans'; font-size:28px; font-weight:700; color:#1A1A1A; margin-bottom:8px;">Welcome back</div>
+            <div style="font-size:14px; color:#6B6B6B; line-height:1.4;">Sign in to continue your adventures</div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:11px; font-weight:500; color:#6B6B6B; margin-bottom:6px;">Email</div>
+            <div style="background:white; border:1.5px solid #D4D4D0; border-radius:12px; padding:14px 16px; font-size:14px; color:#999;">eric@example.com</div>
+          </div>
+
+          <div style="margin-bottom:8px;">
+            <div style="font-size:11px; font-weight:500; color:#6B6B6B; margin-bottom:6px;">Password</div>
+            <div style="background:white; border:1.5px solid #D4D4D0; border-radius:12px; padding:14px 16px; font-size:14px; color:#999;">&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;</div>
+          </div>
+
+          <div style="text-align:right; margin-bottom:24px;">
+            <span style="font-size:12px; color:#7C8C6E; font-weight:500;">Forgot password?</span>
+          </div>
+
+          <div style="background:#2C2C2C; color:white; border-radius:14px; padding:16px; text-align:center; font-size:15px; font-weight:600; margin-bottom:16px;">Sign in</div>
+
+          <div style="text-align:center; font-size:13px; color:#6B6B6B;">
+            Don't have an account? <span style="color:#2C2C2C; font-weight:600;">Sign up</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIGHT: Profile -->
+    <div class="phone-wrapper">
+      <div class="label">Profile — Light</div>
+      <div class="phone" style="background:#F6F5F1;">
+        <div class="status" style="color:#1A1A1A;">
+          <span>9:41</span>
+          <span style="font-size:10px;">&#9679;&#9679;&#9679;</span>
+        </div>
+        <div class="screen-content" style="padding: 0 20px;">
+          <div style="font-family:'Plus Jakarta Sans'; font-size:22px; font-weight:700; color:#1A1A1A; margin-bottom:20px;">Profile</div>
+
+          <!-- Avatar + name -->
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+            <div style="width:56px; height:56px; border-radius:50%; background:#E4EAD8; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans'; font-size:20px; font-weight:700; color:#3A4432;">EA</div>
+            <div>
+              <div style="font-size:16px; font-weight:600; color:#1A1A1A;">Eric Afenyo</div>
+              <div style="font-size:12px; color:#6B6B6B;">eric@example.com</div>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div style="display:flex; gap:8px; margin-bottom:20px;">
+            <div style="flex:1; background:white; border-radius:14px; padding:12px; text-align:center;">
+              <div style="font-family:'Plus Jakarta Sans'; font-size:20px; font-weight:700; color:#1A1A1A;">148</div>
+              <div style="font-size:10px; color:#6B6B6B;">km total</div>
+            </div>
+            <div style="flex:1; background:white; border-radius:14px; padding:12px; text-align:center;">
+              <div style="font-family:'Plus Jakarta Sans'; font-size:20px; font-weight:700; color:#1A1A1A;">23</div>
+              <div style="font-size:10px; color:#6B6B6B;">trails</div>
+            </div>
+            <div style="flex:1; background:white; border-radius:14px; padding:12px; text-align:center;">
+              <div style="font-family:'Plus Jakarta Sans'; font-size:20px; font-weight:700; color:#1A1A1A;">42h</div>
+              <div style="font-size:10px; color:#6B6B6B;">active</div>
+            </div>
+          </div>
+
+          <!-- Settings sections -->
+          <div style="background:white; border-radius:14px; padding:4px 0; margin-bottom:12px;">
+            <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #F0F0EC;">
+              <span style="font-size:14px; color:#1A1A1A;">Fitness Goals</span>
+              <span style="font-size:12px; color:#6B6B6B;">&#8250;</span>
+            </div>
+            <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #F0F0EC;">
+              <span style="font-size:14px; color:#1A1A1A;">Appearance</span>
+              <span style="font-size:12px; color:#6B6B6B;">&#8250;</span>
+            </div>
+            <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:#1A1A1A;">Notifications</span>
+              <span style="font-size:12px; color:#6B6B6B;">&#8250;</span>
+            </div>
+          </div>
+
+          <div style="background:white; border-radius:14px; padding:4px 0;">
+            <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:#C4553A; font-weight:500;">Sign out</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav" style="background:white; border-top: 1px solid #E8E8E4;">
+          <div class="tab"><div class="icon">&#9632;</div><span>Home</span></div>
+          <div class="tab"><div class="icon">&#9673;</div><span>Explore</span></div>
+          <div class="tab"><div class="icon" style="background:#2C2C2C; color:white; width:40px; height:40px; border-radius:12px; font-size:18px; margin-top:-8px;">+</div></div>
+          <div class="tab"><div class="icon">&#9776;</div><span>Activity</span></div>
+          <div class="tab active">
+            <div class="pill" style="background:#E4EAD8; color:#3A4432; font-size:13px;">&#9679;</div>
+            <span style="color:#1A1A1A;">Profile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Typography -->
+<div class="palette">
+  <h2>Typography</h2>
+  <p>Plus Jakarta Sans for headings, Inter for body and stats.</p>
+  <div style="margin-top:20px;">
+    <div style="font-family:'Plus Jakarta Sans'; font-size:48px; font-weight:700; color:#1A1A1A; margin-bottom:4px;">12.4 km</div>
+    <div style="font-size:12px; color:#999; margin-bottom:24px;">Display — Plus Jakarta Sans 700, 48sp</div>
+
+    <div style="font-family:'Plus Jakarta Sans'; font-size:24px; font-weight:700; color:#1A1A1A; margin-bottom:4px;">This Week</div>
+    <div style="font-size:12px; color:#999; margin-bottom:24px;">Headline — Plus Jakarta Sans 700, 24sp</div>
+
+    <div style="font-family:'Plus Jakarta Sans'; font-size:16px; font-weight:600; color:#1A1A1A; margin-bottom:4px;">Daily Goals</div>
+    <div style="font-size:12px; color:#999; margin-bottom:24px;">Title — Plus Jakarta Sans 600, 16sp</div>
+
+    <div style="font-family:'Inter'; font-size:14px; font-weight:400; color:#1A1A1A; margin-bottom:4px;">Sign in to continue your adventures</div>
+    <div style="font-size:12px; color:#999; margin-bottom:24px;">Body — Inter 400, 14sp</div>
+
+    <div style="font-family:'Inter'; font-size:11px; font-weight:500; color:#6B6B6B; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.5px;">DISTANCE</div>
+    <div style="font-size:12px; color:#999;">Label — Inter 500, 11sp</div>
+  </div>
+</div>
+
+</body>
+</html>

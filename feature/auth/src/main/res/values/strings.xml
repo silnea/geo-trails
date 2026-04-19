@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="auth_portal_page_title">Welcome!</string>
+  <string name="auth_portal_page_description">Explore and share your bike trails</string>
+  <string name="action_login">Sign in</string>
+  <string name="action_sign_up">Sign up</string>
+  <string name="msg_no_connection_title">No connection</string>
+  <string name="msg_no_connection_message">You are offline. Please connect to the Internet</string>
+  <string name="label_oops">Oops!</string>
+  <string name="error_wrong_login_credentials">Wrong email or password</string>
+  <string name="title_login">Login</string>
+  <string name="input_hint_email">E-mail</string>
+  <string name="input_hint_password">Password</string>
+  <string name="input_error_field_required">Field is required</string>
+  <string name="input_error_invalid_email">Email is invalid</string>
+</resources>

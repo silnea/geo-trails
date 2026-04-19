@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="label_close">close</string>
+  <string name="label_easy">Easy</string>
+  <string name="label_moderate">Moderate</string>
+  <string name="label_challenging">Challenging</string>
+  <string name="label_difficult">Difficult</string>
+  <string name="label_extreme">Extreme</string>
+</resources>

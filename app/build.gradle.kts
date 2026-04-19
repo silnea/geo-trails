@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.ApplicationExtension
+
 /*
  * The MIT License (MIT)
  *
@@ -24,23 +26,20 @@
 
 
 plugins {
-  id("com.android.application")
-  id("kotlin-android")
-  id("kotlin-kapt")
-  id("kotlinx-serialization")
-  id("dagger.hilt.android.plugin")
-  id("androidx.navigation.safeargs")
+  alias(libs.plugins.android.application)
+  alias(libs.plugins.kotlin.compose)
+  alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-  namespace = "com.ericafenyo.bikediary"
+extensions.configure<ApplicationExtension> {
+  namespace = "com.ericafenyo.geotrails"
 
   compileSdk = libs.versions.compileSdk.get().toInt()
 
   defaultConfig {
-    applicationId = "com.ericafenyo.bikediary"
+    applicationId = "com.ericafenyo.geotrails"
     minSdk = libs.versions.minSdk.get().toInt()
-    targetSdk = 34
+    targetSdk = 36
     versionName = findProperty("VERSION_NAME").toString()
     versionCode = 1
 
@@ -53,11 +52,6 @@ android {
     buildConfigField("String", "SENTRY_DSN", "\"${findProperty("SENTRY_DSN")}\"")
     buildConfigField("String", "MAPBOX_PUBLIC_TOKEN", "\"${findProperty("MAPBOX_PUBLIC_TOKEN")}\"")
   }
-
-//  lintOptions {
-//    checkReleaseBuilds(false)
-//    checkDependencies = true
-//  }
 
   buildTypes {
     release {
@@ -74,67 +68,70 @@ android {
     targetCompatibility = JavaVersion.VERSION_17
   }
 
-  kotlin {
-    jvmToolchain(17)
-  }
-
-  kotlinOptions {
-    freeCompilerArgs = freeCompilerArgs.toMutableList().apply {
-      add("-Xopt-in=kotlin.RequiresOptIn")
-      add("-Xopt-in=androidx.compose.material3.ExperimentalMaterial3Api")
-    }.toList()
-  }
-
   buildFeatures {
-    dataBinding = true
     compose = true
     buildConfig = true
   }
 
-  composeOptions {
-    kotlinCompilerExtensionVersion = libs.versions.compose.compiler.get()
+}
+
+
+kotlin {
+  compilerOptions {
+    optIn.addAll(
+      "androidx.compose.material3.ExperimentalMaterial3Api",
+      "androidx.compose.foundation.ExperimentalFoundationApi",
+      "kotlinx.coroutines.ExperimentalCoroutinesApi",
+      "-XXLanguage:+PropertyParamAnnotationDefaultTargetMode",
+    )
   }
 }
 
 dependencies {
+  implementation(projects.database)
   implementation(projects.domain)
-  implementation(projects.logger)
-  implementation(projects.model)
-  implementation(projects.shared)
-  implementation(projects.tracker)
-  implementation(projects.libs.storage)
-  implementation(projects.libs.icons)
-  implementation(projects.libs.pager)
+  implementation(projects.core.logger)
+  implementation(projects.core.model)
+  implementation(projects.network)
+  implementation(projects.data.trails)
+  implementation(projects.data.auth)
+  implementation(projects.data.settings)
+  implementation(projects.data.user)
+  implementation(projects.data.photo)
+  implementation(projects.data.tracking)
+  implementation(projects.core.common)
+  implementation(projects.feature.tracking)
+  implementation(projects.feature.dashboard)
+  implementation(projects.feature.trails)
+  implementation(projects.feature.auth)
+  implementation(projects.feature.profile)
+  implementation(projects.feature.explore)
+  implementation(projects.feature.diary)
+  implementation(projects.feature.photo)
+  implementation(projects.core.datastore)
+  implementation(projects.core.ui)
 
   testImplementation(libs.junit)
-  androidTestImplementation(libs.androidx.junitExt)
+  androidTestImplementation(libs.androidx.test.extJunit)
   androidTestImplementation(libs.androidx.espresso)
 
-  implementation(libs.androidChart)
-
   implementation(libs.androidx.activity)
-  implementation(libs.androidx.appcompat)
   implementation(libs.androidx.constraintlayout)
   implementation(libs.androidx.core)
-  implementation(libs.androidx.fragment)
   implementation(libs.androidx.lifecycle.livedata)
   implementation(libs.androidx.lifecycle.runtime)
   implementation(libs.androidx.material)
-  implementation(libs.androidx.navigation.fragment)
-  implementation(libs.androidx.navigation.ui)
   implementation(libs.androidx.preference)
   implementation(libs.androidx.room.runtime)
   implementation(libs.androidx.securityCrypto)
-  implementation(libs.androidx.work.hilt)
   implementation(libs.androidx.work.runtime)
-  kapt(libs.androidx.work.hiltCompiler)
-
 
   implementation(libs.compose.activity)
   implementation(libs.compose.coil)
   implementation(libs.compose.constraintlayout)
   implementation(libs.compose.material)
   implementation(libs.androidx.compose.navigation)
+  implementation(libs.compose.tooling.preview)
   debugImplementation(libs.compose.tooling.ui)
 
   implementation(libs.databinding)
@@ -145,15 +142,13 @@ dependencies {
 
   implementation(libs.google.gms.location)
 
-  implementation(libs.hilt.android)
-  kapt(libs.hilt.compiler)
-
   implementation(libs.kotlin.serialization.json)
   implementation(libs.kotlin.stdlib)
 
   implementation(libs.lottie)
 
-  implementation(libs.mapbox.android)
+  implementation(libs.maplibre.android)
+
 
   implementation(libs.materialratingbar)
 
@@ -161,25 +156,16 @@ dependencies {
 
   implementation(libs.sentry.android.timber)
 
-  implementation(libs.threetenabp)
-
   implementation(libs.timber)
-
-  implementation(libs.timber)
-
-  implementation(libs.google.gms.location)
 
 //   debugImplementation(libs.leakCanary)
 
   implementation(libs.compose.viewmodel)
 
-  implementation(libs.compose.hilt)
 
-//  implementation(libs.accompanist.pager)
-  implementation(libs.arrow.core)
-  implementation(libs.arrow.fx)
+  implementation(platform(libs.koin.bom))
+  implementation(libs.koin.android)
+  implementation(libs.koin.compose)
+  implementation(libs.koin.compose.viewmodel)
 }
 
-hilt {
-  enableAggregatingTask = true
-}

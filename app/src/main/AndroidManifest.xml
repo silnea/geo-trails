@@ -25,9 +25,6 @@
         android:name="io.sentry.auto-init"
         android:value="false" />
 
-    <activity android:name=".ui.authentication.AuthenticationActivity" />
-    <activity android:name=".ui.screens.diary.EditAdventureActivity" />
-    <activity android:name=".SettingsActivity" />
     <activity
         android:name=".ui.MainActivity"
         android:exported="true"
@@ -38,7 +35,6 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
-    <activity android:name=".ui.screens.map.TrackingActivity" />
 
     <meta-data
         android:name="preloaded_fonts"
@@ -52,20 +48,6 @@
       </intent-filter>
     </receiver>
 
-    <service
-        android:name=".util.DraftAdventureJobIntentService"
-        android:permission="android.permission.BIND_JOB_SERVICE" />
-
-    <provider
-        android:name="androidx.startup.InitializationProvider"
-        android:authorities="${applicationId}.androidx-startup"
-        android:exported="false"
-        tools:node="merge">
-      <meta-data
-          android:name="androidx.work.WorkManagerInitializer"
-          android:value="androidx.startup"
-          tools:node="remove" />
-    </provider>
 
     <provider
         android:name="androidx.core.content.FileProvider"

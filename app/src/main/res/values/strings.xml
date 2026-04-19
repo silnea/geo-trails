@@ -31,7 +31,7 @@
   <string name="a11y_add_trip">Add trip</string>
   <string name="a11y_profile_disable_dark_mode">Disable mode</string>
   <string name="a11y_profile_enable_dark_mode">Enable dark mode</string>
-  <string name="a11y_start_adventure">Start recording adventure</string>
+  <string name="a11y_start_trail">Start recording trail</string>
 
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    - Action strings                                                                              -
@@ -40,8 +40,8 @@
   <string name="action_login">Sign in</string>
   <string name="action_verify_code">Verify code</string>
   <string name="action_sign_up">Sign up</string>
-  <string name="action_start_adventure">Start adventure</string>
-  <string name="action_stop_adventure">End adventure</string>
+  <string name="action_start_trail">Start trail</string>
+  <string name="action_stop_trail">End trail</string>
   <string name="action_upload_picture">Upload picture</string>
   <string name="action_save">Save</string>
 
@@ -56,7 +56,7 @@
   <string name="dashboard_axis_label_saturday">Sat</string>
   <string name="dashboard_axis_label_sunday">Sun</string>
 
-  <string name="diary_adventures_empty">Your adventure list is empty, recorded adventures will appear here.</string>
+  <string name="diary_trails_empty">Your trail list is empty, recorded trails will appear here.</string>
 
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    - Authentication error messages                                                               -
@@ -109,9 +109,9 @@
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    - Label strings                                                                               -
    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-  <string name="label_adventure_date">Date</string>
-  <string name="label_adventure_note">Note</string>
-  <string name="label_adventure_title">Adventure title</string>
+  <string name="label_trail_date">Date</string>
+  <string name="label_trail_note">Note</string>
+  <string name="label_trail_title">Trail title</string>
   <string name="label_calories">Calories</string>
   <string name="label_email">Email</string>
   <string name="label_caption">Caption</string>
@@ -127,7 +127,7 @@
   <string name="login_label_you_have_account">Don\'t have an account?</string>
 
   <string name="map_a11y_show_devices_current_location">Show devices current location</string>
-  <string name="map_a11y_start_adventure">Start an adventure</string>
+  <string name="map_a11y_start_trail">Start a trail</string>
 
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
    - Alert dialog strings                                                                        -
@@ -165,7 +165,7 @@
   <string name="title_add_photo">Add Photo</string>
   <string name="title_dashboard">Dashboard</string>
   <string name="title_diary">Diary</string>
-  <string name="title_edit_adventure">Edit adventure</string>
+  <string name="title_edit_trail">Edit trail</string>
   <string name="title_login">Login</string>
   <string name="title_map">Map</string>
   <string name="title_profile">Profile</string>
@@ -180,7 +180,7 @@
   <string name="enter_sent_verification_code">Enter the verification code sent to: <b>%s</b> </string>
   <string name="a11y_navigate_back">Navigate back</string>
   <string name="auth_portal_page_title">Welcome!</string>
-  <string name="auth_portal_page_description">Explore and share your bike adventures</string>
+  <string name="auth_portal_page_description">Explore and share your bike trails</string>
   <string name="label_close">close</string>
   <string name="tracking_active">Tracking…</string>
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="synchronization_notification_title">Synchronisation en cours</string>
+  <string name="synchronization_notification_channel_name">Synchronisation</string>
+  <string name="synchronization_notification_channel_description">Tâches en arrière-plan pour la synchronisation</string>
+</resources>

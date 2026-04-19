@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.LibraryExtension
+
 /*
  * The MIT License (MIT)
  *
@@ -23,13 +25,11 @@
  */
 
 plugins {
-  id("com.android.library")
-  id("kotlin-android")
-  id("kotlin-kapt")
+  alias(libs.plugins.android.library)
 }
 
-android {
-  namespace = "com.ericafenyo.bikediary.domain"
+extensions.configure<LibraryExtension> {
+  namespace = "com.ericafenyo.geotrails.domain"
 
   compileSdk = libs.versions.compileSdk.get().toInt()
 
@@ -41,20 +41,21 @@ android {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
   }
-
-  kotlin {
-//    jvmToolchain(11)
-  }
 }
 
 dependencies {
-  implementation(projects.logger)
-  implementation(projects.model)
-  implementation(projects.repositories)
-  implementation(projects.shared)
+  implementation(projects.core.logger)
+  implementation(projects.core.model)
+  implementation(projects.data.trails)
+  implementation(projects.data.auth)
+  implementation(projects.data.settings)
+  implementation(projects.data.user)
+  implementation(projects.data.photo)
+  // data.tracking removed — TripRepository interface moved to :domain (M-7)
+  implementation(projects.core.common)
 
-  implementation(libs.hilt.android)
-  kapt(libs.hilt.compiler)
+  implementation(platform(libs.koin.bom))
+  implementation(libs.koin.android)
 
   implementation(libs.kotlin.coroutines.core)
   implementation(libs.kotlin.stdlib)

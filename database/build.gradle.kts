@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.LibraryExtension
+
 /*
  * The MIT License (MIT)
  *
@@ -23,13 +25,12 @@
  */
 
 plugins {
-  id("com.android.library")
-  id("kotlin-android")
-  id("kotlin-kapt")
+  alias(libs.plugins.android.library)
+  alias(libs.plugins.google.ksp)
 }
 
-android {
-  namespace = "com.ericafenyo.bikediary.database"
+extensions.configure<LibraryExtension> {
+  namespace = "com.ericafenyo.geotrails.database"
 
   compileSdk = libs.versions.compileSdk.get().toInt()
 
@@ -41,38 +42,30 @@ android {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
   }
-
-  kotlin {
-//    jvmToolchain(11)
-  }
 }
 
 dependencies {
-  implementation(projects.model)
-  implementation(projects.libs.serialization)
+  implementation(projects.core.common)
+  implementation(projects.core.model)
+  implementation(projects.core.serialization)
 
   implementation(libs.androidx.room.ktx)
-  api(libs.androidx.room.runtime)
-  kapt(libs.androidx.room.compiler)
+  implementation(libs.androidx.room.runtime)
+  ksp(libs.androidx.room.compiler)
 
-  implementation(libs.hilt.android)
-  kapt(libs.hilt.compiler)
+  implementation(platform(libs.koin.bom))
+  implementation(libs.koin.android)
 
   // For Robolectric tests
   testImplementation(libs.robolectric)
   testImplementation(libs.androidx.test.core)
-//  testImplementation(libs.androidx.test.junit)
+  testImplementation(libs.androidx.test.extJunit)
   testImplementation(libs.androidx.archCoreTesting)
 
   // Test Assertion
   testImplementation(libs.truth)
 
-  // Use dagger hilt in tests
-  testImplementation(libs.hilt.testing)
-  kaptTest(libs.hilt.compiler)
-
   testImplementation(libs.kotlin.coroutines.test)
 
   testImplementation(libs.androidx.room.testing)
-  kaptTest(libs.androidx.room.compiler)
 }

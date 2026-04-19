@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.LibraryExtension
+
 /*
  * The MIT License (MIT)
  *
@@ -23,14 +25,11 @@
  */
 
 plugins {
-  id("com.android.library")
-  id("kotlin-android")
-  id("kotlin-kapt")
-  id("kotlinx-serialization")
-  id("com.apollographql.apollo3")
+  alias(libs.plugins.android.library)
+  alias(libs.plugins.kotlin.serialization)
 }
 
-android {
+extensions.configure<LibraryExtension> {
   compileSdk = libs.versions.compileSdk.get().toInt()
 
   defaultConfig {
@@ -44,45 +43,28 @@ android {
     targetCompatibility = JavaVersion.VERSION_17
   }
 
-  kotlin {
-//    jvmToolchain(11)
-  }
-
   buildFeatures {
     buildConfig = true
   }
-  namespace = "com.ericafenyo.bikediary.network"
+  namespace = "com.ericafenyo.geotrails.network"
 }
 
 dependencies {
-  implementation(projects.model)
-  implementation(projects.libs.serialization)
+  implementation(projects.core.model)
+  implementation(projects.core.serialization)
 
+  implementation(libs.square.retrofit)
+  implementation(libs.square.retrofit.converter.kotlinx)
 
   implementation((libs.okhttp3.loggingInterceptor))
   implementation((libs.okhttp3.okhttp))
 
-  api(libs.apollo.runtime)
-
-  implementation(libs.hilt.android)
-  kapt(libs.hilt.compiler)
+  implementation(platform(libs.koin.bom))
+  implementation(libs.koin.android)
 
   implementation(libs.kotlin.serialization.json)
 
   implementation(libs.timber)
 }
 
-apollo {
-  service("service") {
-    packageName.set("com.ericafenyo.bikediary.graphql")
 
-    // Mapping for GraphQL custom scalars
-    mapScalarToKotlinString("DateTime")
-    mapScalarToKotlinLong("Timestamp")
-    mapScalarToKotlinLong("BigInt")
-  }
-}
-
-kapt {
-  correctErrorTypes = true
-}
