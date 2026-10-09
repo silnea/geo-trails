@@ -37,7 +37,6 @@ include(":feature:photo")
 
 // data/
 include(":data:trails")
-include(":data:auth")
 include(":data:settings")
 include(":data:user")
 include(":data:photo")
