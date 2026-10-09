@@ -39,7 +39,6 @@ dependencies {
   implementation(projects.domain)
   implementation(projects.core.common)
   implementation(projects.core.ui)
-  implementation(projects.infrastructure)
   implementation(libs.google.play.services.location)
 
   implementation(libs.kotlin.stdlib)
