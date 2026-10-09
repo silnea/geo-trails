@@ -43,13 +43,10 @@ import androidx.compose.ui.unit.dp
 import com.ericafenyo.geotrails.model.TransportMode
 
 private val transportModeLabels = mapOf(
-  TransportMode.STILL to "Still",
   TransportMode.WALK to "Walk",
+  TransportMode.RUN to "Run",
+  TransportMode.HIKE to "Hike",
   TransportMode.BIKE to "Bike",
-  TransportMode.CAR to "Car",
-  TransportMode.BUS to "Bus",
-  TransportMode.METRO to "Metro",
-  TransportMode.TRAIN to "Train",
 )
 
 /**
@@ -110,11 +107,8 @@ fun TransportModeLabelSheet(
 }
 
 private fun transportModeEmoji(mode: TransportMode): String = when (mode) {
-  TransportMode.STILL -> "🧍"
   TransportMode.WALK -> "🚶"
+  TransportMode.RUN -> "🏃"
+  TransportMode.HIKE -> "🥾"
   TransportMode.BIKE -> "🚲"
-  TransportMode.CAR -> "🚗"
-  TransportMode.BUS -> "🚌"
-  TransportMode.METRO -> "🚇"
-  TransportMode.TRAIN -> "🚆"
 }
