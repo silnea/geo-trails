@@ -93,7 +93,6 @@ dependencies {
   implementation(projects.data.trails)
   implementation(projects.data.settings)
   implementation(projects.data.user)
-  implementation(projects.data.photo)
   implementation(projects.data.tracking)
   implementation(projects.core.common)
   implementation(projects.feature.tracking)

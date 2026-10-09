@@ -39,7 +39,6 @@ include(":feature:photo")
 include(":data:trails")
 include(":data:settings")
 include(":data:user")
-include(":data:photo")
 include(":data:tracking")
 
 // core/
