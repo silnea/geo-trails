@@ -177,8 +177,8 @@ class EditTrailViewModel(
     val met = when (mode) {
       TransportMode.WALK -> 3.5
       TransportMode.BIKE -> 6.8
-      TransportMode.CAR, TransportMode.BUS, TransportMode.METRO, TransportMode.TRAIN -> 1.3
-      TransportMode.STILL -> 1.0
+      TransportMode.RUN -> 9.8
+      TransportMode.HIKE -> 6.0
       null -> 2.0
     }
     return (met * 70.0 * hours).toInt()
