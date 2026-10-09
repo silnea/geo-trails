@@ -66,7 +66,7 @@ abstract class TrackerDatabase : RoomDatabase() {
         context,
         TrackerDatabase::class.java,
         "com.ericafenyo.tracker.database.TrackerDatabase"
-      ).fallbackToDestructiveMigration().build()
+      ).fallbackToDestructiveMigration(true).build()
     }
   }
 }
