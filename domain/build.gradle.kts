@@ -46,11 +46,6 @@ extensions.configure<LibraryExtension> {
 dependencies {
   implementation(projects.core.logger)
   implementation(projects.core.model)
-  implementation(projects.data.trails)
-  implementation(projects.data.auth)
-  implementation(projects.data.settings)
-  implementation(projects.data.user)
-  implementation(projects.data.photo)
   // data.tracking removed — TripRepository interface moved to :domain (M-7)
   implementation(projects.core.common)
 

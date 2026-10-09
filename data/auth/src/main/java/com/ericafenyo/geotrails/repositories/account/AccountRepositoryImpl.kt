@@ -27,10 +27,6 @@ package com.ericafenyo.geotrails.repositories.account
 import com.ericafenyo.geotrails.model.Credentials
 import com.ericafenyo.geotrails.network.account.AccountService
 
-interface AccountRepository {
-  suspend fun authenticate(email: String, password: String): Credentials
-}
-
 fun accountRepository(account: AccountService) = object : AccountRepository {
 
   override suspend fun authenticate(email: String, password: String): Credentials {

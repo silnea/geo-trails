@@ -21,6 +21,7 @@ extensions.configure<LibraryExtension> {
 
 dependencies {
   implementation(projects.database)
+  implementation(projects.domain)
   implementation(projects.core.model)
   implementation(projects.network)
   implementation(projects.core.common)
