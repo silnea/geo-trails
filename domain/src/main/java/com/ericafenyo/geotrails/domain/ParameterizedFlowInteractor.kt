@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import timber.log.Timber
 
 /**
  * Executes business logic in its execute method and keep posting updates to the result as
@@ -43,7 +42,7 @@ abstract class ParameterizedFlowInteractor<in P, R>(
 
   operator fun invoke(params: P): Flow<Result<R>> {
     return createResult(params)
-      .catch { e -> Timber.e(e); emit(Result.Error(Exception(e))) }
+      .catch { e -> emit(Result.Error(Exception(e))) }
       .flowOn(coroutineDispatcher)
   }
 

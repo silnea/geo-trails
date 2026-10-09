@@ -28,7 +28,6 @@ package com.ericafenyo.geotrails.domain
 import com.ericafenyo.tracker.data.model.Result
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
-import timber.log.Timber
 
 /**
  * Executes business logic synchronously or asynchronously using Coroutines.
@@ -36,7 +35,6 @@ import timber.log.Timber
 abstract class ParameterizedInteractor<in P, R>(
   private val coroutineDispatcher: CoroutineDispatcher
 ) {
-  private val tag = "ParameterizedInteractor"
 
   /** Executes the use case asynchronously and returns a [Result].
    *
@@ -55,7 +53,6 @@ abstract class ParameterizedInteractor<in P, R>(
         }
       }
     } catch (exception: Exception) {
-      Timber.e(exception)
       Result.Error(exception)
     }
   }
