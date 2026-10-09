@@ -24,7 +24,7 @@ dependencies {
   implementation(projects.domain)
   implementation(projects.network)
   implementation(projects.core.common)
-  implementation(projects.core.datastore)
+  implementation(projects.infrastructure)
 
   implementation(libs.androidx.core)
   implementation(libs.kotlin.stdlib)

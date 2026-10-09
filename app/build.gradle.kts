@@ -107,7 +107,7 @@ dependencies {
   implementation(projects.feature.explore)
   implementation(projects.feature.diary)
   implementation(projects.feature.photo)
-  implementation(projects.core.datastore)
+  implementation(projects.infrastructure)
   implementation(projects.core.ui)
 
   testImplementation(libs.junit)

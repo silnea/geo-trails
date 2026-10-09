@@ -25,7 +25,7 @@ dependencies {
   implementation(projects.core.common)
   implementation(projects.core.logger)
   implementation(projects.network)
-  implementation(projects.core.datastore)
+  implementation(projects.infrastructure)
 
   implementation(libs.androidx.core)
   implementation(libs.androidx.room.ktx)

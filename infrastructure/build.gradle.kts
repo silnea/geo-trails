@@ -28,6 +28,9 @@ dependencies {
   implementation(libs.koin.android)
 
   implementation(libs.kotlin.stdlib)
+  implementation(libs.androidx.core)
+  implementation(libs.androidx.datastore.preferences)
+  implementation(libs.androidx.security.crypto)
   implementation(libs.gson)
   api(libs.kotlinx.serialization.json)
 

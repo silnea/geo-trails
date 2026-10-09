@@ -44,7 +44,6 @@ dependencies {
   implementation(projects.core.logger)
   implementation(projects.core.common)
   implementation(projects.core.ui)
-  implementation(projects.core.datastore)
   implementation(projects.infrastructure)
 
   implementation(libs.androidx.datastore.preferences)
