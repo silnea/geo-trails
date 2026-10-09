@@ -32,18 +32,7 @@ Once you have the keys, you can define them in your ./gradle.properties file.
 API_SERVER_URL=<insert>
 ```
 
-2. **Mapbox download and public API keys**: You can find information on how to generate these keys via this link:
-
-   https://docs.mapbox.com/android/maps/guides/install/
-
-```yml
-# ./gradle.properties
-
-MAPBOX_DOWNLOAD_TOKEN=<insert>
-MAPBOX_PUBLIC_TOKEN=<insert>
-```
-
-3. **Sentry DNS** (optional): If you use Sentry for app monitoring, you can add the DNS.
+2. **Sentry DNS** (optional): If you use Sentry for app monitoring, you can add the DNS.
 
 ```yml
 # ./gradle.properties
