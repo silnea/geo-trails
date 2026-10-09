@@ -31,6 +31,7 @@ import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import timber.log.Timber
 
 object LocationHelper {
@@ -57,10 +58,10 @@ object LocationHelper {
     }
   }
 
-  private fun getLocationRequest(): LocationRequest = LocationRequest.create()
-    .setNumUpdates(1)
-    .setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
-    .setInterval(0)
-    .setExpirationDuration(5_000)
-    .setFastestInterval(0)
+  private fun getLocationRequest(): LocationRequest =
+    LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 0)
+      .setMaxUpdates(1)
+      .setDurationMillis(5_000)
+      .setMinUpdateIntervalMillis(0)
+      .build()
 }
