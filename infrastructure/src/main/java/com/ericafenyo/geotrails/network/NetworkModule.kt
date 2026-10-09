@@ -24,6 +24,7 @@
 
 package com.ericafenyo.geotrails.network
 
+import com.ericafenyo.geotrails.infrastructure.BuildConfig
 import com.ericafenyo.geotrails.network.account.AccountService
 import com.ericafenyo.geotrails.network.account.AuthApi
 import com.ericafenyo.geotrails.network.account.accountService

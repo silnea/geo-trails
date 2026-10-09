@@ -25,7 +25,6 @@ include(":app")
 include(":database")
 include(":domain")
 include(":infrastructure")
-include(":network")
 
 // feature/
 include(":feature:tracking")

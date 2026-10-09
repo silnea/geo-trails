@@ -13,11 +13,16 @@ extensions.configure<LibraryExtension> {
 
   defaultConfig {
     minSdk = libs.versions.min.sdk.get().toInt()
+    buildConfigField("String", "API_SERVER_URL", "\"${findProperty("API_SERVER_URL")}\"")
   }
 
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
+  }
+
+  buildFeatures {
+    buildConfig = true
   }
 }
 
@@ -32,6 +37,11 @@ dependencies {
   implementation(libs.androidx.datastore.preferences)
   implementation(libs.androidx.security.crypto)
   implementation(libs.gson)
+  implementation(libs.okhttp)
+  implementation(libs.okhttp.logging.interceptor)
+  implementation(libs.retrofit)
+  implementation(libs.retrofit.converter.kotlinx.serialization)
+  implementation(libs.timber)
   api(libs.kotlinx.serialization.json)
 
   testImplementation(libs.junit)

@@ -24,7 +24,6 @@ dependencies {
   implementation(projects.domain)
   implementation(projects.core.common)
   implementation(projects.core.logger)
-  implementation(projects.network)
   implementation(projects.infrastructure)
 
   implementation(libs.androidx.core)
