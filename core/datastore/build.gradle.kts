@@ -45,7 +45,7 @@ extensions.configure<LibraryExtension> {
 }
 
 dependencies {
-  implementation(projects.core.serialization)
+  implementation(projects.infrastructure)
 
   implementation(libs.androidx.core)
   implementation(libs.androidx.datastore.preferences)

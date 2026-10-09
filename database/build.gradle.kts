@@ -48,7 +48,7 @@ extensions.configure<LibraryExtension> {
 dependencies {
   implementation(projects.core.common)
   implementation(projects.domain)
-  implementation(projects.core.serialization)
+  implementation(projects.infrastructure)
   implementation(libs.kotlinx.serialization.json)
 
   implementation(libs.androidx.room.ktx)

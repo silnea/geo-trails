@@ -51,7 +51,7 @@ extensions.configure<LibraryExtension> {
 
 dependencies {
   implementation(projects.domain)
-  implementation(projects.core.serialization)
+  implementation(projects.infrastructure)
 
   implementation(libs.retrofit)
   implementation(libs.retrofit.converter.kotlinx.serialization)

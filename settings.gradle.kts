@@ -24,6 +24,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app")
 include(":database")
 include(":domain")
+include(":infrastructure")
 include(":network")
 
 // feature/
@@ -48,5 +49,4 @@ include(":data:tracking")
 include(":core:common")
 include(":core:logger")
 include(":core:ui")
-include(":core:serialization")
 include(":core:datastore")

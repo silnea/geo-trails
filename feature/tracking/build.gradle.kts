@@ -45,7 +45,7 @@ dependencies {
   implementation(projects.core.common)
   implementation(projects.core.ui)
   implementation(projects.core.datastore)
-  implementation(projects.core.serialization)
+  implementation(projects.infrastructure)
 
   implementation(libs.androidx.datastore.preferences)
   implementation(libs.androidx.room.ktx)
