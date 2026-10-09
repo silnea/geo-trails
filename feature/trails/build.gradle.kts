@@ -39,7 +39,7 @@ dependencies {
   implementation(projects.domain)
   implementation(projects.core.common)
   implementation(projects.core.ui)
-  implementation(projects.data.trails)
+  implementation(projects.infrastructure)
 
   implementation(libs.kotlin.stdlib)
   implementation(libs.kotlinx.coroutines.core)

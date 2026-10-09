@@ -90,7 +90,6 @@ kotlin {
 dependencies {
   implementation(projects.domain)
   implementation(projects.core.logger)
-  implementation(projects.data.trails)
   implementation(projects.data.user)
   implementation(projects.data.tracking)
   implementation(projects.core.common)
