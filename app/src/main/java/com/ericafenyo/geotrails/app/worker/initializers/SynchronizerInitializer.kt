@@ -24,6 +24,7 @@
 
 package com.ericafenyo.geotrails.app.worker.initializers
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.startup.AppInitializer
 import androidx.startup.Initializer
@@ -41,6 +42,7 @@ object Synchronizer {
 // This name should not be changed
 private const val workerName = "com.ericafenyo.geotrails.app.worker.SYNCHRONIZATION_WORKER_NAME"
 
+@SuppressLint("EnsureInitializerMetadata") // Started manually through Synchronizer.initialize()
 class SynchronizerInitializer : Initializer<Synchronizer> {
   override fun create(context: Context): Synchronizer {
     WorkManager.getInstance(context).apply {
