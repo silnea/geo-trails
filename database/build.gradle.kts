@@ -32,10 +32,10 @@ plugins {
 extensions.configure<LibraryExtension> {
   namespace = "com.ericafenyo.geotrails.database"
 
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
   }
 
   compileOptions {
@@ -59,13 +59,13 @@ dependencies {
   // For Robolectric tests
   testImplementation(libs.robolectric)
   testImplementation(libs.androidx.test.core)
-  testImplementation(libs.androidx.test.extJunit)
-  testImplementation(libs.androidx.archCoreTesting)
+  testImplementation(libs.androidx.test.ext.junit)
+  testImplementation(libs.androidx.arch.core.testing)
 
   // Test Assertion
   testImplementation(libs.truth)
 
-  testImplementation(libs.kotlin.coroutines.test)
+  testImplementation(libs.kotlinx.coroutines.test)
 
   testImplementation(libs.androidx.room.testing)
 }

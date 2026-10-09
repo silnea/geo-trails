@@ -34,11 +34,11 @@ plugins {
 extensions.configure<ApplicationExtension> {
   namespace = "com.ericafenyo.geotrails"
 
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
     applicationId = "com.ericafenyo.geotrails"
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
     targetSdk = 36
     versionName = findProperty("VERSION_NAME").toString()
     versionCode = 1
@@ -112,37 +112,37 @@ dependencies {
   implementation(projects.core.ui)
 
   testImplementation(libs.junit)
-  androidTestImplementation(libs.androidx.test.extJunit)
-  androidTestImplementation(libs.androidx.espresso)
+  androidTestImplementation(libs.androidx.test.ext.junit)
+  androidTestImplementation(libs.androidx.espresso.core)
 
   implementation(libs.androidx.activity)
   implementation(libs.androidx.constraintlayout)
   implementation(libs.androidx.core)
   implementation(libs.androidx.lifecycle.livedata)
   implementation(libs.androidx.lifecycle.runtime)
-  implementation(libs.androidx.material)
+  implementation(libs.material)
   implementation(libs.androidx.preference)
   implementation(libs.androidx.room.runtime)
-  implementation(libs.androidx.securityCrypto)
+  implementation(libs.androidx.security.crypto)
   implementation(libs.androidx.work.runtime)
 
-  implementation(libs.compose.activity)
-  implementation(libs.compose.coil)
-  implementation(libs.compose.constraintlayout)
-  implementation(libs.compose.material)
-  implementation(libs.androidx.compose.navigation)
-  implementation(libs.compose.tooling.preview)
-  debugImplementation(libs.compose.tooling.ui)
+  implementation(libs.androidx.activity.compose)
+  implementation(libs.coil.compose)
+  implementation(libs.androidx.constraintlayout.compose)
+  implementation(libs.androidx.compose.material3)
+  implementation(libs.androidx.navigation.compose)
+  implementation(libs.androidx.compose.ui.tooling.preview)
+  debugImplementation(libs.androidx.compose.ui.tooling)
 
-  implementation(libs.databinding)
+  implementation(libs.databinding.ktx)
 
   implementation(libs.flexbox)
 
   implementation(libs.glide)
 
-  implementation(libs.google.gms.location)
+  implementation(libs.google.play.services.location)
 
-  implementation(libs.kotlin.serialization.json)
+  implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlin.stdlib)
 
   implementation(libs.lottie)
@@ -150,17 +150,17 @@ dependencies {
   implementation(libs.maplibre.android)
 
 
-  implementation(libs.materialratingbar)
+  implementation(libs.material.rating.bar)
 
-  implementation(libs.sentry.android.runtime)
+  implementation(libs.sentry.android)
 
   implementation(libs.sentry.android.timber)
 
   implementation(libs.timber)
 
-//   debugImplementation(libs.leakCanary)
+//   debugImplementation(libs.leakcanary.android)
 
-  implementation(libs.compose.viewmodel)
+  implementation(libs.androidx.lifecycle.viewmodel.compose)
 
 
   implementation(platform(libs.koin.bom))

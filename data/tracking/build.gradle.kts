@@ -7,10 +7,10 @@ plugins {
 extensions.configure<LibraryExtension> {
   namespace = "com.ericafenyo.geotrails.data.tracking"
 
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
   }
 
   compileOptions {
@@ -33,7 +33,7 @@ dependencies {
   implementation(libs.androidx.room.runtime)
   implementation(libs.androidx.work.runtime)
   implementation(libs.kotlin.stdlib)
-  implementation(libs.kotlin.coroutines.core)
+  implementation(libs.kotlinx.coroutines.core)
 
   implementation(platform(libs.koin.bom))
   implementation(libs.koin.android)

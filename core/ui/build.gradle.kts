@@ -8,10 +8,10 @@ plugins {
 extensions.configure<LibraryExtension> {
   namespace = "com.ericafenyo.geotrails.core.ui"
 
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
   }
 
   compileOptions {
@@ -39,12 +39,12 @@ dependencies {
 
   implementation(libs.kotlin.stdlib)
   implementation(libs.androidx.core)
-  implementation(libs.compose.runtime)
-  implementation(libs.compose.ui)
-  implementation(libs.compose.constraintlayout)
-  implementation(libs.compose.material)
-  implementation(libs.compose.tooling.preview)
-  implementation(libs.compose.coil)
+  implementation(libs.androidx.compose.runtime)
+  implementation(libs.androidx.compose.ui)
+  implementation(libs.androidx.constraintlayout.compose)
+  implementation(libs.androidx.compose.material3)
+  implementation(libs.androidx.compose.ui.tooling.preview)
+  implementation(libs.coil.compose)
   implementation(libs.lottie)
 
   implementation(platform(libs.koin.bom))

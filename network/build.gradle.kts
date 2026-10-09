@@ -30,10 +30,10 @@ plugins {
 }
 
 extensions.configure<LibraryExtension> {
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
 
     buildConfigField("String", "API_SERVER_URL", "\"${findProperty("API_SERVER_URL")}\"")
   }
@@ -53,16 +53,16 @@ dependencies {
   implementation(projects.core.model)
   implementation(projects.core.serialization)
 
-  implementation(libs.square.retrofit)
-  implementation(libs.square.retrofit.converter.kotlinx)
+  implementation(libs.retrofit)
+  implementation(libs.retrofit.converter.kotlinx.serialization)
 
-  implementation((libs.okhttp3.loggingInterceptor))
-  implementation((libs.okhttp3.okhttp))
+  implementation((libs.okhttp.logging.interceptor))
+  implementation((libs.okhttp))
 
   implementation(platform(libs.koin.bom))
   implementation(libs.koin.android)
 
-  implementation(libs.kotlin.serialization.json)
+  implementation(libs.kotlinx.serialization.json)
 
   implementation(libs.timber)
 }

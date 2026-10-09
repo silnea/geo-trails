@@ -32,10 +32,10 @@ plugins {
 extensions.configure<LibraryExtension> {
   namespace = "com.ericafenyo.geotrails.model"
 
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
   }
 
   compileOptions {
@@ -46,7 +46,7 @@ extensions.configure<LibraryExtension> {
 
 dependencies {
   implementation(projects.core.common)
-  implementation(libs.kotlin.serialization.json)
+  implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlin.stdlib)
 }
 

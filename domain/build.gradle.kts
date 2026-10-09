@@ -31,10 +31,10 @@ plugins {
 extensions.configure<LibraryExtension> {
   namespace = "com.ericafenyo.geotrails.domain"
 
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
   }
 
   compileOptions {
@@ -57,7 +57,7 @@ dependencies {
   implementation(platform(libs.koin.bom))
   implementation(libs.koin.android)
 
-  implementation(libs.kotlin.coroutines.core)
+  implementation(libs.kotlinx.coroutines.core)
   implementation(libs.kotlin.stdlib)
 
   implementation(libs.timber)

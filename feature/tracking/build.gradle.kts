@@ -9,10 +9,10 @@ plugins {
 extensions.configure<LibraryExtension> {
   namespace = "com.ericafenyo.tracker"
 
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
   }
 
   compileOptions {
@@ -48,29 +48,29 @@ dependencies {
   implementation(projects.core.datastore)
   implementation(projects.core.serialization)
 
-  implementation(libs.androidx.datastore)
+  implementation(libs.androidx.datastore.preferences)
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
-  implementation(libs.androidx.startup)
+  implementation(libs.androidx.startup.runtime)
   implementation(libs.androidx.work.runtime)
 
-  implementation(libs.compose.runtime)
-  implementation(libs.compose.ui)
-  implementation(libs.compose.material)
-  implementation(libs.compose.tooling.preview)
-  implementation(libs.compose.viewmodel)
+  implementation(libs.androidx.compose.runtime)
+  implementation(libs.androidx.compose.ui)
+  implementation(libs.androidx.compose.material3)
+  implementation(libs.androidx.compose.ui.tooling.preview)
+  implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.androidx.lifecycle.service)
   implementation(libs.maplibre.android)
-  implementation(libs.androidx.compose.navigation)
+  implementation(libs.androidx.navigation.compose)
 
   implementation(platform(libs.koin.bom))
   implementation(libs.koin.android)
   implementation(libs.koin.compose)
   implementation(libs.koin.compose.viewmodel)
 
-  implementation(libs.google.gms.location)
+  implementation(libs.google.play.services.location)
 
-  implementation(libs.kotlin.serialization.json)
+  implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlin.stdlib)
 
   implementation(libs.timber)

@@ -31,10 +31,10 @@ plugins {
 extensions.configure<LibraryExtension> {
   namespace = "com.ericafenyo.geotrails.core"
 
-  compileSdk = libs.versions.compileSdk.get().toInt()
+  compileSdk = libs.versions.compile.sdk.get().toInt()
 
   defaultConfig {
-    minSdk = libs.versions.minSdk.get().toInt()
+    minSdk = libs.versions.min.sdk.get().toInt()
   }
 
   compileOptions {
@@ -47,9 +47,9 @@ dependencies {
   implementation(libs.androidx.core)
   implementation(libs.androidx.lifecycle.livedata)
 
-  implementation(libs.kotlin.serialization.json)
+  implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlin.stdlib)
-  implementation(libs.kotlin.coroutines.core)
+  implementation(libs.kotlinx.coroutines.core)
 
   implementation(platform(libs.koin.bom))
   implementation(libs.koin.android)
