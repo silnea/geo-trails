@@ -40,7 +40,6 @@ dependencies {
   implementation(projects.infrastructure)
   implementation(projects.core.common)
   implementation(projects.core.ui)
-  implementation(projects.data.tracking)
 
   implementation(libs.kotlin.stdlib)
   implementation(libs.kotlinx.coroutines.core)

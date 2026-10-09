@@ -38,7 +38,6 @@ kotlin {
 dependencies {
   implementation(projects.domain)
   implementation(projects.feature.photo)
-  implementation(projects.data.tracking)
   implementation(projects.core.logger)
   implementation(projects.core.common)
   implementation(projects.core.ui)

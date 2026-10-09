@@ -28,6 +28,7 @@ extensions.configure<LibraryExtension> {
 
 dependencies {
   implementation(projects.core.common)
+  implementation(projects.core.logger)
   implementation(projects.domain)
 
   implementation(platform(libs.koin.bom))
@@ -40,6 +41,7 @@ dependencies {
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
   implementation(libs.androidx.security.crypto)
+  implementation(libs.androidx.work.runtime)
   implementation(libs.gson)
   implementation(libs.okhttp)
   implementation(libs.okhttp.logging.interceptor)
