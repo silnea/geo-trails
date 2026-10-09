@@ -42,7 +42,7 @@ dependencies {
   implementation(projects.data.settings)
   implementation(projects.data.user)
   implementation(projects.feature.auth)
-  implementation(projects.database)
+  implementation(projects.infrastructure)
 
   implementation(libs.kotlin.stdlib)
   implementation(libs.kotlinx.coroutines.core)

@@ -20,7 +20,6 @@ extensions.configure<LibraryExtension> {
 }
 
 dependencies {
-  implementation(projects.database)
   implementation(projects.domain)
   implementation(projects.core.common)
   implementation(projects.core.logger)

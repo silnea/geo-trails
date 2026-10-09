@@ -27,14 +27,18 @@ extensions.configure<LibraryExtension> {
 }
 
 dependencies {
+  implementation(projects.core.common)
   implementation(projects.domain)
 
   implementation(platform(libs.koin.bom))
   implementation(libs.koin.android)
 
   implementation(libs.kotlin.stdlib)
+  implementation(libs.kotlinx.coroutines.core)
   implementation(libs.androidx.core)
   implementation(libs.androidx.datastore.preferences)
+  implementation(libs.androidx.room.ktx)
+  implementation(libs.androidx.room.runtime)
   implementation(libs.androidx.security.crypto)
   implementation(libs.gson)
   implementation(libs.okhttp)
@@ -43,7 +47,14 @@ dependencies {
   implementation(libs.retrofit.converter.kotlinx.serialization)
   implementation(libs.timber)
   api(libs.kotlinx.serialization.json)
+  ksp(libs.androidx.room.compiler)
 
+  testImplementation(libs.androidx.arch.core.testing)
+  testImplementation(libs.androidx.room.testing)
+  testImplementation(libs.androidx.test.core)
+  testImplementation(libs.androidx.test.ext.junit)
   testImplementation(libs.junit)
+  testImplementation(libs.kotlinx.coroutines.test)
+  testImplementation(libs.robolectric)
   testImplementation(libs.truth)
 }

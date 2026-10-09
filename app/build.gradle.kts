@@ -88,7 +88,6 @@ kotlin {
 }
 
 dependencies {
-  implementation(projects.database)
   implementation(projects.domain)
   implementation(projects.core.logger)
   implementation(projects.data.trails)
