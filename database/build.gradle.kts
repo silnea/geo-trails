@@ -27,6 +27,7 @@ import com.android.build.api.dsl.LibraryExtension
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.google.ksp)
+  alias(libs.plugins.kotlin.serialization)
 }
 
 extensions.configure<LibraryExtension> {
@@ -46,8 +47,9 @@ extensions.configure<LibraryExtension> {
 
 dependencies {
   implementation(projects.core.common)
-  implementation(projects.core.model)
+  implementation(projects.domain)
   implementation(projects.core.serialization)
+  implementation(libs.kotlinx.serialization.json)
 
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)

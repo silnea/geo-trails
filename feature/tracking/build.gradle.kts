@@ -42,7 +42,6 @@ dependencies {
   implementation(projects.feature.photo)
   implementation(projects.data.tracking)
   implementation(projects.core.logger)
-  implementation(projects.core.model)
   implementation(projects.core.common)
   implementation(projects.core.ui)
   implementation(projects.core.datastore)

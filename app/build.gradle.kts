@@ -91,7 +91,6 @@ dependencies {
   implementation(projects.database)
   implementation(projects.domain)
   implementation(projects.core.logger)
-  implementation(projects.core.model)
   implementation(projects.network)
   implementation(projects.data.trails)
   implementation(projects.data.auth)

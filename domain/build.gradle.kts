@@ -26,6 +26,7 @@ import com.android.build.api.dsl.LibraryExtension
 
 plugins {
   alias(libs.plugins.android.library)
+  alias(libs.plugins.kotlin.serialization)
 }
 
 extensions.configure<LibraryExtension> {
@@ -45,7 +46,6 @@ extensions.configure<LibraryExtension> {
 
 dependencies {
   implementation(projects.core.logger)
-  implementation(projects.core.model)
   // data.tracking removed — TripRepository interface moved to :domain (M-7)
   implementation(projects.core.common)
 
@@ -53,6 +53,7 @@ dependencies {
   implementation(libs.koin.android)
 
   implementation(libs.kotlinx.coroutines.core)
+  implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlin.stdlib)
 
   implementation(libs.timber)

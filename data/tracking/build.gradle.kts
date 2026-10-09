@@ -24,7 +24,6 @@ dependencies {
   implementation(projects.domain)
   implementation(projects.core.common)
   implementation(projects.core.logger)
-  implementation(projects.core.model)
   implementation(projects.network)
   implementation(projects.core.datastore)
 

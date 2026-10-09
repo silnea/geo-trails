@@ -50,7 +50,7 @@ extensions.configure<LibraryExtension> {
 }
 
 dependencies {
-  implementation(projects.core.model)
+  implementation(projects.domain)
   implementation(projects.core.serialization)
 
   implementation(libs.retrofit)

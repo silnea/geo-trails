@@ -46,7 +46,6 @@ include(":data:tracking")
 
 // core/
 include(":core:common")
-include(":core:model")
 include(":core:logger")
 include(":core:ui")
 include(":core:serialization")

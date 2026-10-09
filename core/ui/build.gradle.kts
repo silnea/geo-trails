@@ -35,7 +35,7 @@ kotlin {
 }
 
 dependencies {
-  implementation(projects.core.model)
+  implementation(projects.domain)
 
   implementation(libs.kotlin.stdlib)
   implementation(libs.androidx.core)
