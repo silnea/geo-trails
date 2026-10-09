@@ -39,7 +39,6 @@ dependencies {
   implementation(projects.domain)
   implementation(projects.core.common)
   implementation(projects.core.ui)
-  implementation(projects.data.user)
   implementation(projects.feature.auth)
   implementation(projects.infrastructure)
 
