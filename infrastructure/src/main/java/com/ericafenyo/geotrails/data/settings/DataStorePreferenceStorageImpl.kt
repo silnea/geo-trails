@@ -31,49 +31,9 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 
 /**
- * Settings preference API for reading and writing user preferences including theme mode,
- * unit system, and notifications toggle.
- *
- * Backed by the app-wide DataStore-based [DataStorePreferenceStorage] in `core/datastore` —
+ * [PreferenceStorage] backed by the app-wide DataStore-based [DataStorePreferenceStorage] —
  * no second DataStore or SharedPreferences instance is created.
  */
-interface PreferenceStorage {
-  /**
-   * Persist the selected theme storage key.
-   */
-  suspend fun setSelectedTheme(storageKey: String)
-
-  /**
-   * Read the currently selected theme storage key (or `null` if none).
-   */
-  suspend fun getSelectedTheme(): String?
-
-  /**
-   * Observe the currently selected theme storage key. Emits the latest value whenever it changes.
-   */
-  val observableSelectedTheme: Flow<String>
-
-  /**
-   * Persist whether the user prefers metric units (true) or imperial units (false).
-   */
-  suspend fun setUnitIsMetric(isMetric: Boolean)
-
-  /**
-   * Observe the current unit system preference. Defaults to metric (true) if not set.
-   */
-  val observableUnitIsMetric: Flow<Boolean>
-
-  /**
-   * Persist whether push notifications are enabled.
-   */
-  suspend fun setNotificationsEnabled(enabled: Boolean)
-
-  /**
-   * Observe the current notifications enabled preference. Defaults to true if not set.
-   */
-  val observableNotificationsEnabled: Flow<Boolean>
-}
-
 class DataStorePreferenceStorageImpl(
   private val dataStore: DataStorePreferenceStorage,
 ) : PreferenceStorage {
