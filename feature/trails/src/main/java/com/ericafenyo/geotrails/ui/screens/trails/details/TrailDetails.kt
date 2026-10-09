@@ -110,13 +110,18 @@ fun TrailDetails(
 
       is Success -> {
         val trail = (state as Success).trail
+        // TODO: stub until trail stats and images have a source. Trail is metadata-only.
+        val imageUrl = ""
+        val distance = 0
+        val altitude = 0
+        val duration = 0L
         Box(
           modifier = Modifier
             .fillMaxSize()
             .background(color = MaterialTheme.colorScheme.surface)
         ) {
           Column {
-            ImageCarousel(imageUrl = trail.image)
+            ImageCarousel(imageUrl = imageUrl)
             Spacer(modifier = Modifier.height(16.dp))
             Text(
               text = trail.title,
@@ -124,9 +129,9 @@ fun TrailDetails(
             )
             Spacer(modifier = Modifier.height(16.dp))
             Row {
-              Text(text = "${trail.distance}m - ")
-              Text(text = "${trail.altitude}m - ")
-              Text(text = Duration.ofSeconds(trail.duration.toLong()).toString())
+              Text(text = "${distance}m - ")
+              Text(text = "${altitude}m - ")
+              Text(text = Duration.ofSeconds(duration).toString())
             }
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = trail.description)

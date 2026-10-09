@@ -54,6 +54,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import com.ericafenyo.geotrails.ui.components.LoadingState
 import com.ericafenyo.geotrails.ui.screens.trails.TrailUiState.Loading
 import com.ericafenyo.geotrails.ui.screens.trails.TrailUiState.Success
+import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -135,7 +136,7 @@ private fun TrailListItem(
   modifier: Modifier = Modifier,
   onClick: () -> Unit,
 ) {
-  val dateFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy")
+  val dateFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy").withZone(ZoneId.systemDefault())
     .withZone(ZoneId.systemDefault())
 
   Card(
@@ -155,13 +156,16 @@ private fun TrailListItem(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
-        val distanceText = if (trail.distance >= 1000) {
-          "%.1f km".format(trail.distance / 1000)
+        // TODO: stub until trail stats (distance, duration) have a source. Trail is metadata-only.
+        val distance = 0.0
+        val duration = 0L
+        val distanceText = if (distance >= 1000) {
+          "%.1f km".format(distance / 1000)
         } else {
-          "%.0f m".format(trail.distance)
+          "%.0f m".format(distance)
         }
-        val h = trail.duration / 3600
-        val m = (trail.duration % 3600) / 60
+        val h = duration / 3600
+        val m = (duration % 3600) / 60
         val durationText = if (h > 0) "${h}h ${m}m" else "${m}m"
 
         Text(text = distanceText, style = MaterialTheme.typography.bodyMedium)
@@ -173,7 +177,7 @@ private fun TrailListItem(
           )
         }
         Text(
-          text = dateFormatter.format(trail.startTime),
+          text = runCatching { dateFormatter.format(Instant.parse(trail.startTime)) }.getOrDefault(trail.startTime),
           style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
