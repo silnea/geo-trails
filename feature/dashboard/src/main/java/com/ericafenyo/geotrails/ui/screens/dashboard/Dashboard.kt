@@ -118,7 +118,7 @@ private fun LevelBadge(
       )
 
       LinearProgressIndicator(
-        progress = 0.3f,
+        progress = { 0.3f },
         modifier = Modifier
           .height(6.dp)
           .constrainAs(progressBar) {
@@ -242,7 +242,7 @@ fun DailyQuestItem(
       LinearProgressIndicator(
 //        backgroundColor = background,
         color = color,
-        progress = progress
+        progress = { progress }
       )
 
       Row(modifier = Modifier.padding(top = 4.dp)) {
