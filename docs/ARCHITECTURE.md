@@ -171,14 +171,16 @@ The codebase is moving to the structure above in five steps. Each step leaves `.
 | 3 | Merge `data/*`, `database`, `network`, `core/datastore` and `core/serialization` into `infrastructure` | Merged. Entities, DTOs and mappers are still to do |
 | 3b | Cut features off from `infrastructure` | Done. Only `app` depends on it |
 | 4 | Merge `feature/*` and `core/ui` into `presentation` | Done |
-| 5 | Rename packages to the scheme in [Packages](#packages) | To do |
+| 5 | Rename packages to the scheme in [Packages](#packages) | Done |
 
 The old tracker (service, receiver, state store, analysis pipeline) was removed. geo-sense replaces it.
+
+Packages follow the scheme below. Three deliberate exceptions: `App` stays in `com.ericafenyo.geotrails` because the manifest and `applicationId` depend on it; `core/common` and `core/logger` keep their old packages; and `AppDatabase.DB_NAME` still holds the old string `com.ericafenyo.geotrails.database.AppDatabase`, because it is the on-device database file name and changing it would orphan existing data.
 
 Open items:
 
 - Entity, DTO and domain model separation inside `infrastructure`. The Room entities and Retrofit DTOs still share types with `domain` in places.
 - Sensor storage (`SensorRepository`, the accelerometer and sensor tables). The removed collector was its only writer. Decide whether geo-sense replaces it.
 - Features now share one module, so the compiler no longer stops one feature importing another. A Konsist test should enforce rule 2.
-- Two interactor base families in `domain`, one built on `tracker.data.model.Result` and one on `geotrails.Result`. Unify them.
+- Two interactor base families in `domain`: `domain.base` (most interactors) and `domain.base.legacy` (theme interactors, with a `Loading` state). Unify them and delete `legacy`.
 - Konsist tests are not added yet.

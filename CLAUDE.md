@@ -48,7 +48,7 @@ app ──► presentation ──► domain ◄── infrastructure
 - `domain` owns the models and the repository interfaces. `infrastructure` implements them.
 - `presentation` never depends on `infrastructure`. Only `app` sees both.
 - Features inside `presentation` should not import each other. Nothing enforces this yet (planned Konsist test).
-- Packages: `domain.<role>` (`model`, `repository`, `interactor`); adapters group by feature. The package rename is not done yet, so packages are still `com.ericafenyo.geotrails.*` and `repositories.*`.
+- Packages (root `com.ericafenyo.geotrails`): `domain.{model,repository,interactor.<feature>,base,di}`; `infrastructure.<feature>.{local,remote}` and `infrastructure.shared.*`; `presentation.<feature>` and `presentation.shared.{ui,util}`; `app.*`. `App` stays in the root package.
 
 ### Dependency Injection — Koin 4.2
 
@@ -84,7 +84,7 @@ app ──► presentation ──► domain ◄── infrastructure
 ## Naming Conventions
 
 - **Classes/Composables**: PascalCase
-- **Packages**: `geotrails.<layer>.<feature>`
+- **Packages**: see Module Structure above. Domain groups by role, adapters by feature
 - **Navigation**: `{Feature}Navigation` with `const val ROUTE`; graph builders `{feature}Graph()`
 - **Entities**: `{Name}Entity`; **DAOs**: `{Name}Dao`; DB columns: `snake_case`
 - **Test classes**: `{Subject}Test`
