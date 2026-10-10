@@ -6,4 +6,6 @@
   <string name="label_challenging">Challenging</string>
   <string name="label_difficult">Difficult</string>
   <string name="label_extreme">Extreme</string>
+
+  <string name="title_dashboard">Dashboard</string>
 </resources>
