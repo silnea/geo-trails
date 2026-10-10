@@ -30,7 +30,7 @@ import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import com.ericafenyo.geotrails.app.LocationProvider
 import com.ericafenyo.geotrails.app.internal.LocationProviderImpl
-import com.ericafenyo.geotrails.data.settings.DataStorePreferenceStorageImpl
+import com.ericafenyo.geotrails.infrastructure.settings.DataStorePreferenceStorageImpl
 import com.ericafenyo.geotrails.domain.repository.PreferenceStorage
 import com.ericafenyo.geotrails.domain.model.CredentialsManager
 import com.ericafenyo.geotrails.util.credentials.EncryptedCredentialsManager

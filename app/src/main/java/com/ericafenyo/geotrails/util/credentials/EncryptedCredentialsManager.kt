@@ -26,7 +26,7 @@ package com.ericafenyo.geotrails.util.credentials
 
 import com.ericafenyo.geotrails.domain.model.Credentials
 import com.ericafenyo.geotrails.domain.model.CredentialsManager
-import com.ericafenyo.libs.storage.EncryptedPreferences
+import com.ericafenyo.geotrails.infrastructure.shared.datastore.EncryptedPreferences
 
 class EncryptedCredentialsManager constructor(
   private val storage: EncryptedPreferences
