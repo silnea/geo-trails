@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
-import com.ericafenyo.geotrails.feature.profile.R.string
+import com.ericafenyo.geotrails.presentation.R.string
 import com.ericafenyo.geotrails.libs.icons.Icons
 import com.ericafenyo.geotrails.ui.theme.AppTheme
 

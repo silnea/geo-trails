@@ -51,7 +51,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
-import com.ericafenyo.geotrails.feature.profile.R.string
+import com.ericafenyo.geotrails.presentation.R.string
 import com.ericafenyo.geotrails.libs.icons.Icons
 import com.ericafenyo.geotrails.model.Theme
 
