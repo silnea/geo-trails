@@ -25,6 +25,7 @@
 package com.ericafenyo.geotrails.repositories.trail
 
 import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.model.TrailStats
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -52,4 +53,9 @@ interface TrailRepository {
    * @return 'true' if the update was successful.
    */
   suspend fun updateTrails(refresh: Boolean): Boolean
+
+  /**
+   * Returns totals across all recorded trails.
+   */
+  suspend fun stats(): TrailStats
 }

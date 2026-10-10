@@ -24,13 +24,14 @@
 
 package com.ericafenyo.geotrails.repositories.trail
 
+import com.ericafenyo.geotrails.database.dao.TrailDao
 import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.model.TrailStats
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 
-class TrailLocalDataSource constructor() {
-//  private val dao = database.getTrailDao()
+class TrailLocalDataSource constructor(private val dao: TrailDao) {
 
   fun trail(uuid: String): Flow<Trail> = emptyFlow()
 
@@ -39,4 +40,13 @@ class TrailLocalDataSource constructor() {
   suspend fun getUnprocessedTrails(): List<Trail> = emptyList()
 
   suspend fun bulkInsert(trails: List<Trail>) {}
+
+  suspend fun stats(): TrailStats {
+    val trails = dao.getTrails()
+    return TrailStats(
+      totalTrails = trails.size,
+      totalDistance = trails.sumOf { it.distance },
+      totalCalories = trails.sumOf { it.calories },
+    )
+  }
 }

@@ -25,6 +25,7 @@
 package com.ericafenyo.geotrails.repositories.trail.internal
 
 import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.model.TrailStats
 import com.ericafenyo.geotrails.network.trail.TrailService
 import com.ericafenyo.geotrails.repositories.trail.TrailLocalDataSource
 import com.ericafenyo.geotrails.repositories.trail.TrailRepository
@@ -53,4 +54,6 @@ fun trailRepository(
     return runCatching { service.getTrails() }
       .onSuccess { trails -> localSource.bulkInsert(trails) }.isSuccess
   }
+
+  override suspend fun stats(): TrailStats = localSource.stats()
 }

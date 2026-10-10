@@ -26,6 +26,7 @@ package com.ericafenyo.geotrails.domain
 
 import com.ericafenyo.geotrails.domain.account.AuthenticateInteractor
 import com.ericafenyo.geotrails.domain.account.AuthenticatedUserInteractor
+import com.ericafenyo.geotrails.domain.trail.GetTrailStatsInteractor
 import com.ericafenyo.geotrails.domain.trail.TrailInteractor
 import com.ericafenyo.geotrails.domain.trail.TrailsInteractor
 import com.ericafenyo.geotrails.domain.trail.LoadTrailsInteractor
@@ -51,6 +52,7 @@ val domainModule = module {
   single { AuthenticatedUserInteractor(get(), Credentials(), get()) }
   factory { TrailInteractor(get(), get(named("io"))) }
   factory { TrailsInteractor(get(), get(named("io"))) }
+  factory { GetTrailStatsInteractor(get(), get(named("io"))) }
   factory { LoadTrailsInteractor(get(), get(named("io"))) }
   factory { UpdateTrailsInteractor(get(), get(named("io"))) }
   factory { SavePhotoInteractor(get(), get(named("io"))) }
