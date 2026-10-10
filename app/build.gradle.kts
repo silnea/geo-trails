@@ -91,7 +91,6 @@ dependencies {
   implementation(projects.domain)
   implementation(projects.core.logger)
   implementation(projects.core.common)
-  implementation(projects.feature.tracking)
   implementation(projects.infrastructure)
   implementation(projects.presentation)
 

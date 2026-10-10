@@ -50,7 +50,7 @@ import com.ericafenyo.geotrails.libs.icons.Icons
 import com.ericafenyo.geotrails.model.Distance
 import com.ericafenyo.geotrails.model.Energy
 import com.ericafenyo.geotrails.ui.theme.AppTheme
-import com.ericafenyo.tracker.R
+import com.ericafenyo.geotrails.presentation.R
 import com.ericafenyo.geotrails.ui.screens.map.TrackingState.IDLE
 import com.ericafenyo.geotrails.ui.screens.map.TrackingState.ONGOING
 import com.ericafenyo.geotrails.ui.screens.map.TrackingState.PAUSE

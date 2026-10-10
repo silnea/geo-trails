@@ -65,7 +65,7 @@ import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.START
 import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.STOP
 import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.TOGGLE_LOCK
 import com.ericafenyo.geotrails.ui.screens.photo.AddPhoto
-import com.ericafenyo.tracker.R
+import com.ericafenyo.geotrails.presentation.R
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.Granularity
 import com.google.android.gms.location.LocationServices

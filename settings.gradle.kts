@@ -27,7 +27,6 @@ include(":infrastructure")
 include(":presentation")
 
 // feature/
-include(":feature:tracking")
 
 // data/
 

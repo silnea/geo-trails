@@ -46,7 +46,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ericafenyo.tracker.R.string
+import com.ericafenyo.geotrails.presentation.R.string
 import com.ericafenyo.geotrails.libs.icons.Icons
 import com.ericafenyo.geotrails.model.Distance
 import com.ericafenyo.geotrails.model.Energy

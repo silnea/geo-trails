@@ -33,4 +33,13 @@
   <string name="profile_theme_mode_light">Light</string>
   <string name="profile_theme_mode_dark">Dark</string>
   <string name="profile_theme_mode_dismiss">Close</string>
+
+  <string name="tracking_notification_content_text">Press to open the application.</string>
+  <string name="tracking_notification_title_text">Tracking ongoing…</string>
+  <string name="tracking_notification_action_pause">Pause</string>
+  <string name="tracking_notification_action_resume">Resume</string>
+  <string name="tracking_notification_action_stop">Stop</string>
+  <string name="tracking_notification_channel_name">Tracking</string>
+  <string name="map_a11y_start_trail">Start a trail</string>
+  <string name="title_add_photo">Add Photo</string>
 </resources>
