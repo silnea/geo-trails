@@ -46,15 +46,6 @@
         android:name="preloaded_fonts"
         android:resource="@array/preloaded_fonts" />
 
-    <receiver
-        android:name=".AnalysisEndReceiver"
-        android:exported="false">
-      <intent-filter>
-        <action android:name="com.ericafenyo.tracker.intent.action.END_ANALYSIS" />
-      </intent-filter>
-    </receiver>
-
-
     <provider
         android:name="androidx.core.content.FileProvider"
         android:authorities="${applicationId}.provider"
