@@ -38,7 +38,7 @@ kotlin {
 dependencies {
   implementation(projects.domain)
   implementation(projects.core.common)
-  implementation(projects.core.ui)
+  implementation(projects.presentation)
 
   implementation(libs.kotlin.stdlib)
   implementation(libs.kotlinx.coroutines.core)

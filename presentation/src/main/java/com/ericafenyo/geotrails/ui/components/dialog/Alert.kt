@@ -139,7 +139,7 @@ fun Alert(
             }) {
           Icon(
             painter = Icons.Close,
-            contentDescription = stringResource(com.ericafenyo.geotrails.core.ui.R.string.label_close),
+            contentDescription = stringResource(com.ericafenyo.geotrails.presentation.R.string.label_close),
             modifier = Modifier.size(18.dp)
           )
         }

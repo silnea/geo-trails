@@ -100,7 +100,7 @@ dependencies {
   implementation(projects.feature.diary)
   implementation(projects.feature.photo)
   implementation(projects.infrastructure)
-  implementation(projects.core.ui)
+  implementation(projects.presentation)
 
   testImplementation(libs.junit)
   androidTestImplementation(libs.androidx.test.ext.junit)

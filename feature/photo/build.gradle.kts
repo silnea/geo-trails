@@ -38,7 +38,7 @@ kotlin {
 dependencies {
   implementation(projects.domain)
   implementation(projects.core.common)
-  implementation(projects.core.ui)
+  implementation(projects.presentation)
   implementation(libs.google.play.services.location)
 
   implementation(libs.kotlin.stdlib)

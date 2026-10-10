@@ -24,6 +24,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app")
 include(":domain")
 include(":infrastructure")
+include(":presentation")
 
 // feature/
 include(":feature:tracking")
@@ -40,4 +41,3 @@ include(":feature:photo")
 // core/
 include(":core:common")
 include(":core:logger")
-include(":core:ui")

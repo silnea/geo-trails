@@ -1,7 +1,7 @@
 package com.ericafenyo.geotrails.util
 
 import android.content.Context
-import com.ericafenyo.geotrails.core.ui.R
+import com.ericafenyo.geotrails.presentation.R
 import com.ericafenyo.geotrails.model.Difficulty
 import com.ericafenyo.geotrails.model.Difficulty.CHALLENGING
 import com.ericafenyo.geotrails.model.Difficulty.DIFFICULT

@@ -24,7 +24,7 @@
 
 package com.ericafenyo.geotrails.libs.icons
 
-import com.ericafenyo.geotrails.core.ui.R
+import com.ericafenyo.geotrails.presentation.R
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.painter.Painter
