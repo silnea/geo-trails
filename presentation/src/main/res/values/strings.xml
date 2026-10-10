@@ -8,4 +8,7 @@
   <string name="label_extreme">Extreme</string>
 
   <string name="title_dashboard">Dashboard</string>
+
+  <string name="label_caption">Caption</string>
+  <string name="action_save">Save</string>
 </resources>

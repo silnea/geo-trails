@@ -52,7 +52,7 @@ import androidx.compose.ui.unit.dp
 import org.koin.compose.viewmodel.koinViewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.ericafenyo.geotrails.feature.photo.R
+import com.ericafenyo.geotrails.presentation.R
 import com.ericafenyo.geotrails.ui.theme.AppTheme
 import com.ericafenyo.geotrails.ui.components.inputs.TextField
 import com.ericafenyo.geotrails.ui.components.buttons.Button

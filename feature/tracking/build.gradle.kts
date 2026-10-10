@@ -37,7 +37,6 @@ kotlin {
 
 dependencies {
   implementation(projects.domain)
-  implementation(projects.feature.photo)
   implementation(projects.core.common)
   implementation(projects.presentation)
 

@@ -96,7 +96,6 @@ dependencies {
   implementation(projects.feature.auth)
   implementation(projects.feature.profile)
   implementation(projects.feature.diary)
-  implementation(projects.feature.photo)
   implementation(projects.infrastructure)
   implementation(projects.presentation)
 

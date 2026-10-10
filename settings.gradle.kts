@@ -32,7 +32,6 @@ include(":feature:trails")
 include(":feature:auth")
 include(":feature:profile")
 include(":feature:diary")
-include(":feature:photo")
 
 // data/
 
