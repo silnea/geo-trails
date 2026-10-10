@@ -28,7 +28,6 @@ include(":presentation")
 
 // feature/
 include(":feature:tracking")
-include(":feature:auth")
 include(":feature:profile")
 include(":feature:diary")
 

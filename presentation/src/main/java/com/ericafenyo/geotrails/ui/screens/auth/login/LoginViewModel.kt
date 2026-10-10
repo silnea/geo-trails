@@ -26,7 +26,7 @@ package com.ericafenyo.geotrails.ui.screens.auth.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.feature.auth.R
+import com.ericafenyo.geotrails.presentation.R
 import com.ericafenyo.geotrails.domain.account.AuthenticateInteractor
 import com.ericafenyo.geotrails.flux.ActionDispatcher
 import com.ericafenyo.geotrails.model.Credentials

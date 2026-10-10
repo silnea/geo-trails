@@ -59,7 +59,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.koin.compose.viewmodel.koinViewModel
-import com.ericafenyo.geotrails.feature.auth.R.string
+import com.ericafenyo.geotrails.presentation.R.string
 import com.ericafenyo.geotrails.model.UIState
 import com.ericafenyo.geotrails.ui.theme.AppTheme
 import com.ericafenyo.geotrails.ui.components.buttons.Button

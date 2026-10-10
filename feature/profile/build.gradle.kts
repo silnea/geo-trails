@@ -39,7 +39,6 @@ dependencies {
   implementation(projects.domain)
   implementation(projects.core.common)
   implementation(projects.presentation)
-  implementation(projects.feature.auth)
 
   implementation(libs.kotlin.stdlib)
   implementation(libs.kotlinx.coroutines.core)
