@@ -33,7 +33,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.ericafenyo.geotrails.domain.model.Theme
 import com.ericafenyo.geotrails.ui.screens.MainContent
-import com.ericafenyo.geotrails.ui.theme.AppTheme
+import com.ericafenyo.geotrails.presentation.shared.ui.theme.AppTheme
 import org.koin.compose.viewmodel.koinViewModel
 
 class MainActivity : ComponentActivity() {

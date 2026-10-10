@@ -38,8 +38,8 @@ import com.ericafenyo.geotrails.domain.model.CredentialsManager
 import com.ericafenyo.geotrails.ui.navigation.BottomNavigation
 import com.ericafenyo.geotrails.ui.navigation.BottomNavigationBar
 import com.ericafenyo.geotrails.ui.navigation.NavigationHost
-import com.ericafenyo.geotrails.ui.screens.auth.login.LoginNavigation
-import com.ericafenyo.geotrails.ui.screens.dashboard.DashboardNavigation
+import com.ericafenyo.geotrails.presentation.auth.login.LoginNavigation
+import com.ericafenyo.geotrails.presentation.dashboard.DashboardNavigation
 import org.koin.compose.koinInject
 
 @Composable
