@@ -22,8 +22,6 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.util
+package com.ericafenyo.geotrails.app.model
 
-fun Boolean.doOnTrue(block: () -> Boolean): Boolean {
-  return if (this) block() else false
-}
+enum class AchievementBadge { ONE, TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT, NINE }

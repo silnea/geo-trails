@@ -22,14 +22,16 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.model
+package com.ericafenyo.geotrails.app.util
 
-import kotlin.math.round
+import android.content.Intent
 
-data class Achievement(
-  val totalDistance: Double,
-  val badge: Badge
-) {
-  val progressPercent: Int = round((badge.distance / totalDistance) * 100).toInt()
-  val remainingDistance = "%.1f".format((badge.distance / totalDistance) * 100)
+
+class FileManager {
+  fun choseImage() {
+    val intent = Intent()
+    intent.type = "image/*"
+    intent.action = Intent.ACTION_GET_CONTENT
+    //startActivityForResult(Intent.createChooser(intent, "Select Picture"), PICK_IMAGE)
+  }
 }

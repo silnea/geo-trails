@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.di
+package com.ericafenyo.geotrails.app.di
 
 import android.content.ClipboardManager
 import android.content.Context
@@ -33,7 +33,7 @@ import com.ericafenyo.geotrails.app.internal.LocationProviderImpl
 import com.ericafenyo.geotrails.infrastructure.settings.DataStorePreferenceStorageImpl
 import com.ericafenyo.geotrails.domain.repository.PreferenceStorage
 import com.ericafenyo.geotrails.domain.model.CredentialsManager
-import com.ericafenyo.geotrails.util.credentials.EncryptedCredentialsManager
+import com.ericafenyo.geotrails.app.util.credentials.EncryptedCredentialsManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 

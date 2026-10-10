@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (C) 2022 Eric Afenyo
+ * Copyright (C) 2020 Eric Afenyo
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,13 +22,12 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.di
+package com.ericafenyo.geotrails.app.di
 
-import coil.ImageLoader
-import com.ericafenyo.geotrails.app.imageloader.ImageLoaderManager
-import org.koin.android.ext.koin.androidContext
+import com.ericafenyo.geotrails.app.theme.ApplicationThemeDelegate
+import com.ericafenyo.geotrails.app.theme.ThemeDelegate
 import org.koin.dsl.module
 
-val coilModule = module {
-  single<ImageLoader> { ImageLoaderManager.getCachedImageLoader(androidContext()) }
+val themeModule = module {
+  single<ThemeDelegate> { ApplicationThemeDelegate(get(), get()) }
 }

@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.util
+package com.ericafenyo.geotrails.app.util
 
 import android.content.Context
 import android.location.Location

@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (C) 2020 Eric Afenyo
+ * Copyright (C) 2021 Eric Afenyo
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,12 +22,8 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.di
+package com.ericafenyo.geotrails.app.util
 
-import com.ericafenyo.geotrails.ui.theme.ApplicationThemeDelegate
-import com.ericafenyo.geotrails.ui.theme.ThemeDelegate
-import org.koin.dsl.module
-
-val themeModule = module {
-  single<ThemeDelegate> { ApplicationThemeDelegate(get(), get()) }
+fun Boolean.doOnTrue(block: () -> Boolean): Boolean {
+  return if (this) block() else false
 }

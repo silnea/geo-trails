@@ -22,13 +22,13 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.di
+package com.ericafenyo.geotrails.app.di
 
 import com.ericafenyo.geotrails.domain.interactor.settings.GetThemeInteractor
 import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
 import com.ericafenyo.geotrails.domain.interactor.settings.SetThemeUseCase
-import com.ericafenyo.geotrails.ui.MainActivityViewModel
-import com.ericafenyo.geotrails.ui.SharedViewModel
+import com.ericafenyo.geotrails.app.MainActivityViewModel
+import com.ericafenyo.geotrails.app.SharedViewModel
 import com.ericafenyo.geotrails.presentation.auth.AuthenticationViewModel
 import com.ericafenyo.geotrails.presentation.auth.verify.VerifyAccountViewModel
 import com.ericafenyo.geotrails.presentation.trail.TrailViewModel

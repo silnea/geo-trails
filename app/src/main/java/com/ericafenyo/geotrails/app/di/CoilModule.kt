@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (C) 2021 Eric Afenyo
+ * Copyright (C) 2022 Eric Afenyo
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,14 +22,13 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.util
+package com.ericafenyo.geotrails.app.di
 
-import android.content.Context
-import android.graphics.drawable.Drawable
-import androidx.annotation.DrawableRes
-import androidx.core.content.ContextCompat
+import coil.ImageLoader
+import com.ericafenyo.geotrails.app.imageloader.ImageLoaderManager
+import org.koin.android.ext.koin.androidContext
+import org.koin.dsl.module
 
-fun Context.drawableFrom(@DrawableRes id: Int): Drawable {
-  return ContextCompat.getDrawable(this, id)!!
+val coilModule = module {
+  single<ImageLoader> { ImageLoaderManager.getCachedImageLoader(androidContext()) }
 }
-

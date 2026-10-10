@@ -22,33 +22,14 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.util.credentials
+package com.ericafenyo.geotrails.app.model
 
-import com.ericafenyo.geotrails.domain.model.Credentials
-import com.ericafenyo.geotrails.domain.model.CredentialsManager
-import com.ericafenyo.geotrails.infrastructure.shared.datastore.EncryptedPreferences
+import kotlin.math.round
 
-class EncryptedCredentialsManager constructor(
-  private val storage: EncryptedPreferences
-) : CredentialsManager {
-
-  override suspend fun saveCredentials(credentials: Credentials) {
-    storage.store(PREF_KEY_AUTH_CREDENTIALS, credentials)
-  }
-
-  override suspend fun getCredentials(): Credentials {
-    return storage.retrieve(PREF_KEY_AUTH_CREDENTIALS, Credentials::class) ?: Credentials()
-  }
-
-  override suspend fun clearCredentials() {
-    storage.remove(PREF_KEY_AUTH_CREDENTIALS)
-  }
-
-  override suspend fun hasValidCredentials(): Boolean {
-    return getCredentials().isValid()
-  }
-
-  companion object {
-    private const val PREF_KEY_AUTH_CREDENTIALS = "com.ericafenyo.geotrails.PREF_AUTH_CREDENTIALS"
-  }
+data class Achievement(
+  val totalDistance: Double,
+  val badge: Badge
+) {
+  val progressPercent: Int = round((badge.distance / totalDistance) * 100).toInt()
+  val remainingDistance = "%.1f".format((badge.distance / totalDistance) * 100)
 }

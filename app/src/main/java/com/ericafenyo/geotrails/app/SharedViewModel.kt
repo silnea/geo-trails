@@ -22,11 +22,13 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.model
+package com.ericafenyo.geotrails.app
 
-import android.graphics.drawable.Drawable
+import androidx.lifecycle.ViewModel
 
-data class Badge(
-  val icon: Drawable,
-  val distance: Double
-)
+class SharedViewModel constructor(
+//  private val authenticatedUserInteractor: AuthenticatedUserInteractor
+) : ViewModel() {
+
+  val authenticatedUser = false
+}

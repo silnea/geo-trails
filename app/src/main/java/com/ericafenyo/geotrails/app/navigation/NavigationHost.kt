@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.ui.navigation
+package com.ericafenyo.geotrails.app.navigation
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar

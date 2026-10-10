@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.ui
+package com.ericafenyo.geotrails.app
 
 import android.net.Uri
 import androidx.lifecycle.MutableLiveData
@@ -33,7 +33,7 @@ import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteracto
 import com.ericafenyo.geotrails.domain.interactor.settings.SetThemeUseCase
 import com.ericafenyo.geotrails.domain.model.Theme
 import com.ericafenyo.geotrails.domain.model.UserAuthenticationStatus
-import com.ericafenyo.geotrails.ui.theme.ThemeDelegate
+import com.ericafenyo.geotrails.app.theme.ThemeDelegate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

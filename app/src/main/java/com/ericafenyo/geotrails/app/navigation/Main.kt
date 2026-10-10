@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.ui.screens
+package com.ericafenyo.geotrails.app.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FabPosition
@@ -35,9 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.ericafenyo.geotrails.domain.model.CredentialsManager
-import com.ericafenyo.geotrails.ui.navigation.BottomNavigation
-import com.ericafenyo.geotrails.ui.navigation.BottomNavigationBar
-import com.ericafenyo.geotrails.ui.navigation.NavigationHost
 import com.ericafenyo.geotrails.presentation.auth.login.LoginNavigation
 import com.ericafenyo.geotrails.presentation.dashboard.DashboardNavigation
 import org.koin.compose.koinInject

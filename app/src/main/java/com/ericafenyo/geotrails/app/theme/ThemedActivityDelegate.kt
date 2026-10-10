@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (C) 2021 Eric Afenyo
+ * Copyright (C) 2020 Eric Afenyo
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,16 +22,42 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.util
+package com.ericafenyo.geotrails.app.theme
 
-import android.content.Intent
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.liveData
+import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
+import com.ericafenyo.geotrails.domain.model.Theme
+import com.ericafenyo.geotrails.domain.base.legacy.successOr
 
+/**
+ * Interface for delegating access to activity themes.
+ *
+ * @author Eric
+ * @since 1.0
+ *
+ * created on 2020-11-05
+ */
+interface ThemedActivityDelegate {
+    /**
+     * Allows observing of the current theme
+     */
+    val theme: LiveData<Theme>
 
-class FileManager {
-  fun choseImage() {
-    val intent = Intent()
-    intent.type = "image/*"
-    intent.action = Intent.ACTION_GET_CONTENT
-    //startActivityForResult(Intent.createChooser(intent, "Select Picture"), PICK_IMAGE)
-  }
+    /**
+     * Allows querying of the current theme synchronously
+     */
+    val currentTheme: Theme
+}
+
+class DefaultThemedActivityDelegate(
+    observeThemeInteractor: ObserveThemeInteractor
+) : ThemedActivityDelegate {
+    override val theme: LiveData<Theme> = liveData {
+        observeThemeInteractor.invoke(Unit)
+            .collect { emit(it.successOr(Theme.LIGHT)) }
+    }
+    override val currentTheme: Theme
+        get() = TODO("Not yet implemented")
+
 }

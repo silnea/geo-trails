@@ -27,11 +27,11 @@ package com.ericafenyo.geotrails
 import android.app.Application
 import org.maplibre.android.MapLibre
 import com.ericafenyo.geotrails.infrastructure.shared.database.databaseModule
-import com.ericafenyo.geotrails.di.appModule
-import com.ericafenyo.geotrails.di.coilModule
+import com.ericafenyo.geotrails.app.di.appModule
+import com.ericafenyo.geotrails.app.di.coilModule
 import com.ericafenyo.geotrails.domain.di.coroutinesModule
-import com.ericafenyo.geotrails.di.themeModule
-import com.ericafenyo.geotrails.di.viewModelModule
+import com.ericafenyo.geotrails.app.di.themeModule
+import com.ericafenyo.geotrails.app.di.viewModelModule
 import com.ericafenyo.geotrails.domain.di.domainModule
 import com.ericafenyo.geotrails.infrastructure.shared.network.networkModule
 import com.ericafenyo.geotrails.infrastructure.trail.trailDataModule

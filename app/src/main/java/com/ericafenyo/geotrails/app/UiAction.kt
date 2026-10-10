@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.ui
+package com.ericafenyo.geotrails.app
 
 enum class UiAction {
   START_TRACKING,

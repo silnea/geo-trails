@@ -22,37 +22,42 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.ui
+package com.ericafenyo.geotrails.app.theme
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.liveData
+import com.ericafenyo.geotrails.domain.base.legacy.Result.Success
+import com.ericafenyo.geotrails.domain.interactor.settings.GetThemeInteractor
+import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
 import com.ericafenyo.geotrails.domain.model.Theme
-import com.ericafenyo.geotrails.ui.screens.MainContent
-import com.ericafenyo.geotrails.presentation.shared.ui.theme.AppTheme
-import org.koin.compose.viewmodel.koinViewModel
+import com.ericafenyo.geotrails.domain.base.legacy.successOr
+import kotlinx.coroutines.runBlocking
 
-class MainActivity : ComponentActivity() {
+interface ThemeDelegate {
+  /**
+   * Allow observing theme updates
+   */
+  val theme: LiveData<Theme>
 
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    setContent {
-      val viewModel: MainActivityViewModel = koinViewModel()
-      val themeMode by viewModel.themeMode.collectAsState()
-      AppTheme(useDarkTheme = themeMode.shouldUseDarkTheme()) {
-        MainContent()
-      }
-    }
-  }
+  /**
+   * Allow accessing the current theme synchronously
+   */
+  val currentTheme: Theme
 }
 
-@Composable
-private fun Theme.shouldUseDarkTheme(): Boolean = when (this) {
-  Theme.LIGHT -> false
-  Theme.DARK -> true
-  Theme.SYSTEM -> isSystemInDarkTheme()
+class ApplicationThemeDelegate constructor(
+  private val getTheme: GetThemeInteractor,
+  private val observeTheme: ObserveThemeInteractor
+) : ThemeDelegate {
+  override val theme: LiveData<Theme> = liveData {
+    observeTheme(Unit).collect {
+      emit(it.successOr(Theme.LIGHT))
+    }
+  }
+  override val currentTheme: Theme
+    get() = runBlocking {
+      getTheme(Unit).let {
+        if (it is Success) it.data else Theme.LIGHT
+      }
+    }
 }

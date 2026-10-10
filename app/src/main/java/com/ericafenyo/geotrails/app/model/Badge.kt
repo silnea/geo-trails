@@ -22,12 +22,11 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.model
+package com.ericafenyo.geotrails.app.model
 
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
+import android.graphics.drawable.Drawable
 
-data class TextedDrawable(
-  @field:StringRes val text: Int,
-  @field:DrawableRes val icon: Int,
+data class Badge(
+  val icon: Drawable,
+  val distance: Double
 )

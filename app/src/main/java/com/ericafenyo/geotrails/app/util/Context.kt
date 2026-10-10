@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (C) 2020 Eric Afenyo
+ * Copyright (C) 2021 Eric Afenyo
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,42 +22,14 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.ui.theme
+package com.ericafenyo.geotrails.app.util
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.liveData
-import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
-import com.ericafenyo.geotrails.domain.model.Theme
-import com.ericafenyo.geotrails.domain.base.legacy.successOr
+import android.content.Context
+import android.graphics.drawable.Drawable
+import androidx.annotation.DrawableRes
+import androidx.core.content.ContextCompat
 
-/**
- * Interface for delegating access to activity themes.
- *
- * @author Eric
- * @since 1.0
- *
- * created on 2020-11-05
- */
-interface ThemedActivityDelegate {
-    /**
-     * Allows observing of the current theme
-     */
-    val theme: LiveData<Theme>
-
-    /**
-     * Allows querying of the current theme synchronously
-     */
-    val currentTheme: Theme
+fun Context.drawableFrom(@DrawableRes id: Int): Drawable {
+  return ContextCompat.getDrawable(this, id)!!
 }
 
-class DefaultThemedActivityDelegate(
-    observeThemeInteractor: ObserveThemeInteractor
-) : ThemedActivityDelegate {
-    override val theme: LiveData<Theme> = liveData {
-        observeThemeInteractor.invoke(Unit)
-            .collect { emit(it.successOr(Theme.LIGHT)) }
-    }
-    override val currentTheme: Theme
-        get() = TODO("Not yet implemented")
-
-}

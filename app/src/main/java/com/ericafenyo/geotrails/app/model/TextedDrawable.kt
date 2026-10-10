@@ -22,6 +22,12 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.model
+package com.ericafenyo.geotrails.app.model
 
-enum class AchievementBadge { ONE, TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT, NINE }
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+
+data class TextedDrawable(
+  @field:StringRes val text: Int,
+  @field:DrawableRes val icon: Int,
+)

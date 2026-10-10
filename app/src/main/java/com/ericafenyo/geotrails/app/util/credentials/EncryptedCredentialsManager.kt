@@ -22,13 +22,33 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.geotrails.ui
+package com.ericafenyo.geotrails.app.util.credentials
 
-import androidx.lifecycle.ViewModel
+import com.ericafenyo.geotrails.domain.model.Credentials
+import com.ericafenyo.geotrails.domain.model.CredentialsManager
+import com.ericafenyo.geotrails.infrastructure.shared.datastore.EncryptedPreferences
 
-class SharedViewModel constructor(
-//  private val authenticatedUserInteractor: AuthenticatedUserInteractor
-) : ViewModel() {
+class EncryptedCredentialsManager constructor(
+  private val storage: EncryptedPreferences
+) : CredentialsManager {
 
-  val authenticatedUser = false
+  override suspend fun saveCredentials(credentials: Credentials) {
+    storage.store(PREF_KEY_AUTH_CREDENTIALS, credentials)
+  }
+
+  override suspend fun getCredentials(): Credentials {
+    return storage.retrieve(PREF_KEY_AUTH_CREDENTIALS, Credentials::class) ?: Credentials()
+  }
+
+  override suspend fun clearCredentials() {
+    storage.remove(PREF_KEY_AUTH_CREDENTIALS)
+  }
+
+  override suspend fun hasValidCredentials(): Boolean {
+    return getCredentials().isValid()
+  }
+
+  companion object {
+    private const val PREF_KEY_AUTH_CREDENTIALS = "com.ericafenyo.geotrails.PREF_AUTH_CREDENTIALS"
+  }
 }
