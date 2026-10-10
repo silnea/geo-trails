@@ -29,11 +29,12 @@ import androidx.lifecycle.viewModelScope
 import com.ericafenyo.geotrails.Result
 import com.ericafenyo.geotrails.data.settings.ObserveThemeInteractor
 import com.ericafenyo.geotrails.data.settings.SetThemeUseCase
-import com.ericafenyo.geotrails.database.dao.TrailDao
 import com.ericafenyo.geotrails.domain.settings.ObserveSettingsInteractor
 import com.ericafenyo.geotrails.domain.settings.UpdateSettingsInteractor
+import com.ericafenyo.geotrails.domain.trail.GetTrailStatsInteractor
 import com.ericafenyo.geotrails.model.Settings
 import com.ericafenyo.geotrails.model.Theme
+import com.ericafenyo.tracker.data.model.getOrThrow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,7 +49,7 @@ class ProfileViewModel constructor(
   private val setTheme: SetThemeUseCase,
   private val settingsInteractor: ObserveSettingsInteractor,
   private val updateSettingsInteractor: UpdateSettingsInteractor,
-  private val trailDao: TrailDao,
+  private val getTrailStats: GetTrailStatsInteractor,
 ) : ViewModel() {
   private val _isLoading = MutableStateFlow(false)
   private val _trailStats = MutableStateFlow(Triple(0, 0.0, 0))
@@ -88,10 +89,10 @@ class ProfileViewModel constructor(
 
     viewModelScope.launch {
       runCatching {
-        val trails = trailDao.getTrails()
-        val totalTrails = trails.size
-        val totalDistance = trails.sumOf { it.distance }
-        val totalCalories = trails.sumOf { it.calories }
+        val stats = getTrailStats().getOrThrow()
+        val totalTrails = stats.totalTrails
+        val totalDistance = stats.totalDistance
+        val totalCalories = stats.totalCalories
         Timber.d("Trail stats: trails=$totalTrails, distance=$totalDistance, calories=$totalCalories")
         _trailStats.value = Triple(totalTrails, totalDistance, totalCalories)
       }.onFailure { error ->
