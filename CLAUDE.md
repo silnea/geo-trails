@@ -33,23 +33,21 @@ Clean architecture with hexagonal vocabulary. Four layer modules plus `core/*` h
 app/              Composition root: App, MainActivity, NavigationHost, Koin wiring
 domain/           Pure Kotlin. Models, interactors, repository interfaces (ports). Depends on nothing
 infrastructure/   Adapters: Room, Retrofit, DataStore, repository implementations, workers. Depends on domain
-feature/*         UI today (auth, dashboard, diary, explore, photo, profile, tracking, trails).
-                  Target: merged into one `presentation` module. Depends on domain
+presentation/    Compose screens, ViewModels, navigation graphs, shared UI and theme. Depends on domain
 core/
   common/         Shared utilities
   logger/         Timber abstraction
-  ui/             Shared Composables, theme, icons, Store<S,A> interface
 ```
 
 ### Layer Dependencies
 
 ```
-app ──► feature/* ──► domain ◄── infrastructure
+app ──► presentation ──► domain ◄── infrastructure
 ```
 
 - `domain` owns the models and the repository interfaces. `infrastructure` implements them.
-- Features never depend on `infrastructure`. Only `app` sees both.
-- Features should not depend on each other. Two exceptions remain: `profile → auth`, `tracking → photo`.
+- `presentation` never depends on `infrastructure`. Only `app` sees both.
+- Features inside `presentation` should not import each other. Nothing enforces this yet (planned Konsist test).
 - Packages: `domain.<role>` (`model`, `repository`, `interactor`); adapters group by feature. The package rename is not done yet, so packages are still `com.ericafenyo.geotrails.*` and `repositories.*`.
 
 ### Dependency Injection — Koin 4.2

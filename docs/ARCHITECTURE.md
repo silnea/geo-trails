@@ -170,7 +170,7 @@ The codebase is moving to the structure above in five steps. Each step leaves `.
 | 2 | Move models into `domain`; `domain` is a pure Kotlin module | Done |
 | 3 | Merge `data/*`, `database`, `network`, `core/datastore` and `core/serialization` into `infrastructure` | Merged. Entities, DTOs and mappers are still to do |
 | 3b | Cut features off from `infrastructure` | Done. Only `app` depends on it |
-| 4 | Merge `feature/*` and `core/ui` into `presentation` | To do |
+| 4 | Merge `feature/*` and `core/ui` into `presentation` | Done |
 | 5 | Rename packages to the scheme in [Packages](#packages) | To do |
 
 The old tracker (service, receiver, state store, analysis pipeline) was removed. geo-sense replaces it.
@@ -179,6 +179,6 @@ Open items:
 
 - Entity, DTO and domain model separation inside `infrastructure`. The Room entities and Retrofit DTOs still share types with `domain` in places.
 - Sensor storage (`SensorRepository`, the accelerometer and sensor tables). The removed collector was its only writer. Decide whether geo-sense replaces it.
-- Two feature-to-feature dependencies: `profile` to `auth`, and `tracking` to `photo`.
+- Features now share one module, so the compiler no longer stops one feature importing another. A Konsist test should enforce rule 2.
 - Two interactor base families in `domain`, one built on `tracker.data.model.Result` and one on `geotrails.Result`. Unify them.
 - Konsist tests are not added yet.
