@@ -11,7 +11,7 @@ There are four modules. Each one is a layer.
 | Module | Role | Depends on |
 |---|---|---|
 | `domain` | The core: models, interactors, repository interfaces (ports) | nothing |
-| `infrastructure` | Driven adapters: Room, Retrofit, DataStore, geo-sense, services, workers, repository implementations | `domain` |
+| `infrastructure` | Driven adapters: Room, Retrofit, DataStore, geo-sense, workers, repository implementations | `domain` |
 | `presentation` | Driving adapter: Compose screens, ViewModels, navigation graphs, theme | `domain` |
 | `app` | Composition root: `Application`, `MainActivity`, Koin wiring, navigation host | all three |
 
@@ -55,7 +55,7 @@ infrastructure.trail                 TrailRepositoryImpl (internal), trailInfras
 infrastructure.trail.local           TrailEntity, TrailDao
 infrastructure.trail.remote          TrailDto, TrailService
 infrastructure.trail.mapper          TrailMapper
-infrastructure.tracking              TrackerService, geo-sense adapter
+infrastructure.tracking              geo-sense adapter
 infrastructure.sync                  sync worker
 infrastructure.shared.database       AppDatabase, type converters
 infrastructure.shared.network        OkHttp, Retrofit, AccessTokenHttpInterceptor
@@ -121,7 +121,7 @@ Composable ──action──► ViewModel ──► Interactor ──► Reposi
 ## Data
 
 - Room is the single source of truth. The UI observes the database; the network refreshes it.
-- `TrackerService` processes actions serially through a channel. Elapsed time derives from the stored start time and pause events, so it survives process death.
+- Trip tracking comes from the geo-sense SDK, behind a port in `domain`. Elapsed time derives from the stored start time and pause events, so it survives process death.
 - Pre-release, the database uses destructive migration. Add real migrations before the first public release.
 
 ## Logging and utilities
@@ -162,14 +162,23 @@ Test `domain` most. It has no framework dependencies, so its tests run fast on t
 
 ## Migration
 
-Current state: about 24 modules (`core/*`, `data/*`, `feature/*`, `database`, `network`, `domain`). `domain` depends on `data/*`, most repository interfaces live in `data/*`, and models live in `core/model`.
+The codebase is moving to the structure above in five steps. Each step leaves `./gradlew build` passing.
 
-Order of work:
+| # | Step | Status |
+|---|---|---|
+| 1 | Move repository interfaces into `domain`; `data/*` depends on `domain` | Done |
+| 2 | Move models into `domain`; `domain` is a pure Kotlin module | Done |
+| 3 | Merge `data/*`, `database`, `network`, `core/datastore` and `core/serialization` into `infrastructure` | Merged. Entities, DTOs and mappers are still to do |
+| 3b | Cut features off from `infrastructure` | Done. Only `app` depends on it |
+| 4 | Merge `feature/*` and `core/ui` into `presentation` | To do |
+| 5 | Rename packages to the scheme in [Packages](#packages) | To do |
 
-1. Move the repository interfaces into `domain` and reverse the dependency, so `data/*` depends on `domain`. Add the `konsist-test` module.
-2. Move the models from `core/model` into `domain`, and make `domain` a JVM module. Move adapter concerns (`HttpException`, `UIState`, `CredentialsManager`) out of the models.
-3. Merge `data/*`, `database`, `network`, `core/datastore` and `core/serialization` into `infrastructure`, adding entities, DTOs and mappers. Remove the leftover `com.ericafenyo.tracker.data.model` package.
-4. Merge `feature/*` and `core/ui` into `presentation`.
-5. Rename packages to the scheme in [Packages](#packages).
+The old tracker (service, receiver, state store, analysis pipeline) was removed. geo-sense replaces it.
 
-Each step should leave `./gradlew build` passing.
+Open items:
+
+- Entity, DTO and domain model separation inside `infrastructure`. The Room entities and Retrofit DTOs still share types with `domain` in places.
+- Sensor storage (`SensorRepository`, the accelerometer and sensor tables). The removed collector was its only writer. Decide whether geo-sense replaces it.
+- Two feature-to-feature dependencies: `profile` to `auth`, and `tracking` to `photo`.
+- Two interactor base families in `domain`, one built on `tracker.data.model.Result` and one on `geotrails.Result`. Unify them.
+- Konsist tests are not added yet.
