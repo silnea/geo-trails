@@ -25,6 +25,7 @@
 package com.ericafenyo.geotrails.repositories.trail
 
 import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.model.TrailRecord
 import com.ericafenyo.geotrails.model.TrailStats
 import kotlinx.coroutines.flow.Flow
 
@@ -58,4 +59,9 @@ interface TrailRepository {
    * Returns totals across all recorded trails.
    */
   suspend fun stats(): TrailStats
+
+  /**
+   * Stores a finished trail locally.
+   */
+  suspend fun save(record: TrailRecord)
 }

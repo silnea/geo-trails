@@ -27,6 +27,7 @@ package com.ericafenyo.geotrails.domain
 import com.ericafenyo.geotrails.domain.account.AuthenticateInteractor
 import com.ericafenyo.geotrails.domain.account.AuthenticatedUserInteractor
 import com.ericafenyo.geotrails.domain.trail.GetTrailStatsInteractor
+import com.ericafenyo.geotrails.domain.trail.SaveTrailInteractor
 import com.ericafenyo.geotrails.domain.trail.TrailInteractor
 import com.ericafenyo.geotrails.domain.trail.TrailsInteractor
 import com.ericafenyo.geotrails.domain.trail.LoadTrailsInteractor
@@ -35,6 +36,7 @@ import com.ericafenyo.geotrails.domain.authentication.UserAuthenticationStatusIm
 import com.ericafenyo.geotrails.domain.photo.SavePhotoInteractor
 import com.ericafenyo.geotrails.domain.settings.ObserveSettingsInteractor
 import com.ericafenyo.geotrails.domain.settings.UpdateSettingsInteractor
+import com.ericafenyo.geotrails.domain.tracking.GetTripSummaryInteractor
 import com.ericafenyo.geotrails.domain.tracking.LabelTripInteractor
 import com.ericafenyo.geotrails.domain.tracking.ObserveActiveTripInteractor
 import com.ericafenyo.geotrails.domain.tracking.ObserveElapsedTimeInteractor
@@ -53,6 +55,8 @@ val domainModule = module {
   factory { TrailInteractor(get(), get(named("io"))) }
   factory { TrailsInteractor(get(), get(named("io"))) }
   factory { GetTrailStatsInteractor(get(), get(named("io"))) }
+  factory { SaveTrailInteractor(get(), get(named("io"))) }
+  factory { GetTripSummaryInteractor(get(), get(named("io"))) }
   factory { LoadTrailsInteractor(get(), get(named("io"))) }
   factory { UpdateTrailsInteractor(get(), get(named("io"))) }
   factory { SavePhotoInteractor(get(), get(named("io"))) }

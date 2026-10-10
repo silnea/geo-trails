@@ -26,6 +26,7 @@ package com.ericafenyo.geotrails.repositories.trip
 
 import com.ericafenyo.geotrails.model.TransportMode
 import com.ericafenyo.geotrails.model.LiveTrail
+import com.ericafenyo.geotrails.model.RoutePoint
 import kotlinx.coroutines.flow.Flow
 
 // M-7: Interface lives in :domain so the dependency arrow points data → domain, not the reverse.
@@ -53,4 +54,10 @@ interface TripRepository {
    * Only counts closed pause intervals (i.e. resume was called).
    */
   fun observeTotalPausedMs(tripId: String): Flow<Long>
+
+  /** Returns the trip with the given id, or null if it does not exist. */
+  suspend fun getTrip(tripId: String): LiveTrail?
+
+  /** Returns the recorded positions of the trip, oldest first. */
+  suspend fun getRoute(tripId: String): List<RoutePoint>
 }

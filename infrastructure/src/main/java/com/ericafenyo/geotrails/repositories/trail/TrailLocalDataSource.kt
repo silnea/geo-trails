@@ -25,7 +25,9 @@
 package com.ericafenyo.geotrails.repositories.trail
 
 import com.ericafenyo.geotrails.database.dao.TrailDao
+import com.ericafenyo.geotrails.database.entity.TrailEntity
 import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.model.TrailRecord
 import com.ericafenyo.geotrails.model.TrailStats
 
 import kotlinx.coroutines.flow.Flow
@@ -47,6 +49,25 @@ class TrailLocalDataSource constructor(private val dao: TrailDao) {
       totalTrails = trails.size,
       totalDistance = trails.sumOf { it.distance },
       totalCalories = trails.sumOf { it.calories },
+    )
+  }
+
+  suspend fun insert(record: TrailRecord) {
+    dao.insert(
+      TrailEntity(
+        id = record.id,
+        title = record.title,
+        description = record.description,
+        speed = record.averageSpeed,
+        duration = record.durationSeconds,
+        distance = record.distance,
+        calories = record.calories,
+        startTime = record.startTime,
+        endTime = record.endTime,
+        imagePath = "",
+        transportMode = record.transportMode?.name,
+        altitude = record.altitude,
+      )
     )
   }
 }

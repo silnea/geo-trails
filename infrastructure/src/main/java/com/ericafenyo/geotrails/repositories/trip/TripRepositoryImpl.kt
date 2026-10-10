@@ -27,6 +27,7 @@ package com.ericafenyo.geotrails.repositories.trip
 import com.ericafenyo.geotrails.database.entity.LiveTrailEntity
 import com.ericafenyo.geotrails.model.TransportMode
 import com.ericafenyo.geotrails.model.LiveTrail
+import com.ericafenyo.geotrails.model.RoutePoint
 import com.ericafenyo.geotrails.model.TripStatus
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID
@@ -73,4 +74,8 @@ class TripRepositoryImpl(
 
   override fun observeTotalPausedMs(tripId: String): Flow<Long> =
     localSource.observeTotalPausedMs(tripId)
+
+  override suspend fun getTrip(tripId: String): LiveTrail? = localSource.getTrip(tripId)
+
+  override suspend fun getRoute(tripId: String): List<RoutePoint> = localSource.getRoute(tripId)
 }

@@ -24,12 +24,14 @@
 
 package com.ericafenyo.geotrails.repositories.trip
 
+import com.ericafenyo.geotrails.database.dao.GpsReadingDao
 import com.ericafenyo.geotrails.database.dao.PauseEventDao
 import com.ericafenyo.geotrails.database.dao.LiveTrailDao
 import com.ericafenyo.geotrails.database.entity.PauseEventEntity
 import com.ericafenyo.geotrails.database.entity.LiveTrailEntity
 import com.ericafenyo.geotrails.model.TransportMode
 import com.ericafenyo.geotrails.model.LiveTrail
+import com.ericafenyo.geotrails.model.RoutePoint
 import com.ericafenyo.geotrails.model.TripStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -38,6 +40,7 @@ import java.time.Instant
 class LiveTrailLocalDataSource(
   private val dao: LiveTrailDao,
   private val pauseEventDao: PauseEventDao,
+  private val gpsReadingDao: GpsReadingDao,
 ) {
 
   suspend fun insert(entity: LiveTrailEntity) = dao.insert(entity)
@@ -45,6 +48,11 @@ class LiveTrailLocalDataSource(
   suspend fun update(entity: LiveTrailEntity) = dao.update(entity)
 
   suspend fun getById(id: String): LiveTrailEntity? = dao.getById(id)
+
+  suspend fun getTrip(id: String): LiveTrail? = dao.getById(id)?.toDomain()
+
+  suspend fun getRoute(tripId: String): List<RoutePoint> =
+    gpsReadingDao.getByTripId(tripId).map { RoutePoint(it.latitude, it.longitude, it.altitude) }
 
   fun observeActiveTrip(): Flow<LiveTrail?> = dao.observeActiveTrip().map { it?.toDomain() }
 

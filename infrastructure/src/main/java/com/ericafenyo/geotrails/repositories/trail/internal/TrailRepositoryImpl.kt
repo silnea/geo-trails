@@ -25,6 +25,7 @@
 package com.ericafenyo.geotrails.repositories.trail.internal
 
 import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.model.TrailRecord
 import com.ericafenyo.geotrails.model.TrailStats
 import com.ericafenyo.geotrails.network.trail.TrailService
 import com.ericafenyo.geotrails.repositories.trail.TrailLocalDataSource
@@ -56,4 +57,6 @@ fun trailRepository(
   }
 
   override suspend fun stats(): TrailStats = localSource.stats()
+
+  override suspend fun save(record: TrailRecord) = localSource.insert(record)
 }
