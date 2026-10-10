@@ -61,7 +61,7 @@ val viewModelModule = module {
   viewModel { DashboardViewModel() }
   viewModel { DiaryViewModel(get()) }
   viewModel { EditTrailViewModel(get(), get(), get()) }
-  viewModel { TrackerViewModel(get(), get(), get(), get(), get()) }
+  viewModel { TrackerViewModel(get(), get(), get()) }
   viewModel { PhotosViewModel(get(), get()) }
   viewModel { ProfileViewModel(get(), get(), get(), get(), get()) }
 }

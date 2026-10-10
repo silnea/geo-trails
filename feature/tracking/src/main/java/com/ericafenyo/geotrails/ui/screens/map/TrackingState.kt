@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (C) 2022 Eric Afenyo
+ * Copyright (C) 2026 Eric Afenyo
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,24 +22,9 @@
  * SOFTWARE.
  */
 
-package com.ericafenyo.tracker
+package com.ericafenyo.geotrails.ui.screens.map
 
-import com.ericafenyo.tracker.analysis.Analyser
-import com.ericafenyo.tracker.database.Cache
-import com.ericafenyo.tracker.database.analyzed.AnalyzedData
-import com.ericafenyo.tracker.database.analyzed.AnalyzedDataCache
-import com.ericafenyo.tracker.database.record.Record
-import com.ericafenyo.tracker.database.record.RecordCache
-import org.koin.android.ext.koin.androidContext
-import org.koin.dsl.module
-
-val trackerModule = module {
-  single { TrackerStateStore(androidContext()) }
-  single { Tracker(androidContext()) }
-  // M-9: RecordCache registered as Koin single — replaces hand-rolled getInstance() singleton
-  single<Cache<Record>> { RecordCache(androidContext()) }
-  // M-9: AnalyzedDataCache registered as Koin single — replaces hand-rolled getInstance() singleton
-  single<Cache<AnalyzedData>> { AnalyzedDataCache(androidContext()) }
-  // M-9: Analyser injected with Cache<Record> and Cache<AnalyzedData> — no more getInstance() calls
-  single { Analyser(androidContext(), get(), get()) }
-}
+/**
+ * What the tracking screen shows. Derived from the active trip.
+ */
+enum class TrackingState { IDLE, ONGOING, PAUSE }

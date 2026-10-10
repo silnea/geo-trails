@@ -41,7 +41,6 @@ import com.ericafenyo.geotrails.repositories.user.userDataModule
 import com.ericafenyo.geotrails.repositories.photo.photoDataModule
 import com.ericafenyo.geotrails.repositories.trip.trackingDataModule
 import com.ericafenyo.libs.storage.storageModule
-import com.ericafenyo.tracker.trackerModule
 import com.ericafenyo.geotrails.BuildConfig
 import io.sentry.android.core.SentryAndroid
 import io.sentry.android.timber.SentryTimberIntegration
@@ -70,7 +69,6 @@ class App : Application() {
         trackingDataModule,
         coroutinesModule,
         domainModule,
-        trackerModule,
         appModule,
         coilModule,
         themeModule,

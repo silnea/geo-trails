@@ -7,11 +7,4 @@
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 
-  <application>
-    <service
-        android:name=".TrackerService"
-        android:foregroundServiceType="location" />
-
-    <receiver android:name=".location.LocationUpdatesReceiver" />
-  </application>
 </manifest>

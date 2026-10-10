@@ -38,8 +38,6 @@ import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.PAUSE
 import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.RESUME
 import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.START
 import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.STOP
-import com.ericafenyo.tracker.Tracker
-import com.ericafenyo.tracker.TrackerStateStore
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -50,8 +48,6 @@ import kotlinx.coroutines.launch
 
 // M-2: Now implements Store<TrackerUiState, TrackingScreenAction>
 class TrackerViewModel constructor(
-  private val tracker: Tracker,
-  private val stateStore: TrackerStateStore,
   private val observeActiveTrip: ObserveActiveTripInteractor,
   private val observeElapsedTime: ObserveElapsedTimeInteractor,
   private val labelTrip: LabelTripInteractor,
@@ -62,13 +58,13 @@ class TrackerViewModel constructor(
 
   override val state: StateFlow<TrackerUiState>
     get() = combine(
-      stateStore.state,
       observeActiveTrip.observe(),
       observeElapsedTime.observe(),
-    ) { trackerState, activeLiveTrail: LiveTrail?, elapsedMs: Long ->
+    ) { activeLiveTrail: LiveTrail?, elapsedMs: Long ->
       TrackerUiState.Success(
-        isRecording = trackerState == Tracker.State.ONGOING,
-        isPaused = trackerState == Tracker.State.PAUSE,
+        isRecording = activeLiveTrail?.status == TripStatus.RECORDING,
+        // TODO(geo-sense): pause state comes from the SDK once it replaces the old tracker.
+        isPaused = false,
         elapsedMs = elapsedMs,
         showLabelSheet = activeLiveTrail?.status == TripStatus.COMPLETED,
         activeTripId = activeLiveTrail?.id,
@@ -82,10 +78,8 @@ class TrackerViewModel constructor(
 
   override fun dispatch(action: TrackingScreenAction) {
     when (action) {
-      START -> tracker.start()
-      STOP  -> tracker.stop()
-      PAUSE -> tracker.pause()
-      RESUME -> tracker.resume()
+      // TODO(geo-sense): start, stop, pause and resume call the SDK once it is wired in.
+      START, STOP, PAUSE, RESUME -> Unit
       is LABEL_TRIP -> viewModelScope.launch {
         labelTrip(LabelTripParams(tripId = action.tripId, mode = action.mode))
         _navigationEvent.send(TrackerNavigationEvent.EditTrail(action.tripId))

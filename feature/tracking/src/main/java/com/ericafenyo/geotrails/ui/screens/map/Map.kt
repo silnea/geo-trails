@@ -66,7 +66,6 @@ import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.STOP
 import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.TOGGLE_LOCK
 import com.ericafenyo.geotrails.ui.screens.photo.AddPhoto
 import com.ericafenyo.tracker.R
-import com.ericafenyo.tracker.Tracker
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.Granularity
 import com.google.android.gms.location.LocationServices
@@ -117,9 +116,9 @@ fun Map(
   state: TrackerUiState.Success
 ) {
   val trackerState = when {
-    state.isRecording -> Tracker.State.ONGOING
-    state.isPaused -> Tracker.State.PAUSE
-    else -> Tracker.State.IDLE
+    state.isRecording -> TrackingState.ONGOING
+    state.isPaused -> TrackingState.PAUSE
+    else -> TrackingState.IDLE
   }
   val context: Context = LocalContext.current
   var showAddPhotoDialog by remember { mutableStateOf(false) }

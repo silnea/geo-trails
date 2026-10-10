@@ -51,10 +51,9 @@ import com.ericafenyo.geotrails.model.Distance
 import com.ericafenyo.geotrails.model.Energy
 import com.ericafenyo.geotrails.ui.theme.AppTheme
 import com.ericafenyo.tracker.R
-import com.ericafenyo.tracker.Tracker
-import com.ericafenyo.tracker.Tracker.State.IDLE
-import com.ericafenyo.tracker.Tracker.State.ONGOING
-import com.ericafenyo.tracker.Tracker.State.PAUSE
+import com.ericafenyo.geotrails.ui.screens.map.TrackingState.IDLE
+import com.ericafenyo.geotrails.ui.screens.map.TrackingState.ONGOING
+import com.ericafenyo.geotrails.ui.screens.map.TrackingState.PAUSE
 
 @Composable
 fun CardLiveTrail(
@@ -62,7 +61,7 @@ fun CardLiveTrail(
   time: String = "01 : 20 : 05",
   distance: Distance = Distance.kilometers(24.0),
   energy: Energy = Energy.calories(1050.0),
-  trackerState: Tracker.State,
+  trackerState: TrackingState,
   // M-2: TrackingScreenAction replaces the old (now-deleted) TrackerAction UI type
   dispatch: (action: TrackingScreenAction) -> Unit,
 ) {
@@ -210,7 +209,7 @@ private fun CardLiveTrailPreview() {
         time = "01 : 20 : 05",
         distance = Distance.kilometers(24.0),
         energy = Energy.calories(1050.0),
-        trackerState = Tracker.State.ONGOING,
+        trackerState = TrackingState.ONGOING,
         dispatch = {}
       )
     }
