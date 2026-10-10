@@ -95,7 +95,6 @@ dependencies {
   implementation(projects.feature.trails)
   implementation(projects.feature.auth)
   implementation(projects.feature.profile)
-  implementation(projects.feature.explore)
   implementation(projects.feature.diary)
   implementation(projects.feature.photo)
   implementation(projects.infrastructure)

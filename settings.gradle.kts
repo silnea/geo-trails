@@ -31,7 +31,6 @@ include(":feature:tracking")
 include(":feature:trails")
 include(":feature:auth")
 include(":feature:profile")
-include(":feature:explore")
 include(":feature:diary")
 include(":feature:photo")
 
