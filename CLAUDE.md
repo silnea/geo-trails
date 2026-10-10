@@ -19,51 +19,38 @@ You are the **Android Lead** for geo-trails. You own this repository, coordinate
 ## Required `gradle.properties`
 
 - `API_SERVER_URL` — backend base URL
-- `MAPBOX_PUBLIC_TOKEN`
-- `MAPBOX_DOWNLOAD_TOKEN`
 - `SENTRY_DSN` (optional)
 
 ## Architecture (snapshot — refactor in progress)
 
+Full detail, rules and migration status: `docs/ARCHITECTURE.md`.
+
 ### Module Structure
 
+Clean architecture with hexagonal vocabulary. Four layer modules plus `core/*` helpers:
+
 ```
-app/              Entry point, MainActivity, NavigationHost, DI wiring
+app/              Composition root: App, MainActivity, NavigationHost, Koin wiring
+domain/           Pure Kotlin. Models, interactors, repository interfaces (ports). Depends on nothing
+infrastructure/   Adapters: Room, Retrofit, DataStore, repository implementations, workers. Depends on domain
+feature/*         UI today (auth, dashboard, diary, explore, photo, profile, tracking, trails).
+                  Target: merged into one `presentation` module. Depends on domain
 core/
   common/         Shared utilities
-  datastore/      DataStore helpers
   logger/         Timber abstraction
-  model/          Domain models: Trip, TransportMode, Coordinate, Quests…
-  serialization/  Kotlinx serialization helpers
   ui/             Shared Composables, theme, icons, Store<S,A> interface
-data/
-  adventures/     AdventureRepository + AdventureLocalDataSource
-  auth/           AuthRepository
-  photo/          PhotoRepository
-  settings/       SettingsRepository
-  tracking/       TripRepository, PauseEventRepository
-  user/           UserRepository
-database/         Room AppDatabase (v3), DAOs, entities, type converters
-domain/           Interactors: FlowInteractor, ParameterizedFlowInteractor bases
-feature/
-  adventures/     Adventures list + detail screens
-  auth/           Login, register, verify screens
-  dashboard/      Dashboard screen
-  diary/          Diary / edit adventure screen
-  explore/        Explore screen
-  photo/          Photo capture screen
-  profile/        Profile + settings screen
-  tracking/       Map screen, TrackerService, TrackerViewModel, sensor pipeline
-network/          Retrofit services, OkHttp, AccessTokenHttpInterceptor
 ```
 
 ### Layer Dependencies
 
 ```
-feature/ → domain/ → data/ → database/ + network/
-feature/ → core/ui
-data/    → core/model + database/ + network/
+app ──► feature/* ──► domain ◄── infrastructure
 ```
+
+- `domain` owns the models and the repository interfaces. `infrastructure` implements them.
+- Features never depend on `infrastructure`. Only `app` sees both.
+- Features should not depend on each other. Two exceptions remain: `profile → auth`, `tracking → photo`.
+- Packages: `domain.<role>` (`model`, `repository`, `interactor`); adapters group by feature. The package rename is not done yet, so packages are still `com.ericafenyo.geotrails.*` and `repositories.*`.
 
 ### Dependency Injection — Koin 4.2
 
@@ -81,7 +68,7 @@ data/    → core/model + database/ + network/
 ### State Management
 
 - ViewModels expose `StateFlow<State>`; Composables use `collectAsState()`
-- Tracker: `Store<UiState, Action>` dispatch pattern; `TrackerService` processes via `Channel<TrackerAction>` (serial)
+- Tracking screen: `Store<UiState, Action>` dispatch pattern. The old tracker service was removed; geo-sense will replace it (start, pause, resume and stop are `TODO(geo-sense)` no-ops)
 - Elapsed time: derived from `Trip.startTime` + `PauseEventEntity` rows — survives process death
 
 ### Database — Room 2.8.4
