@@ -50,7 +50,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.ericafenyo.geotrails.feature.trails.R
+import com.ericafenyo.geotrails.presentation.R
 import com.ericafenyo.geotrails.model.Address
 import com.ericafenyo.geotrails.model.Difficulty
 import com.ericafenyo.geotrails.model.Difficulty.EXTREME
