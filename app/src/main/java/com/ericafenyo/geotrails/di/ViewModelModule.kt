@@ -60,7 +60,7 @@ val viewModelModule = module {
   viewModel { LoginViewModel(get(), get(), get()) }
   viewModel { DashboardViewModel() }
   viewModel { DiaryViewModel(get()) }
-  viewModel { EditTrailViewModel(get(), get(), get(), get()) }
+  viewModel { EditTrailViewModel(get(), get(), get()) }
   viewModel { TrackerViewModel(get(), get(), get(), get(), get()) }
   viewModel { PhotosViewModel(get(), get()) }
   viewModel { ProfileViewModel(get(), get(), get(), get(), get()) }

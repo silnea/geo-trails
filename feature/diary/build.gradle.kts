@@ -37,7 +37,6 @@ kotlin {
 
 dependencies {
   implementation(projects.domain)
-  implementation(projects.infrastructure)
   implementation(projects.core.common)
   implementation(projects.core.ui)
 

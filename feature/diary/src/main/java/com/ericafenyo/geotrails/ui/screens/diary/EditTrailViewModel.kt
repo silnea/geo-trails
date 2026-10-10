@@ -27,11 +27,12 @@ package com.ericafenyo.geotrails.ui.screens.diary
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.database.dao.GpsReadingDao
-import com.ericafenyo.geotrails.database.dao.LiveTrailDao
-import com.ericafenyo.geotrails.database.dao.TrailDao
-import com.ericafenyo.geotrails.database.entity.TrailEntity
+import com.ericafenyo.geotrails.domain.trail.SaveTrailInteractor
+import com.ericafenyo.geotrails.domain.tracking.GetTripSummaryInteractor
 import com.ericafenyo.geotrails.model.TransportMode
+import com.ericafenyo.geotrails.model.TripSummary
+import com.ericafenyo.tracker.data.model.Result
+import com.ericafenyo.tracker.data.model.successOr
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -44,12 +45,13 @@ import java.time.Instant
 
 class EditTrailViewModel(
   savedStateHandle: SavedStateHandle,
-  private val liveTrailDao: LiveTrailDao,
-  private val gpsReadingDao: GpsReadingDao,
-  private val trailDao: TrailDao,
+  private val getTripSummary: GetTripSummaryInteractor,
+  private val saveTrail: SaveTrailInteractor,
 ) : ViewModel() {
 
   private val tripId: String = checkNotNull(savedStateHandle["tripId"])
+
+  private var summary: TripSummary? = null
 
   private val _state = MutableStateFlow(EditTrailUiState())
   val state: StateFlow<EditTrailUiState> = _state.asStateFlow()
@@ -63,36 +65,23 @@ class EditTrailViewModel(
 
   private fun loadTrip() {
     viewModelScope.launch {
-      val liveTrail = liveTrailDao.getById(tripId)
-      if (liveTrail == null) {
-        Timber.w("No LiveTrailEntity found for tripId=%s", tripId)
+      val loaded = getTripSummary(tripId).successOr(null)
+      if (loaded == null) {
+        Timber.w("No trip summary found for tripId=%s", tripId)
         return@launch
       }
-
-      val gpsReadings = gpsReadingDao.getByTripId(tripId)
-
-      // Compute metrics from GPS data
-      val distance = computeDistance(gpsReadings.map { it.latitude to it.longitude })
-      val startTime = liveTrail.startTime
-      val endTime = liveTrail.endTime ?: System.currentTimeMillis()
-      val durationSeconds = (endTime - startTime) / 1000
-      val avgSpeed = if (durationSeconds > 0) distance / durationSeconds else 0.0
-      val maxAltitude = gpsReadings.mapNotNull { it.altitude }.maxOrNull() ?: 0.0
-
-      val transportMode = liveTrail.transportMode?.let {
-        runCatching { TransportMode.valueOf(it) }.getOrNull()
-      }
+      summary = loaded
 
       _state.update {
         it.copy(
-          tripId = tripId,
-          transportMode = transportMode,
-          startTime = Instant.ofEpochMilli(startTime),
-          endTime = Instant.ofEpochMilli(endTime),
-          distance = distance,
-          durationSeconds = durationSeconds,
-          averageSpeed = avgSpeed,
-          altitude = maxAltitude,
+          tripId = loaded.tripId,
+          transportMode = loaded.transportMode,
+          startTime = loaded.startTime,
+          endTime = loaded.endTime,
+          distance = loaded.distance,
+          durationSeconds = loaded.durationSeconds,
+          averageSpeed = loaded.averageSpeed,
+          altitude = loaded.altitude,
           isLoaded = true,
         )
       }
@@ -116,72 +105,21 @@ class EditTrailViewModel(
 
   private fun save() {
     val current = _state.value
+    val tripSummary = summary ?: return
     if (current.isSaving) return
 
     _state.update { it.copy(isSaving = true) }
 
     viewModelScope.launch {
-      try {
-        val entity = TrailEntity(
-          id = current.tripId,
-          title = current.title.ifBlank { "Untitled Trail" },
-          description = current.description,
-          speed = current.averageSpeed,
-          duration = current.durationSeconds,
-          distance = current.distance,
-          calories = estimateCalories(current.durationSeconds, current.transportMode),
-          startTime = current.startTime,
-          endTime = current.endTime,
-          imagePath = "",
-          transportMode = current.transportMode?.name,
-          altitude = current.altitude,
-        )
-        trailDao.insert(entity)
-        Timber.d("Trail saved: id=%s title=%s", entity.id, entity.title)
-
+      val result = saveTrail(SaveTrailInteractor.Params(tripSummary, current.title, current.description))
+      if (result is Result.Success) {
+        Timber.d("Trail saved: id=%s", tripSummary.tripId)
         _navigationEvent.send(EditTrailNavigationEvent.SaveComplete)
-      } catch (e: Exception) {
-        Timber.e(e, "Failed to save trail")
+      } else {
+        Timber.e((result as? Result.Error)?.exception, "Failed to save trail")
         _state.update { it.copy(isSaving = false) }
       }
     }
-  }
-
-  private fun computeDistance(points: List<Pair<Double, Double>>): Double {
-    if (points.size < 2) return 0.0
-    var total = 0.0
-    for (i in 1 until points.size) {
-      total += haversine(
-        points[i - 1].first, points[i - 1].second,
-        points[i].first, points[i].second
-      )
-    }
-    return total
-  }
-
-  private fun haversine(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
-    val r = 6371000.0 // Earth radius in meters
-    val dLat = Math.toRadians(lat2 - lat1)
-    val dLon = Math.toRadians(lon2 - lon1)
-    val a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) *
-      Math.sin(dLon / 2) * Math.sin(dLon / 2)
-    val c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
-    return r * c
-  }
-
-  private fun estimateCalories(durationSeconds: Long, mode: TransportMode?): Int {
-    // Simple MET-based estimate: calories = MET * weight(kg) * hours
-    // Assuming average weight of 70 kg
-    val hours = durationSeconds / 3600.0
-    val met = when (mode) {
-      TransportMode.WALK -> 3.5
-      TransportMode.BIKE -> 6.8
-      TransportMode.RUN -> 9.8
-      TransportMode.HIKE -> 6.0
-      null -> 2.0
-    }
-    return (met * 70.0 * hours).toInt()
   }
 }
 
