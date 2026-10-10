@@ -26,9 +26,9 @@ package com.ericafenyo.geotrails.ui.screens.dashboard
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.model.CaloriesQuest
-import com.ericafenyo.geotrails.model.DistanceQuest
-import com.ericafenyo.geotrails.model.Quests
+import com.ericafenyo.geotrails.domain.model.CaloriesQuest
+import com.ericafenyo.geotrails.domain.model.DistanceQuest
+import com.ericafenyo.geotrails.domain.model.Quests
 import com.ericafenyo.geotrails.ui.Store
 import com.ericafenyo.geotrails.ui.screens.dashboard.DashboardAction.LogTest
 import kotlinx.coroutines.flow.SharingStarted

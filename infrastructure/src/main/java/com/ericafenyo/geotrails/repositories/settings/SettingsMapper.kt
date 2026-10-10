@@ -25,7 +25,7 @@
 package com.ericafenyo.geotrails.repositories.settings
 
 import com.ericafenyo.geotrails.database.entity.SettingsEntity
-import com.ericafenyo.geotrails.model.Settings
+import com.ericafenyo.geotrails.domain.model.Settings
 
 fun Settings.toEntity() = SettingsEntity(
   id = id,

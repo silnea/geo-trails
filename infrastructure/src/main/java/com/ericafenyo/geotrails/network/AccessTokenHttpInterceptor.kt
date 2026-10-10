@@ -24,7 +24,7 @@
 
 package com.ericafenyo.geotrails.network
 
-import com.ericafenyo.geotrails.model.CredentialsManager
+import com.ericafenyo.geotrails.domain.model.CredentialsManager
 
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor

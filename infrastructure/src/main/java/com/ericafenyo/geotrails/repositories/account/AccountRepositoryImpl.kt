@@ -24,8 +24,9 @@
 
 package com.ericafenyo.geotrails.repositories.account
 
-import com.ericafenyo.geotrails.model.Credentials
+import com.ericafenyo.geotrails.domain.model.Credentials
 import com.ericafenyo.geotrails.network.account.AccountService
+import com.ericafenyo.geotrails.domain.repository.AccountRepository
 
 fun accountRepository(account: AccountService) = object : AccountRepository {
 

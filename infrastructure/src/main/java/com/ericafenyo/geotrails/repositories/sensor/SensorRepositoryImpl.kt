@@ -28,6 +28,7 @@ import com.ericafenyo.geotrails.database.dao.AccelerometerReadingDao
 import com.ericafenyo.geotrails.database.dao.SensorReadingDao
 import com.ericafenyo.geotrails.database.entity.AccelerometerReadingEntity
 import com.ericafenyo.geotrails.database.entity.SensorReadingEntity
+import com.ericafenyo.geotrails.domain.repository.SensorRepository
 
 /**
  * M-8: Implements [SensorRepository] by delegating to the two Room DAOs.

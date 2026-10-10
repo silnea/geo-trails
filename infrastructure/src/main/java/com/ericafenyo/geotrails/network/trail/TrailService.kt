@@ -24,7 +24,7 @@
 
 package com.ericafenyo.geotrails.network.trail
 
-import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.domain.model.Trail
 
 /**
  *

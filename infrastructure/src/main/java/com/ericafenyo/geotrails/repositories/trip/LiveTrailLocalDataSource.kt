@@ -29,10 +29,10 @@ import com.ericafenyo.geotrails.database.dao.PauseEventDao
 import com.ericafenyo.geotrails.database.dao.LiveTrailDao
 import com.ericafenyo.geotrails.database.entity.PauseEventEntity
 import com.ericafenyo.geotrails.database.entity.LiveTrailEntity
-import com.ericafenyo.geotrails.model.TransportMode
-import com.ericafenyo.geotrails.model.LiveTrail
-import com.ericafenyo.geotrails.model.RoutePoint
-import com.ericafenyo.geotrails.model.TripStatus
+import com.ericafenyo.geotrails.domain.model.TransportMode
+import com.ericafenyo.geotrails.domain.model.LiveTrail
+import com.ericafenyo.geotrails.domain.model.RoutePoint
+import com.ericafenyo.geotrails.domain.model.TripStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.Instant

@@ -29,10 +29,10 @@ import org.maplibre.android.MapLibre
 import com.ericafenyo.geotrails.database.databaseModule
 import com.ericafenyo.geotrails.di.appModule
 import com.ericafenyo.geotrails.di.coilModule
-import com.ericafenyo.geotrails.di.coroutinesModule
+import com.ericafenyo.geotrails.domain.di.coroutinesModule
 import com.ericafenyo.geotrails.di.themeModule
 import com.ericafenyo.geotrails.di.viewModelModule
-import com.ericafenyo.geotrails.domain.domainModule
+import com.ericafenyo.geotrails.domain.di.domainModule
 import com.ericafenyo.geotrails.network.networkModule
 import com.ericafenyo.geotrails.repositories.trail.trailDataModule
 import com.ericafenyo.geotrails.repositories.authentication.authDataModule
@@ -41,7 +41,6 @@ import com.ericafenyo.geotrails.repositories.user.userDataModule
 import com.ericafenyo.geotrails.repositories.photo.photoDataModule
 import com.ericafenyo.geotrails.repositories.trip.trackingDataModule
 import com.ericafenyo.libs.storage.storageModule
-import com.ericafenyo.geotrails.BuildConfig
 import io.sentry.android.core.SentryAndroid
 import io.sentry.android.timber.SentryTimberIntegration
 import org.koin.android.ext.koin.androidContext

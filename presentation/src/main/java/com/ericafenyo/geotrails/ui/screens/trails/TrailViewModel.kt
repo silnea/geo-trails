@@ -26,9 +26,9 @@ package com.ericafenyo.geotrails.ui.screens.trails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.domain.trail.TrailsInteractor
-import com.ericafenyo.geotrails.domain.trail.UpdateTrailsInteractor
-import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.domain.interactor.trail.TrailsInteractor
+import com.ericafenyo.geotrails.domain.interactor.trail.UpdateTrailsInteractor
+import com.ericafenyo.geotrails.domain.model.Trail
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

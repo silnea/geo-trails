@@ -24,8 +24,8 @@
 
 package com.ericafenyo.geotrails.network.trail.internal
 
-import com.ericafenyo.geotrails.model.Trail
-import com.ericafenyo.geotrails.model.TransportMode
+import com.ericafenyo.geotrails.domain.model.Trail
+import com.ericafenyo.geotrails.domain.model.TransportMode
 import com.ericafenyo.geotrails.network.trail.TrailService
 import java.time.Instant
 import java.time.temporal.ChronoUnit

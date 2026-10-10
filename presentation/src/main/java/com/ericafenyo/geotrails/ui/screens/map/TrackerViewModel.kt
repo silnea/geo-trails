@@ -26,12 +26,12 @@ package com.ericafenyo.geotrails.ui.screens.map
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.domain.tracking.LabelTripInteractor
-import com.ericafenyo.geotrails.domain.tracking.LabelTripParams
-import com.ericafenyo.geotrails.domain.tracking.ObserveActiveTripInteractor
-import com.ericafenyo.geotrails.domain.tracking.ObserveElapsedTimeInteractor
-import com.ericafenyo.geotrails.model.LiveTrail
-import com.ericafenyo.geotrails.model.TripStatus
+import com.ericafenyo.geotrails.domain.interactor.tracking.LabelTripInteractor
+import com.ericafenyo.geotrails.domain.interactor.tracking.LabelTripParams
+import com.ericafenyo.geotrails.domain.interactor.tracking.ObserveActiveTripInteractor
+import com.ericafenyo.geotrails.domain.interactor.tracking.ObserveElapsedTimeInteractor
+import com.ericafenyo.geotrails.domain.model.LiveTrail
+import com.ericafenyo.geotrails.domain.model.TripStatus
 import com.ericafenyo.geotrails.ui.Store
 import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.LABEL_TRIP
 import com.ericafenyo.geotrails.ui.screens.map.TrackingScreenAction.PAUSE

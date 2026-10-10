@@ -24,7 +24,7 @@
 
 package com.ericafenyo.geotrails.network.account
 
-import com.ericafenyo.geotrails.model.Credentials
+import com.ericafenyo.geotrails.domain.model.Credentials
 import com.ericafenyo.geotrails.network.model.ApiResource
 import retrofit2.http.Body
 import retrofit2.http.POST

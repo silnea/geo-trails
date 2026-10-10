@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import com.ericafenyo.geotrails.presentation.R.string
 import com.ericafenyo.geotrails.libs.icons.Icons
-import com.ericafenyo.geotrails.model.Theme
+import com.ericafenyo.geotrails.domain.model.Theme
 
 /**
  * Clickable settings row that shows the user's current theme mode. Tapping the row opens

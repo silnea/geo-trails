@@ -24,12 +24,13 @@
 
 package com.ericafenyo.geotrails.repositories.user
 
-import com.ericafenyo.geotrails.model.Credentials
-import com.ericafenyo.geotrails.model.User
+import com.ericafenyo.geotrails.domain.model.Credentials
+import com.ericafenyo.geotrails.domain.model.User
 import com.ericafenyo.geotrails.network.user.UserService
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import com.ericafenyo.geotrails.domain.repository.UserRepository
 
 class UserRepositoryImpl constructor(
   private val service: UserService

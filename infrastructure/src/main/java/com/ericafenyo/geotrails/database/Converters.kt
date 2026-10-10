@@ -25,8 +25,8 @@
 package com.ericafenyo.geotrails.database
 
 import androidx.room.TypeConverter
-import com.ericafenyo.geotrails.model.Coordinate
-import com.ericafenyo.geotrails.model.Quests
+import com.ericafenyo.geotrails.domain.model.Coordinate
+import com.ericafenyo.geotrails.domain.model.Quests
 import com.ericafenyo.libs.serialization.KotlinJsonSerializer
 import java.time.Instant
 import org.json.JSONArray

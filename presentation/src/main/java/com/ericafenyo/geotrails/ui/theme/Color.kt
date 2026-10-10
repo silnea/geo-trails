@@ -32,12 +32,12 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import com.ericafenyo.geotrails.model.Difficulty
-import com.ericafenyo.geotrails.model.Difficulty.CHALLENGING
-import com.ericafenyo.geotrails.model.Difficulty.DIFFICULT
-import com.ericafenyo.geotrails.model.Difficulty.EASY
-import com.ericafenyo.geotrails.model.Difficulty.EXTREME
-import com.ericafenyo.geotrails.model.Difficulty.MODERATE
+import com.ericafenyo.geotrails.domain.model.Difficulty
+import com.ericafenyo.geotrails.domain.model.Difficulty.CHALLENGING
+import com.ericafenyo.geotrails.domain.model.Difficulty.DIFFICULT
+import com.ericafenyo.geotrails.domain.model.Difficulty.EASY
+import com.ericafenyo.geotrails.domain.model.Difficulty.EXTREME
+import com.ericafenyo.geotrails.domain.model.Difficulty.MODERATE
 
 // ──────────────────────────────────────────────
 // Light palette — neutral base + muted sage accent

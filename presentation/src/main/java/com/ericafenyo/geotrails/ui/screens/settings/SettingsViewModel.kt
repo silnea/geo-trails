@@ -26,8 +26,8 @@ package com.ericafenyo.geotrails.ui.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.data.settings.PreferenceStorage
-import com.ericafenyo.geotrails.model.CredentialsManager
+import com.ericafenyo.geotrails.domain.repository.PreferenceStorage
+import com.ericafenyo.geotrails.domain.model.CredentialsManager
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn

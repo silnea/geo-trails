@@ -26,8 +26,8 @@ package com.ericafenyo.geotrails.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ericafenyo.geotrails.model.Gender
-import com.ericafenyo.geotrails.model.Quests
+import com.ericafenyo.geotrails.domain.model.Gender
+import com.ericafenyo.geotrails.domain.model.Quests
 
 @Entity(tableName = "settings")
 data class SettingsEntity(

@@ -34,7 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.ericafenyo.geotrails.model.CredentialsManager
+import com.ericafenyo.geotrails.domain.model.CredentialsManager
 import com.ericafenyo.geotrails.ui.navigation.BottomNavigation
 import com.ericafenyo.geotrails.ui.navigation.BottomNavigationBar
 import com.ericafenyo.geotrails.ui.navigation.NavigationHost

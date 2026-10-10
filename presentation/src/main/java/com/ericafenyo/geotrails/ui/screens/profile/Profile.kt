@@ -63,8 +63,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.ericafenyo.geotrails.libs.icons.Icons
-import com.ericafenyo.geotrails.model.CredentialsManager
-import com.ericafenyo.geotrails.model.Settings
+import com.ericafenyo.geotrails.domain.model.CredentialsManager
+import com.ericafenyo.geotrails.domain.model.Settings
 import com.ericafenyo.geotrails.ui.components.inputs.TextField
 import com.ericafenyo.geotrails.ui.theme.AppTheme
 import kotlinx.coroutines.launch

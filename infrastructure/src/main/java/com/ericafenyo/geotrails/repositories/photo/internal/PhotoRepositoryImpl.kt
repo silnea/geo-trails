@@ -25,9 +25,9 @@
 package com.ericafenyo.geotrails.repositories.photo.internal
 
 import com.ericafenyo.geotrails.database.entity.PhotoEntity
-import com.ericafenyo.geotrails.model.Photo
+import com.ericafenyo.geotrails.domain.model.Photo
 import com.ericafenyo.geotrails.repositories.photo.PhotoLocalDataSource
-import com.ericafenyo.geotrails.repositories.photo.PhotoRepository
+import com.ericafenyo.geotrails.domain.repository.PhotoRepository
 import java.util.UUID
 
 class PhotoRepositoryImpl constructor(

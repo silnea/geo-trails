@@ -27,7 +27,7 @@ package com.ericafenyo.geotrails.database.entity
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ericafenyo.geotrails.model.Coordinate
+import com.ericafenyo.geotrails.domain.model.Coordinate
 import java.time.Instant
 import java.util.UUID
 

@@ -25,7 +25,7 @@
 package com.ericafenyo.geotrails.network.account
 
 
-import com.ericafenyo.geotrails.model.Credentials
+import com.ericafenyo.geotrails.domain.model.Credentials
 
 interface AccountService {
   suspend fun authenticate(email: String, password: String): Credentials

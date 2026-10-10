@@ -24,12 +24,12 @@
 
 package com.ericafenyo.geotrails.repositories.trail.internal
 
-import com.ericafenyo.geotrails.model.Trail
-import com.ericafenyo.geotrails.model.TrailRecord
-import com.ericafenyo.geotrails.model.TrailStats
+import com.ericafenyo.geotrails.domain.model.Trail
+import com.ericafenyo.geotrails.domain.model.TrailRecord
+import com.ericafenyo.geotrails.domain.model.TrailStats
 import com.ericafenyo.geotrails.network.trail.TrailService
 import com.ericafenyo.geotrails.repositories.trail.TrailLocalDataSource
-import com.ericafenyo.geotrails.repositories.trail.TrailRepository
+import com.ericafenyo.geotrails.domain.repository.TrailRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 

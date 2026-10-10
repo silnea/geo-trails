@@ -27,18 +27,18 @@ package com.ericafenyo.geotrails.ui.screens.auth.login
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ericafenyo.geotrails.presentation.R
-import com.ericafenyo.geotrails.domain.account.AuthenticateInteractor
+import com.ericafenyo.geotrails.domain.interactor.account.AuthenticateInteractor
 import com.ericafenyo.geotrails.flux.ActionDispatcher
-import com.ericafenyo.geotrails.model.Credentials
-import com.ericafenyo.geotrails.model.HttpException
+import com.ericafenyo.geotrails.domain.model.Credentials
+import com.ericafenyo.geotrails.domain.model.HttpException
 import com.ericafenyo.geotrails.model.UIState
-import com.ericafenyo.geotrails.model.isNotFound
-import com.ericafenyo.geotrails.model.isUnauthorized
+import com.ericafenyo.geotrails.domain.model.isNotFound
+import com.ericafenyo.geotrails.domain.model.isUnauthorized
 import com.ericafenyo.geotrails.ui.components.dialog.AlertMessage
 import com.ericafenyo.geotrails.ui.screens.auth.login.LoginAction.Authenticate
 import com.ericafenyo.geotrails.util.NetworkUtils
-import com.ericafenyo.tracker.data.model.Result
-import com.ericafenyo.tracker.data.model.getOrElse
+import com.ericafenyo.geotrails.domain.base.Result
+import com.ericafenyo.geotrails.domain.base.getOrElse
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -48,7 +48,7 @@ import timber.log.Timber
 class LoginViewModel constructor(
   private val networkUtils: NetworkUtils,
   private val authenticateInteractor: AuthenticateInteractor,
-  private val credentialsManager: com.ericafenyo.geotrails.model.CredentialsManager
+  private val credentialsManager: com.ericafenyo.geotrails.domain.model.CredentialsManager
 ) : ViewModel(), ActionDispatcher<LoginAction> {
   // Messages
   private val _message = MutableStateFlow<AlertMessage?>(null)

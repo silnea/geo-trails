@@ -24,8 +24,8 @@
 
 package com.ericafenyo.geotrails.network.user
 
-import com.ericafenyo.geotrails.model.Credentials
-import com.ericafenyo.geotrails.model.User
+import com.ericafenyo.geotrails.domain.model.Credentials
+import com.ericafenyo.geotrails.domain.model.User
 
 interface UserService {
 

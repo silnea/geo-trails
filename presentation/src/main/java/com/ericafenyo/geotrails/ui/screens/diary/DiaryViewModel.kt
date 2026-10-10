@@ -28,8 +28,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.domain.trail.LoadTrailsInteractor
-import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.domain.interactor.trail.LoadTrailsInteractor
+import com.ericafenyo.geotrails.domain.model.Trail
 import com.ericafenyo.geotrails.model.UIState
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach

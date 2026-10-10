@@ -26,9 +26,9 @@ package com.ericafenyo.geotrails.repositories.trail
 
 import com.ericafenyo.geotrails.database.dao.TrailDao
 import com.ericafenyo.geotrails.database.entity.TrailEntity
-import com.ericafenyo.geotrails.model.Trail
-import com.ericafenyo.geotrails.model.TrailRecord
-import com.ericafenyo.geotrails.model.TrailStats
+import com.ericafenyo.geotrails.domain.model.Trail
+import com.ericafenyo.geotrails.domain.model.TrailRecord
+import com.ericafenyo.geotrails.domain.model.TrailStats
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow

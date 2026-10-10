@@ -24,7 +24,7 @@
 
 package com.ericafenyo.geotrails.repositories.settings
 
-import com.ericafenyo.geotrails.model.Settings
+import com.ericafenyo.geotrails.domain.model.Settings
 import com.ericafenyo.geotrails.network.settings.SettingsService
 
 class SettingsRemoteDataSource constructor(private val service: SettingsService) {

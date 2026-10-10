@@ -58,7 +58,7 @@ import androidx.constraintlayout.compose.Dimension
 import org.koin.compose.viewmodel.koinViewModel
 import com.ericafenyo.geotrails.presentation.R
 import com.ericafenyo.geotrails.libs.icons.Icons
-import com.ericafenyo.geotrails.model.Quests
+import com.ericafenyo.geotrails.domain.model.Quests
 import com.ericafenyo.geotrails.ui.components.ToolBar
 import com.ericafenyo.geotrails.ui.theme.AppTheme
 

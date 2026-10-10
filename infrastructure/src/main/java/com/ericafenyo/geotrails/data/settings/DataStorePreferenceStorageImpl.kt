@@ -24,11 +24,12 @@
 
 package com.ericafenyo.geotrails.data.settings
 
-import com.ericafenyo.geotrails.model.Theme
+import com.ericafenyo.geotrails.domain.model.Theme
 import com.ericafenyo.libs.storage.PreferenceStorage as DataStorePreferenceStorage
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
+import com.ericafenyo.geotrails.domain.repository.PreferenceStorage
 
 /**
  * [PreferenceStorage] backed by the app-wide DataStore-based [DataStorePreferenceStorage] —

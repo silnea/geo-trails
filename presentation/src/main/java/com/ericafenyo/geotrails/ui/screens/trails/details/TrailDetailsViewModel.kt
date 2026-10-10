@@ -27,9 +27,9 @@ package com.ericafenyo.geotrails.ui.screens.trails.details
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.domain.trail.TrailInteractor
-import com.ericafenyo.geotrails.model.Trail
-import com.ericafenyo.tracker.data.model.getOrThrow
+import com.ericafenyo.geotrails.domain.interactor.trail.TrailInteractor
+import com.ericafenyo.geotrails.domain.model.Trail
+import com.ericafenyo.geotrails.domain.base.getOrThrow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map

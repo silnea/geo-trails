@@ -26,15 +26,15 @@ package com.ericafenyo.geotrails.ui.screens.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.Result
-import com.ericafenyo.geotrails.data.settings.ObserveThemeInteractor
-import com.ericafenyo.geotrails.data.settings.SetThemeUseCase
-import com.ericafenyo.geotrails.domain.settings.ObserveSettingsInteractor
-import com.ericafenyo.geotrails.domain.settings.UpdateSettingsInteractor
-import com.ericafenyo.geotrails.domain.trail.GetTrailStatsInteractor
-import com.ericafenyo.geotrails.model.Settings
-import com.ericafenyo.geotrails.model.Theme
-import com.ericafenyo.tracker.data.model.getOrThrow
+import com.ericafenyo.geotrails.domain.base.legacy.Result
+import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
+import com.ericafenyo.geotrails.domain.interactor.settings.SetThemeUseCase
+import com.ericafenyo.geotrails.domain.interactor.settings.ObserveSettingsInteractor
+import com.ericafenyo.geotrails.domain.interactor.settings.UpdateSettingsInteractor
+import com.ericafenyo.geotrails.domain.interactor.trail.GetTrailStatsInteractor
+import com.ericafenyo.geotrails.domain.model.Settings
+import com.ericafenyo.geotrails.domain.model.Theme
+import com.ericafenyo.geotrails.domain.base.getOrThrow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

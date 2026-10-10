@@ -48,8 +48,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ericafenyo.geotrails.presentation.R.string
 import com.ericafenyo.geotrails.libs.icons.Icons
-import com.ericafenyo.geotrails.model.Distance
-import com.ericafenyo.geotrails.model.Energy
+import com.ericafenyo.geotrails.domain.model.Distance
+import com.ericafenyo.geotrails.domain.model.Energy
 import com.ericafenyo.geotrails.ui.theme.AppTheme
 import com.ericafenyo.geotrails.ui.screens.map.TrackingState.IDLE
 import com.ericafenyo.geotrails.ui.screens.map.TrackingState.ONGOING

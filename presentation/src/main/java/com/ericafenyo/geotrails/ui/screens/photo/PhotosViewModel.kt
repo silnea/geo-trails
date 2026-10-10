@@ -28,9 +28,9 @@ import android.location.Location
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ericafenyo.geotrails.app.LocationProvider
-import com.ericafenyo.geotrails.domain.photo.SavePhotoInteractor
-import com.ericafenyo.geotrails.model.Coordinate
-import com.ericafenyo.geotrails.model.Photo
+import com.ericafenyo.geotrails.domain.interactor.photo.SavePhotoInteractor
+import com.ericafenyo.geotrails.domain.model.Coordinate
+import com.ericafenyo.geotrails.domain.model.Photo
 import com.ericafenyo.geotrails.model.UIState
 import java.time.Instant
 import java.util.UUID

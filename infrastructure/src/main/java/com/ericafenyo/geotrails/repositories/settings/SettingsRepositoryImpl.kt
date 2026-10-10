@@ -24,10 +24,11 @@
 
 package com.ericafenyo.geotrails.repositories.settings
 
-import com.ericafenyo.geotrails.model.Settings
+import com.ericafenyo.geotrails.domain.model.Settings
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import com.ericafenyo.geotrails.domain.repository.SettingsRepository
 
 internal class SettingsRepositoryImpl constructor(
   val remoteSource: SettingsRemoteDataSource,

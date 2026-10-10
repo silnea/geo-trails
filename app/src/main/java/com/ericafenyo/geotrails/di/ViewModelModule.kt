@@ -24,9 +24,9 @@
 
 package com.ericafenyo.geotrails.di
 
-import com.ericafenyo.geotrails.data.settings.GetThemeInteractor
-import com.ericafenyo.geotrails.data.settings.ObserveThemeInteractor
-import com.ericafenyo.geotrails.data.settings.SetThemeUseCase
+import com.ericafenyo.geotrails.domain.interactor.settings.GetThemeInteractor
+import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
+import com.ericafenyo.geotrails.domain.interactor.settings.SetThemeUseCase
 import com.ericafenyo.geotrails.ui.MainActivityViewModel
 import com.ericafenyo.geotrails.ui.SharedViewModel
 import com.ericafenyo.geotrails.ui.authentication.AuthenticationViewModel

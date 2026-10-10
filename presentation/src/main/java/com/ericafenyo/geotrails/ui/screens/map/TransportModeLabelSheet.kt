@@ -40,7 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ericafenyo.geotrails.model.TransportMode
+import com.ericafenyo.geotrails.domain.model.TransportMode
 
 private val transportModeLabels = mapOf(
   TransportMode.WALK to "Walk",

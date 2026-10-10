@@ -24,7 +24,7 @@
 
 package com.ericafenyo.geotrails.ui.screens.map
 
-import com.ericafenyo.geotrails.model.TransportMode
+import com.ericafenyo.geotrails.domain.model.TransportMode
 
 /**
  * M-2: Renamed from TrackerAction to TrackingScreenAction to distinguish UI-layer actions

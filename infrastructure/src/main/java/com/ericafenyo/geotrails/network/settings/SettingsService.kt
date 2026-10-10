@@ -24,7 +24,7 @@
 
 package com.ericafenyo.geotrails.network.settings
 
-import com.ericafenyo.geotrails.model.Settings
+import com.ericafenyo.geotrails.domain.model.Settings
 
 interface SettingsService {
   suspend fun getSettings(): Settings

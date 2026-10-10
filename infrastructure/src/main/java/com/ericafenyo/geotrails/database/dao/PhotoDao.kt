@@ -29,7 +29,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.ericafenyo.geotrails.database.entity.PhotoEntity
-import com.ericafenyo.geotrails.model.Photo
+import com.ericafenyo.geotrails.domain.model.Photo
 import java.util.UUID
 
 /**

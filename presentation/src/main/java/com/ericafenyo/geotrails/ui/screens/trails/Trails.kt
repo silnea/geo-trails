@@ -49,7 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.ericafenyo.geotrails.model.Trail
+import com.ericafenyo.geotrails.domain.model.Trail
 import org.koin.compose.viewmodel.koinViewModel
 import com.ericafenyo.geotrails.ui.components.LoadingState
 import com.ericafenyo.geotrails.ui.screens.trails.TrailUiState.Loading

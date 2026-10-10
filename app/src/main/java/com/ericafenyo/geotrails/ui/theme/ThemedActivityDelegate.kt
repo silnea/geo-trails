@@ -26,9 +26,9 @@ package com.ericafenyo.geotrails.ui.theme
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.liveData
-import com.ericafenyo.geotrails.data.settings.ObserveThemeInteractor
-import com.ericafenyo.geotrails.model.Theme
-import com.ericafenyo.geotrails.successOr
+import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
+import com.ericafenyo.geotrails.domain.model.Theme
+import com.ericafenyo.geotrails.domain.base.legacy.successOr
 
 /**
  * Interface for delegating access to activity themes.

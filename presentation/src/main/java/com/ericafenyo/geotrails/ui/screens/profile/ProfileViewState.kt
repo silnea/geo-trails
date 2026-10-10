@@ -24,8 +24,8 @@
 
 package com.ericafenyo.geotrails.ui.screens.profile
 
-import com.ericafenyo.geotrails.model.Settings
-import com.ericafenyo.geotrails.model.Theme
+import com.ericafenyo.geotrails.domain.model.Settings
+import com.ericafenyo.geotrails.domain.model.Theme
 
 data class ProfileViewState(
   val isLoading: Boolean = false,

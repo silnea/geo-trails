@@ -31,7 +31,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.ericafenyo.geotrails.model.Theme
+import com.ericafenyo.geotrails.domain.model.Theme
 import com.ericafenyo.geotrails.ui.screens.MainContent
 import com.ericafenyo.geotrails.ui.theme.AppTheme
 import org.koin.compose.viewmodel.koinViewModel

@@ -31,8 +31,8 @@ import android.net.wifi.WifiManager
 import com.ericafenyo.geotrails.app.LocationProvider
 import com.ericafenyo.geotrails.app.internal.LocationProviderImpl
 import com.ericafenyo.geotrails.data.settings.DataStorePreferenceStorageImpl
-import com.ericafenyo.geotrails.data.settings.PreferenceStorage
-import com.ericafenyo.geotrails.model.CredentialsManager
+import com.ericafenyo.geotrails.domain.repository.PreferenceStorage
+import com.ericafenyo.geotrails.domain.model.CredentialsManager
 import com.ericafenyo.geotrails.util.credentials.EncryptedCredentialsManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
