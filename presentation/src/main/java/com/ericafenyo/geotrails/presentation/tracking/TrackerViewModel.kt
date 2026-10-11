@@ -56,8 +56,9 @@ class TrackerViewModel constructor(
   private val _navigationEvent = Channel<TrackerNavigationEvent>(Channel.BUFFERED)
   val navigationEvent = _navigationEvent.receiveAsFlow()
 
-  override val state: StateFlow<TrackerUiState>
-    get() = combine(
+  // Built once. A getter would hand each recomposition a new flow that restarts at Loading,
+  // which tears down and recreates the map every tick.
+  override val state: StateFlow<TrackerUiState> = combine(
       observeActiveTrip.observe(),
       observeElapsedTime.observe(),
     ) { activeLiveTrail: LiveTrail?, elapsedMs: Long ->
