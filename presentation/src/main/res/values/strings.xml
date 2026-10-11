@@ -41,5 +41,13 @@
   <string name="tracking_notification_action_stop">Stop</string>
   <string name="tracking_notification_channel_name">Tracking</string>
   <string name="map_a11y_start_trail">Start a trail</string>
+  <string name="tracking_action_start">Start</string>
+  <string name="tracking_action_pause">Pause</string>
+  <string name="tracking_action_resume">Resume</string>
+  <string name="tracking_action_hold_to_finish">Hold to finish</string>
+  <string name="tracking_a11y_lock">Lock controls</string>
+  <string name="tracking_a11y_unlock">Unlock controls</string>
+  <string name="tracking_a11y_take_photo">Take a photo</string>
+  <string name="tracking_a11y_hold_to_finish">Finish trail. Press and hold</string>
   <string name="title_add_photo">Add Photo</string>
 </resources>

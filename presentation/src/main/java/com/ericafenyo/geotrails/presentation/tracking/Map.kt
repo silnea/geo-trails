@@ -47,6 +47,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -122,6 +123,7 @@ fun Map(
   }
   val context: Context = LocalContext.current
   var showAddPhotoDialog by remember { mutableStateOf(false) }
+  var isLocked by rememberSaveable { mutableStateOf(false) }
   var options: Options by remember { mutableStateOf(Options.EMPTY) }
   val cameraRequest = rememberLauncherForActivityResult(
     contract = ActivityResultContracts.TakePicture(),
@@ -159,6 +161,11 @@ fun Map(
       CardOngoingTrail(
         modifier = Modifier.padding(16.dp),
         time = time,
+      )
+      TrackingControls(
+        trackerState = trackerState,
+        // Lock only applies while recording; pausing or finishing clears it.
+        isLocked = isLocked && trackerState == TrackingState.ONGOING,
         dispatch = { action ->
           when (action) {
             OPEN_CAMERA -> {
@@ -169,12 +176,12 @@ fun Map(
             RESUME -> viewModel.dispatch(action)
             START -> viewModel.dispatch(action)
             STOP -> viewModel.dispatch(action)
-            // M-5: TOGGLE_LOCK not yet implemented — silenced with TODO in the action type
-            TOGGLE_LOCK -> Unit
+            // Lock is screen-local UI state, so it never reaches the view model.
+            TOGGLE_LOCK -> isLocked = !isLocked
             is TrackingScreenAction.LABEL_TRIP -> viewModel.dispatch(action)
           }
         },
-        trackerState = trackerState
+        modifier = Modifier.padding(bottom = 36.dp),
       )
     }
   }
