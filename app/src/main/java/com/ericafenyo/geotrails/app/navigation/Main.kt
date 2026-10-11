@@ -29,28 +29,18 @@ import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.ericafenyo.geotrails.domain.model.CredentialsManager
 import com.ericafenyo.geotrails.presentation.auth.login.LoginNavigation
-import com.ericafenyo.geotrails.presentation.dashboard.DashboardNavigation
-import org.koin.compose.koinInject
+import com.ericafenyo.geotrails.presentation.tracking.MapNavigation
 
 @Composable
 fun MainContent() {
-  val credentialsManager: CredentialsManager = koinInject()
-  val startDestination by produceState<String?>(initialValue = null) {
-    value = if (credentialsManager.hasValidCredentials()) {
-      DashboardNavigation.ROUTE
-    } else {
-      LoginNavigation.ROUTE
-    }
-  }
-
-  if (startDestination == null) return
+  // TODO: restore the login gate (CredentialsManager.hasValidCredentials) before release.
+  // The app opens straight on the map while the geo-sense tracking flow is built.
+  val startDestination = MapNavigation.ROUTE
 
   val navController = rememberNavController()
   val bottomNavigation = remember(navController) {
@@ -75,7 +65,7 @@ fun MainContent() {
      */
     NavigationHost(
       navController = navController,
-      startDestination = startDestination!!,
+      startDestination = startDestination,
       modifier = Modifier.padding(padding)
     )
   }
