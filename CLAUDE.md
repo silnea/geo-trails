@@ -66,12 +66,12 @@ app ──► presentation ──► domain ◄── infrastructure
 ### State Management
 
 - ViewModels expose `StateFlow<State>`; Composables use `collectAsState()`
-- Tracking screen: `Store<UiState, Action>` dispatch pattern. The old tracker service was removed; geo-sense will replace it (start, pause, resume and stop are `TODO(geo-sense)` no-ops)
+- Tracking screen: `Store<UiState, Action>` dispatch pattern. Recording uses geo-sense manual mode: `TrailRecordingSession` (domain) drives the `LocationRecorder` port, implemented by `GeoSenseLocationRecorder` (infrastructure)
 - Elapsed time: derived from `Trip.startTime` + `PauseEventEntity` rows — survives process death
 
 ### Database — Room 2.8.4
 
-- `AppDatabase` v3: `AdventureEntity`, `TripEntity`, `GpsReadingEntity`, `PhotoEntity`, `SettingsEntity`, `PauseEventEntity`, `AccelerometerReadingEntity`, `SensorReadingEntity`
+- `AppDatabase` v5: `AdventureEntity`, `TripEntity`, `GpsReadingEntity`, `PhotoEntity`, `SettingsEntity`, `PauseEventEntity`
 - `fallbackToDestructiveMigration(true)` — no migration scripts pre-release
 - Type converters: `Instant`, `Coordinate`
 

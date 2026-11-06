@@ -29,20 +29,16 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.ericafenyo.geotrails.infrastructure.tracking.local.AccelerometerReadingDao
 import com.ericafenyo.geotrails.infrastructure.trail.local.TrailDao
 import com.ericafenyo.geotrails.infrastructure.tracking.local.GpsReadingDao
 import com.ericafenyo.geotrails.infrastructure.tracking.local.PauseEventDao
 import com.ericafenyo.geotrails.infrastructure.photo.local.PhotoDao
-import com.ericafenyo.geotrails.infrastructure.tracking.local.SensorReadingDao
 import com.ericafenyo.geotrails.infrastructure.settings.local.SettingsDao
 import com.ericafenyo.geotrails.infrastructure.tracking.local.LiveTrailDao
-import com.ericafenyo.geotrails.infrastructure.tracking.local.AccelerometerReadingEntity
 import com.ericafenyo.geotrails.infrastructure.trail.local.TrailEntity
 import com.ericafenyo.geotrails.infrastructure.tracking.local.GpsReadingEntity
 import com.ericafenyo.geotrails.infrastructure.tracking.local.PauseEventEntity
 import com.ericafenyo.geotrails.infrastructure.photo.local.PhotoEntity
-import com.ericafenyo.geotrails.infrastructure.tracking.local.SensorReadingEntity
 import com.ericafenyo.geotrails.infrastructure.settings.local.SettingsEntity
 import com.ericafenyo.geotrails.infrastructure.tracking.local.LiveTrailEntity
 
@@ -53,11 +49,9 @@ import com.ericafenyo.geotrails.infrastructure.tracking.local.LiveTrailEntity
     PhotoEntity::class,
     LiveTrailEntity::class,
     GpsReadingEntity::class,
-    AccelerometerReadingEntity::class,
-    SensorReadingEntity::class,
     PauseEventEntity::class,
   ],
-  version = 4,
+  version = 5,
   exportSchema = false
 )
 @TypeConverters(
@@ -72,8 +66,6 @@ abstract class AppDatabase : RoomDatabase() {
   abstract fun tripDao(): LiveTrailDao
   abstract fun pauseEventDao(): PauseEventDao
   abstract fun gpsReadingDao(): GpsReadingDao
-  abstract fun accelerometerReadingDao(): AccelerometerReadingDao
-  abstract fun sensorReadingDao(): SensorReadingDao
 
   companion object {
     private const val DB_NAME = "com.ericafenyo.geotrails.database.AppDatabase"

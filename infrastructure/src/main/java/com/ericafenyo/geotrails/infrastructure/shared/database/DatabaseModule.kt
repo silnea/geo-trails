@@ -32,7 +32,5 @@ val databaseModule = module {
   single { get<AppDatabase>().tripDao() }
   single { get<AppDatabase>().pauseEventDao() }
   single { get<AppDatabase>().gpsReadingDao() }
-  single { get<AppDatabase>().accelerometerReadingDao() }
-  single { get<AppDatabase>().sensorReadingDao() }
   single { get<AppDatabase>().getTrailDao() }
 }
