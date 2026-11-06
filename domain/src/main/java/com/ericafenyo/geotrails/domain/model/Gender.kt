@@ -24,8 +24,6 @@
 
 package com.ericafenyo.geotrails.domain.model
 
-import kotlinx.serialization.Serializable
 
 
-@Serializable
 enum class Gender { MALE, FEMALE, UNSPECIFIED }

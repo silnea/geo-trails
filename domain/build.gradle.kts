@@ -1,6 +1,5 @@
 plugins {
   alias(libs.plugins.kotlin.jvm)
-  alias(libs.plugins.kotlin.serialization)
 }
 
 java {
@@ -13,6 +12,5 @@ dependencies {
   implementation(libs.koin.core)
 
   implementation(libs.kotlinx.coroutines.core)
-  implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlin.stdlib)
 }

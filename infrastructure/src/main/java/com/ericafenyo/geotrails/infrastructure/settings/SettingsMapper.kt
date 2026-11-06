@@ -24,21 +24,24 @@
 
 package com.ericafenyo.geotrails.infrastructure.settings
 
-import com.ericafenyo.geotrails.infrastructure.settings.local.SettingsEntity
+import com.ericafenyo.geotrails.domain.model.Gender
 import com.ericafenyo.geotrails.domain.model.Settings
+import com.ericafenyo.geotrails.infrastructure.settings.local.SettingsEntity
+import com.ericafenyo.geotrails.infrastructure.settings.local.toModel
+import com.ericafenyo.geotrails.infrastructure.settings.local.toRecord
 
 fun Settings.toEntity() = SettingsEntity(
   id = id,
-  gender = gender,
+  gender = gender.name,
   height = height,
   weight = weight,
-  quests = quests,
+  quests = quests.toRecord(),
 )
 
 fun SettingsEntity.toModel() = Settings(
   id = id,
-  gender = gender,
+  gender = Gender.entries.firstOrNull { it.name == gender } ?: Gender.UNSPECIFIED,
   height = height,
   weight = weight,
-  quests = quests,
+  quests = quests.toModel(),
 )

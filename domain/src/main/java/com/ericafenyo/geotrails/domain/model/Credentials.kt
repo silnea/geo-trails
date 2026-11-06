@@ -24,9 +24,7 @@
 
 package com.ericafenyo.geotrails.domain.model
 
-import kotlinx.serialization.Serializable
 
-@Serializable
 data class Credentials(
   val accessToken: String = "",
   val refreshToken: String = "",

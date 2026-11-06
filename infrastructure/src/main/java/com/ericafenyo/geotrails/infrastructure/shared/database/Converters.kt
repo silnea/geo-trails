@@ -25,8 +25,7 @@
 package com.ericafenyo.geotrails.infrastructure.shared.database
 
 import androidx.room.TypeConverter
-import com.ericafenyo.geotrails.domain.model.Coordinate
-import com.ericafenyo.geotrails.domain.model.Quests
+import com.ericafenyo.geotrails.infrastructure.settings.local.QuestsRecord
 import com.ericafenyo.geotrails.infrastructure.shared.serialization.KotlinJsonSerializer
 import java.time.Instant
 import org.json.JSONArray
@@ -53,24 +52,24 @@ object Converters {
   }
 
   @TypeConverter
-  fun fromQuests(quests: String): Quests {
-    return serializer.fromJson(quests, Quests.serializer())
+  fun fromQuests(quests: String): QuestsRecord {
+    return serializer.fromJson(quests, QuestsRecord.serializer())
   }
 
   @TypeConverter
-  fun toQuests(quests: Quests): String {
-    return serializer.toJson(quests, Quests.serializer())
+  fun toQuests(quests: QuestsRecord): String {
+    return serializer.toJson(quests, QuestsRecord.serializer())
   }
 }
 
 class CoordinateConverter {
   @TypeConverter
-  fun fromCoordinate(coordinate: Coordinate): String {
-    return KotlinJsonSerializer.getInstance().toJson(coordinate, Coordinate.serializer())
+  fun fromCoordinate(coordinate: CoordinateRecord): String {
+    return KotlinJsonSerializer.getInstance().toJson(coordinate, CoordinateRecord.serializer())
   }
 
   @TypeConverter
-  fun toCoordinate(json: String): Coordinate {
-    return KotlinJsonSerializer.getInstance().fromJson(json, Coordinate.serializer())
+  fun toCoordinate(json: String): CoordinateRecord {
+    return KotlinJsonSerializer.getInstance().fromJson(json, CoordinateRecord.serializer())
   }
 }

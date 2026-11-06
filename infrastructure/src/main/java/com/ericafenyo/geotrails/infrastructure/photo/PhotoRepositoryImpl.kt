@@ -25,6 +25,8 @@
 package com.ericafenyo.geotrails.infrastructure.photo
 
 import com.ericafenyo.geotrails.infrastructure.photo.local.PhotoEntity
+import com.ericafenyo.geotrails.infrastructure.shared.database.toModel
+import com.ericafenyo.geotrails.infrastructure.shared.database.toRecord
 import com.ericafenyo.geotrails.domain.model.Photo
 import com.ericafenyo.geotrails.domain.repository.PhotoRepository
 import java.util.UUID
@@ -44,7 +46,7 @@ class PhotoRepositoryImpl constructor(
     id = id,
     caption = caption,
     hash = hash,
-    coordinate = coordinate,
+    coordinate = coordinate.toRecord(),
     timestamp = timestamp
   )
 
@@ -52,7 +54,7 @@ class PhotoRepositoryImpl constructor(
     id = id,
     caption = caption,
     hash = hash,
-    coordinate = coordinate,
+    coordinate = coordinate.toModel(),
     timestamp = timestamp
   )
 }

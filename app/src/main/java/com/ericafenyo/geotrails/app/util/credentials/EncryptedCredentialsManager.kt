@@ -26,6 +26,9 @@ package com.ericafenyo.geotrails.app.util.credentials
 
 import com.ericafenyo.geotrails.domain.model.Credentials
 import com.ericafenyo.geotrails.domain.model.CredentialsManager
+import com.ericafenyo.geotrails.infrastructure.auth.local.StoredCredentials
+import com.ericafenyo.geotrails.infrastructure.auth.local.toModel
+import com.ericafenyo.geotrails.infrastructure.auth.local.toStored
 import com.ericafenyo.geotrails.infrastructure.shared.datastore.EncryptedPreferences
 
 class EncryptedCredentialsManager constructor(
@@ -33,11 +36,11 @@ class EncryptedCredentialsManager constructor(
 ) : CredentialsManager {
 
   override suspend fun saveCredentials(credentials: Credentials) {
-    storage.store(PREF_KEY_AUTH_CREDENTIALS, credentials)
+    storage.store(PREF_KEY_AUTH_CREDENTIALS, credentials.toStored())
   }
 
   override suspend fun getCredentials(): Credentials {
-    return storage.retrieve(PREF_KEY_AUTH_CREDENTIALS, Credentials::class) ?: Credentials()
+    return storage.retrieve(PREF_KEY_AUTH_CREDENTIALS, StoredCredentials::class)?.toModel() ?: Credentials()
   }
 
   override suspend fun clearCredentials() {

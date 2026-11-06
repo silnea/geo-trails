@@ -25,9 +25,7 @@
 package com.ericafenyo.geotrails.domain.model
 
 import com.ericafenyo.geotrails.domain.model.Gender.UNSPECIFIED
-import kotlinx.serialization.Serializable
 
-@Serializable
 data class Settings(
   val id: String,
   val gender: Gender,

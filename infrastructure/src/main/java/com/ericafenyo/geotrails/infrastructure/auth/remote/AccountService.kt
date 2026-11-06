@@ -33,6 +33,6 @@ interface AccountService {
 
 fun accountService(authApi: AuthApi) = object : AccountService {
   override suspend fun authenticate(email: String, password: String): Credentials {
-    return authApi.login(LoginRequest(email, password)).data.attributes
+    return authApi.login(LoginRequest(email, password)).data.attributes.toModel()
   }
 }

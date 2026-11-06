@@ -26,14 +26,13 @@ package com.ericafenyo.geotrails.infrastructure.settings.local
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ericafenyo.geotrails.domain.model.Gender
-import com.ericafenyo.geotrails.domain.model.Quests
 
 @Entity(tableName = "settings")
 data class SettingsEntity(
   @PrimaryKey val id: String,
-  val gender: Gender,
+  /** A [com.ericafenyo.geotrails.domain.model.Gender] name, as Room stored the enum before. */
+  val gender: String,
   val height: Double,
   val weight: Double,
-  val quests: Quests,
+  val quests: QuestsRecord,
 )

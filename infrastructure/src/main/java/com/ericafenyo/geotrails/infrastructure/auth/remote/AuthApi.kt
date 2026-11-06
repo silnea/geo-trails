@@ -24,12 +24,11 @@
 
 package com.ericafenyo.geotrails.infrastructure.auth.remote
 
-import com.ericafenyo.geotrails.domain.model.Credentials
 import com.ericafenyo.geotrails.infrastructure.shared.network.ApiResource
 import retrofit2.http.Body
 import retrofit2.http.POST
 
 interface AuthApi {
   @POST("v1/auth/login")
-  suspend fun login(@Body request: LoginRequest): ApiResource<Credentials>
+  suspend fun login(@Body request: LoginRequest): ApiResource<CredentialsResponse>
 }

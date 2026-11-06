@@ -27,7 +27,7 @@ package com.ericafenyo.geotrails.infrastructure.photo.local
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.ericafenyo.geotrails.domain.model.Coordinate
+import com.ericafenyo.geotrails.infrastructure.shared.database.CoordinateRecord
 import java.time.Instant
 import java.util.UUID
 
@@ -51,7 +51,7 @@ data class PhotoEntity(
   /**
    * Geographic coordinates or address of the place where the photo was taken.
    */
-  @ColumnInfo(name = "coordinate") val coordinate: Coordinate,
+  @ColumnInfo(name = "coordinate") val coordinate: CoordinateRecord,
 
   /**
    * The date and time when the photo was taken.

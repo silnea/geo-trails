@@ -28,7 +28,6 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.ericafenyo.geotrails.domain.model.Photo
 import java.util.UUID
 
 /**
@@ -45,5 +44,5 @@ interface PhotoDao {
   suspend fun insert(entity: PhotoEntity)
 
   @Query("SELECT * FROM photos WHERE id = :id")
-  suspend fun getPhoto(id: UUID): Photo
+  suspend fun getPhoto(id: UUID): PhotoEntity
 }

@@ -168,7 +168,7 @@ The codebase is moving to the structure above in five steps. Each step leaves `.
 |---|---|---|
 | 1 | Move repository interfaces into `domain`; `data/*` depends on `domain` | Done |
 | 2 | Move models into `domain`; `domain` is a pure Kotlin module | Done |
-| 3 | Merge `data/*`, `database`, `network`, `core/datastore` and `core/serialization` into `infrastructure` | Merged. Entities, DTOs and mappers are still to do |
+| 3 | Merge `data/*`, `database`, `network`, `core/datastore` and `core/serialization` into `infrastructure` | Done |
 | 3b | Cut features off from `infrastructure` | Done. Only `app` depends on it |
 | 4 | Merge `feature/*` and `core/ui` into `presentation` | Done |
 | 5 | Rename packages to the scheme in [Packages](#packages) | Done |
@@ -179,7 +179,6 @@ Packages follow the scheme below. Three deliberate exceptions: `App` stays in `c
 
 Open items:
 
-- Entity, DTO and domain model separation inside `infrastructure`. The Room entities and Retrofit DTOs still share types with `domain` in places.
 - Sensor storage (`SensorRepository`, the accelerometer and sensor tables). The removed collector was its only writer. Decide whether geo-sense replaces it.
 - Features now share one module, so the compiler no longer stops one feature importing another. A Konsist test should enforce rule 2.
 - Two interactor base families in `domain`: `domain.base` (most interactors) and `domain.base.legacy` (theme interactors, with a `Loading` state). Unify them and delete `legacy`.

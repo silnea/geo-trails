@@ -24,23 +24,19 @@
 
 package com.ericafenyo.geotrails.domain.model
 
-import kotlinx.serialization.Serializable
 
 interface Quest<T : Number> {
   val target: T
 }
 
-@Serializable
 data class CaloriesQuest(
   override val target: Int
 ) : Quest<Int>
 
-@Serializable
 data class DistanceQuest(
   override val target: Double
 ) : Quest<Double>
 
-@Serializable
 data class Quests(
   val calories: CaloriesQuest,
   val distance: DistanceQuest,
