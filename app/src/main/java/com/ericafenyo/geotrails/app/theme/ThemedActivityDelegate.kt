@@ -25,10 +25,9 @@
 package com.ericafenyo.geotrails.app.theme
 
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.liveData
+import androidx.lifecycle.asLiveData
 import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
 import com.ericafenyo.geotrails.domain.model.Theme
-import com.ericafenyo.geotrails.domain.base.legacy.successOr
 
 /**
  * Interface for delegating access to activity themes.
@@ -53,10 +52,7 @@ interface ThemedActivityDelegate {
 class DefaultThemedActivityDelegate(
     observeThemeInteractor: ObserveThemeInteractor
 ) : ThemedActivityDelegate {
-    override val theme: LiveData<Theme> = liveData {
-        observeThemeInteractor.invoke(Unit)
-            .collect { emit(it.successOr(Theme.LIGHT)) }
-    }
+    override val theme: LiveData<Theme> = observeThemeInteractor.observe().asLiveData()
     override val currentTheme: Theme
         get() = TODO("Not yet implemented")
 

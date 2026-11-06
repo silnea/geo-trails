@@ -28,7 +28,6 @@ import android.net.Uri
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.domain.base.legacy.Result
 import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
 import com.ericafenyo.geotrails.domain.interactor.settings.SetThemeUseCase
 import com.ericafenyo.geotrails.domain.model.Theme
@@ -40,7 +39,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -60,13 +58,7 @@ class MainActivityViewModel constructor(
    * The user's currently-selected [Theme]. Defaults to [Theme.SYSTEM] until the first
    * persisted value is observed.
    */
-  val themeMode: StateFlow<Theme> = observeTheme(Unit)
-    .map { result ->
-      when (result) {
-        is Result.Success -> result.data
-        else -> Theme.SYSTEM
-      }
-    }
+  val themeMode: StateFlow<Theme> = observeTheme.observe()
     .stateIn(
       scope = viewModelScope,
       started = SharingStarted.Eagerly,

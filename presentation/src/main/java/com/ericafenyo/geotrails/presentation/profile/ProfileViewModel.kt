@@ -26,7 +26,6 @@ package com.ericafenyo.geotrails.presentation.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ericafenyo.geotrails.domain.base.legacy.Result
 import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
 import com.ericafenyo.geotrails.domain.interactor.settings.SetThemeUseCase
 import com.ericafenyo.geotrails.domain.interactor.settings.ObserveSettingsInteractor
@@ -40,7 +39,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -54,14 +52,7 @@ class ProfileViewModel constructor(
   private val _isLoading = MutableStateFlow(false)
   private val _trailStats = MutableStateFlow(Triple(0, 0.0, 0))
 
-  private val themeFlow: Flow<Theme> = observeTheme(Unit)
-    .map { result ->
-      when (result) {
-        is Result.Success -> result.data
-        else -> Theme.SYSTEM
-      }
-    }
-    .distinctUntilChanged()
+  private val themeFlow: Flow<Theme> = observeTheme.observe().distinctUntilChanged()
 
   val state: Flow<ProfileViewState> = combine(
     _isLoading,

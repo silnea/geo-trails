@@ -25,12 +25,11 @@
 package com.ericafenyo.geotrails.app.theme
 
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.liveData
-import com.ericafenyo.geotrails.domain.base.legacy.Result.Success
+import androidx.lifecycle.asLiveData
 import com.ericafenyo.geotrails.domain.interactor.settings.GetThemeInteractor
 import com.ericafenyo.geotrails.domain.interactor.settings.ObserveThemeInteractor
 import com.ericafenyo.geotrails.domain.model.Theme
-import com.ericafenyo.geotrails.domain.base.legacy.successOr
+import com.ericafenyo.geotrails.domain.base.successOr
 import kotlinx.coroutines.runBlocking
 
 interface ThemeDelegate {
@@ -49,15 +48,9 @@ class ApplicationThemeDelegate constructor(
   private val getTheme: GetThemeInteractor,
   private val observeTheme: ObserveThemeInteractor
 ) : ThemeDelegate {
-  override val theme: LiveData<Theme> = liveData {
-    observeTheme(Unit).collect {
-      emit(it.successOr(Theme.LIGHT))
-    }
-  }
+  override val theme: LiveData<Theme> = observeTheme.observe().asLiveData()
   override val currentTheme: Theme
     get() = runBlocking {
-      getTheme(Unit).let {
-        if (it is Success) it.data else Theme.LIGHT
-      }
+      getTheme().successOr(Theme.LIGHT)
     }
 }

@@ -181,5 +181,4 @@ Open items:
 
 - Sensor storage (`SensorRepository`, the accelerometer and sensor tables). The removed collector was its only writer. Decide whether geo-sense replaces it.
 - Features now share one module, so the compiler no longer stops one feature importing another. A Konsist test should enforce rule 2.
-- Two interactor base families in `domain`: `domain.base` (most interactors) and `domain.base.legacy` (theme interactors, with a `Loading` state). Unify them and delete `legacy`.
 - Konsist tests are not added yet.

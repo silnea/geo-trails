@@ -24,24 +24,24 @@
 
 package com.ericafenyo.geotrails.domain.interactor.settings
 
-import com.ericafenyo.geotrails.domain.base.legacy.Result
-import com.ericafenyo.geotrails.domain.base.legacy.FlowInteractor
+import com.ericafenyo.geotrails.domain.base.FlowInteractor
 import com.ericafenyo.geotrails.domain.model.Theme
 import com.ericafenyo.geotrails.domain.model.themeFromStorageKey
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import com.ericafenyo.geotrails.domain.repository.PreferenceStorage
 
 class ObserveThemeInteractor constructor(
   dispatcher: CoroutineDispatcher,
   private val preferenceStorage: PreferenceStorage,
-) : FlowInteractor<Unit, Theme>(dispatcher) {
+) : FlowInteractor<Theme>(dispatcher) {
 
-  override fun execute(parameters: Unit): Flow<Result<Theme>> {
-    return preferenceStorage.observableSelectedTheme.map {
-      val theme = themeFromStorageKey(it) ?: Theme.SYSTEM
-      Result.Success(theme)
-    }
+  // An unreadable preference falls back to the system theme rather than ending the stream.
+  override fun execute(): Flow<Theme> {
+    return preferenceStorage.observableSelectedTheme
+      .map { themeFromStorageKey(it) ?: Theme.SYSTEM }
+      .catch { emit(Theme.SYSTEM) }
   }
 }

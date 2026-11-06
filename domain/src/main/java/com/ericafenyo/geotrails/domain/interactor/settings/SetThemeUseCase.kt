@@ -24,7 +24,7 @@
 
 package com.ericafenyo.geotrails.domain.interactor.settings
 
-import com.ericafenyo.geotrails.domain.base.legacy.CoroutineInteractor
+import com.ericafenyo.geotrails.domain.base.ParameterizedInteractor
 import com.ericafenyo.geotrails.domain.model.Theme
 import kotlinx.coroutines.CoroutineDispatcher
 import com.ericafenyo.geotrails.domain.repository.PreferenceStorage
@@ -32,8 +32,8 @@ import com.ericafenyo.geotrails.domain.repository.PreferenceStorage
 class SetThemeUseCase constructor(
   private val preferenceStorage: PreferenceStorage,
   dispatcher: CoroutineDispatcher,
-) : CoroutineInteractor<Theme, Unit>(dispatcher) {
-  override suspend fun execute(parameters: Theme) {
-    preferenceStorage.setSelectedTheme(parameters.storageKey)
+) : ParameterizedInteractor<Theme, Unit>(dispatcher) {
+  override suspend fun execute(params: Theme) {
+    preferenceStorage.setSelectedTheme(params.storageKey)
   }
 }
