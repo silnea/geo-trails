@@ -18,6 +18,15 @@ dependencyResolutionManagement {
   }
 }
 
+// geo-sense is not published yet, so it is built from source alongside this project. Expects the
+// geo-sense repository checked out next to this one. Once it is on a Maven repository, delete this
+// block and the same dependency resolves from there unchanged.
+includeBuild("../geo-sense") {
+  dependencySubstitution {
+    substitute(module("com.silnea.geosense:geosense-android")).using(project(":android"))
+  }
+}
+
 rootProject.name = "geo-trails"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 

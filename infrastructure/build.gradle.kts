@@ -29,6 +29,7 @@ extensions.configure<LibraryExtension> {
 dependencies {
   implementation(projects.core.common)
   implementation(projects.domain)
+  implementation(libs.geosense.android)
 
   implementation(platform(libs.koin.bom))
   implementation(libs.koin.android)

@@ -26,6 +26,7 @@ package com.ericafenyo.geotrails.domain.repository
 
 import com.ericafenyo.geotrails.domain.model.TransportMode
 import com.ericafenyo.geotrails.domain.model.LiveTrail
+import com.ericafenyo.geotrails.domain.model.RecordedPosition
 import com.ericafenyo.geotrails.domain.model.RoutePoint
 import kotlinx.coroutines.flow.Flow
 
@@ -57,6 +58,9 @@ interface TripRepository {
 
   /** Returns the trip with the given id, or null if it does not exist. */
   suspend fun getTrip(tripId: String): LiveTrail?
+
+  /** Appends one recorded position to the trip's route. */
+  suspend fun addPosition(tripId: String, position: RecordedPosition)
 
   /** Returns the recorded positions of the trip, oldest first. */
   suspend fun getRoute(tripId: String): List<RoutePoint>

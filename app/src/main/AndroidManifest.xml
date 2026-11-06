@@ -13,6 +13,19 @@
 
   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
+  <!--
+    geo-sense declares these for its automatic collector. Geo Trails only records manually, with
+    the app in the foreground when recording starts, so neither is needed — and background
+    location triggers a Google Play policy review. Remove these lines when automatic mode is on.
+  -->
+  <uses-permission
+      android:name="android.permission.ACCESS_BACKGROUND_LOCATION"
+      tools:node="remove" />
+
+  <uses-permission
+      android:name="android.permission.ACTIVITY_RECOGNITION"
+      tools:node="remove" />
+
 
   <uses-feature
       android:name="android.hardware.camera"

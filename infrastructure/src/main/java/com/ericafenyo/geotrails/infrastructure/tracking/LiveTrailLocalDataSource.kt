@@ -24,7 +24,9 @@
 
 package com.ericafenyo.geotrails.infrastructure.tracking
 
+import com.ericafenyo.geotrails.domain.model.RecordedPosition
 import com.ericafenyo.geotrails.infrastructure.tracking.local.GpsReadingDao
+import com.ericafenyo.geotrails.infrastructure.tracking.local.GpsReadingEntity
 import com.ericafenyo.geotrails.infrastructure.tracking.local.PauseEventDao
 import com.ericafenyo.geotrails.infrastructure.tracking.local.LiveTrailDao
 import com.ericafenyo.geotrails.infrastructure.tracking.local.PauseEventEntity
@@ -50,6 +52,20 @@ class LiveTrailLocalDataSource(
   suspend fun getById(id: String): LiveTrailEntity? = dao.getById(id)
 
   suspend fun getTrip(id: String): LiveTrail? = dao.getById(id)?.toDomain()
+
+  suspend fun insertPosition(tripId: String, position: RecordedPosition) = gpsReadingDao.insert(
+    GpsReadingEntity(
+      tripId = tripId,
+      timestamp = position.timestampMillis,
+      latitude = position.latitude,
+      longitude = position.longitude,
+      accuracy = position.accuracyMetres,
+      speed = position.speedMetresPerSecond ?: 0f,
+      speedAccuracy = null,
+      bearing = position.bearingDegrees ?: 0f,
+      altitude = position.altitudeMetres,
+    )
+  )
 
   suspend fun getRoute(tripId: String): List<RoutePoint> =
     gpsReadingDao.getByTripId(tripId).map { RoutePoint(it.latitude, it.longitude, it.altitude) }

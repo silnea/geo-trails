@@ -42,6 +42,7 @@ import com.ericafenyo.geotrails.domain.interactor.tracking.ObserveActiveTripInte
 import com.ericafenyo.geotrails.domain.interactor.tracking.ObserveElapsedTimeInteractor
 import com.ericafenyo.geotrails.domain.interactor.tracking.StartTripInteractor
 import com.ericafenyo.geotrails.domain.interactor.tracking.StopTripInteractor
+import com.ericafenyo.geotrails.domain.interactor.tracking.TrailRecordingSession
 import com.ericafenyo.geotrails.domain.interactor.user.AddUserInteractor
 import com.ericafenyo.geotrails.domain.model.Credentials
 import com.ericafenyo.geotrails.domain.model.UserAuthenticationStatus
@@ -68,4 +69,5 @@ val domainModule = module {
   factory { LabelTripInteractor(get(), get(named("io"))) }
   single { ObserveActiveTripInteractor(get(), get(named("io"))) }
   single { ObserveElapsedTimeInteractor(get(), get(named("io"))) }
+  single { TrailRecordingSession(get(), get(), get()) }
 }

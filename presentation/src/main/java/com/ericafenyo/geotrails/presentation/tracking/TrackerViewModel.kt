@@ -28,10 +28,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ericafenyo.geotrails.domain.interactor.tracking.LabelTripInteractor
 import com.ericafenyo.geotrails.domain.interactor.tracking.LabelTripParams
-import com.ericafenyo.geotrails.domain.interactor.tracking.ObserveActiveTripInteractor
 import com.ericafenyo.geotrails.domain.interactor.tracking.ObserveElapsedTimeInteractor
-import com.ericafenyo.geotrails.domain.model.LiveTrail
-import com.ericafenyo.geotrails.domain.model.TripStatus
+import com.ericafenyo.geotrails.domain.interactor.tracking.TrailRecordingSession
+import com.ericafenyo.geotrails.domain.model.RecordingBlocker
+import com.ericafenyo.geotrails.domain.model.RecordingStatus
 import com.ericafenyo.geotrails.ui.Store
 import com.ericafenyo.geotrails.presentation.tracking.TrackingScreenAction.LABEL_TRIP
 import com.ericafenyo.geotrails.presentation.tracking.TrackingScreenAction.PAUSE
@@ -48,48 +48,67 @@ import kotlinx.coroutines.launch
 
 // M-2: Now implements Store<TrackerUiState, TrackingScreenAction>
 class TrackerViewModel constructor(
-  private val observeActiveTrip: ObserveActiveTripInteractor,
   private val observeElapsedTime: ObserveElapsedTimeInteractor,
   private val labelTrip: LabelTripInteractor,
+  private val session: TrailRecordingSession,
 ) : ViewModel(), Store<TrackerUiState, TrackingScreenAction> {
 
   private val _navigationEvent = Channel<TrackerNavigationEvent>(Channel.BUFFERED)
   val navigationEvent = _navigationEvent.receiveAsFlow()
 
+  // The repository only subtracts pauses once they are closed, so while paused the elapsed time
+  // would keep climbing. The screen holds the last recording value instead.
+  private var elapsedWhileRecording = 0L
+
   // Built once. A getter would hand each recomposition a new flow that restarts at Loading,
   // which tears down and recreates the map every tick.
   override val state: StateFlow<TrackerUiState> = combine(
-      observeActiveTrip.observe(),
-      observeElapsedTime.observe(),
-    ) { activeLiveTrail: LiveTrail?, elapsedMs: Long ->
-      TrackerUiState.Success(
-        isRecording = activeLiveTrail?.status == TripStatus.RECORDING,
-        // TODO(geo-sense): pause state comes from the SDK once it replaces the old tracker.
-        isPaused = false,
-        elapsedMs = elapsedMs,
-        showLabelSheet = activeLiveTrail?.status == TripStatus.COMPLETED,
-        activeTripId = activeLiveTrail?.id,
-      )
-    }.stateIn(
-      scope = viewModelScope,
-      // M-4: WhileSubscribed — stops the ticker when no UI observers are active
-      started = SharingStarted.WhileSubscribed(5_000),
-      initialValue = TrackerUiState.Loading,
+    session.status,
+    observeElapsedTime.observe(),
+  ) { status: RecordingStatus, elapsedMs: Long ->
+    val shownMs = when (status) {
+      RecordingStatus.Recording -> elapsedMs.also { elapsedWhileRecording = it }
+      RecordingStatus.Idle -> elapsedMs.also { elapsedWhileRecording = 0L }
+      RecordingStatus.Paused, is RecordingStatus.Blocked -> elapsedWhileRecording
+    }
+    TrackerUiState.Success(
+      isRecording = status == RecordingStatus.Recording,
+      // Blocked shows as paused: nothing is being recorded until the blocker clears.
+      isPaused = status == RecordingStatus.Paused || status is RecordingStatus.Blocked,
+      elapsedMs = shownMs,
+      blocker = (status as? RecordingStatus.Blocked)?.blocker,
     )
+  }.stateIn(
+    scope = viewModelScope,
+    // M-4: WhileSubscribed — stops the ticker when no UI observers are active
+    started = SharingStarted.WhileSubscribed(5_000),
+    initialValue = TrackerUiState.Loading,
+  )
 
   override fun dispatch(action: TrackingScreenAction) {
     when (action) {
-      // TODO(geo-sense): start, stop, pause and resume call the SDK once it is wired in.
-      START, STOP, PAUSE, RESUME -> Unit
+      START -> viewModelScope.launch { session.start()?.let { reportBlocker(it) } }
+      PAUSE -> viewModelScope.launch { session.pause() }
+      RESUME -> viewModelScope.launch { session.resume()?.let { reportBlocker(it) } }
+      STOP -> viewModelScope.launch {
+        session.stop()?.let { tripId -> _navigationEvent.send(TrackerNavigationEvent.EditTrail(tripId)) }
+      }
       is LABEL_TRIP -> viewModelScope.launch {
         labelTrip(LabelTripParams(tripId = action.tripId, mode = action.mode))
         _navigationEvent.send(TrackerNavigationEvent.EditTrail(action.tripId))
       }
       // M-5: OPEN_CAMERA is handled by the UI layer (Map.kt) before dispatch reaches here
       TrackingScreenAction.OPEN_CAMERA -> Unit
-      // M-5: TOGGLE_LOCK is not yet implemented — TODO on the action type itself
+      // Lock is screen-local UI state in Map.kt and never reaches here.
       TrackingScreenAction.TOGGLE_LOCK -> Unit
     }
+  }
+
+  /** Re-reads permissions and the location switch. Called when the screen resumes. */
+  fun recheck() = session.recheck()
+
+  private suspend fun reportBlocker(blocker: RecordingBlocker) {
+    _navigationEvent.send(TrackerNavigationEvent.Blocked(blocker))
   }
 }
 
@@ -101,9 +120,8 @@ sealed interface TrackerUiState {
     val isRecording: Boolean,
     val isPaused: Boolean,
     val elapsedMs: Long,
-    /** True after a trip is stopped, until the user selects a transport mode label. */
-    val showLabelSheet: Boolean,
-    val activeTripId: String?,
+    /** Why recording is interrupted, or null. */
+    val blocker: RecordingBlocker?,
   ) : TrackerUiState {
     val formattedElapsed: String
       get() {
@@ -118,4 +136,7 @@ sealed interface TrackerUiState {
 
 sealed interface TrackerNavigationEvent {
   data class EditTrail(val tripId: String) : TrackerNavigationEvent
+
+  /** Recording could not start or resume; the screen asks for what is missing. */
+  data class Blocked(val blocker: RecordingBlocker) : TrackerNavigationEvent
 }

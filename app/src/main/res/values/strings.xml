@@ -192,4 +192,8 @@
   <string name="label_challenging">Challenging</string>
   <string name="label_difficult">Difficult</string>
   <string name="label_extreme">Extreme</string>
+
+  <string name="recording_notification_channel">Trail recording</string>
+  <string name="recording_notification_title">Recording your trail</string>
+  <string name="recording_notification_text">Your location is recorded until you finish the trail.</string>
 </resources>

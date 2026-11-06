@@ -41,6 +41,10 @@ import com.ericafenyo.geotrails.infrastructure.user.userDataModule
 import com.ericafenyo.geotrails.infrastructure.photo.photoDataModule
 import com.ericafenyo.geotrails.infrastructure.tracking.trackingDataModule
 import com.ericafenyo.geotrails.infrastructure.shared.datastore.storageModule
+import com.silnea.geosense.android.GeoSense
+import com.silnea.geosense.android.GeoSenseConfig
+import com.silnea.geosense.android.NotificationConfig
+import com.silnea.geosense.data.BatchSink
 import io.sentry.android.core.SentryAndroid
 import io.sentry.android.timber.SentryTimberIntegration
 import org.koin.android.ext.koin.androidContext
@@ -52,6 +56,24 @@ class App : Application() {
 
   override fun onCreate() {
     super.onCreate()
+
+    // Before Koin: the location recorder reaches GeoSense when it is first injected. Installed
+    // here and not in an Activity, because the system can restart the process straight into the
+    // SDK's foreground service.
+    GeoSense.install(
+      context = this,
+      // Batches are discarded: Geo Trails keeps only the location fixes, in its own database.
+      // Uploading sensor data needs consent and a privacy notice first.
+      batches = BatchSink { },
+      config = GeoSenseConfig(
+        notification = NotificationConfig(
+          channelName = getString(R.string.recording_notification_channel),
+          title = getString(R.string.recording_notification_title),
+          text = getString(R.string.recording_notification_text),
+          smallIcon = R.drawable.ic_nav_map,
+        ),
+      ),
+    )
 
     startKoin {
       androidLogger()

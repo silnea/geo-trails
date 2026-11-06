@@ -28,6 +28,13 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
+import android.os.Build
+import android.widget.Toast
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.ericafenyo.geotrails.domain.model.RecordingBlocker
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -82,32 +89,60 @@ fun MapContent(
   viewModel: TrackerViewModel = koinViewModel(),
   onNavigateToEditTrail: (String) -> Unit = {},
 ) {
+  val context = LocalContext.current
+
+  // Fine location is what recording needs; notifications let the recording notice show on 13+.
+  // Once granted, the Start the user already pressed is retried rather than asked for again.
+  val locationPermissionRequest = rememberLauncherForActivityResult(
+    contract = ActivityResultContracts.RequestMultiplePermissions(),
+    onResult = { grants ->
+      if (grants[Manifest.permission.ACCESS_FINE_LOCATION] == true) {
+        viewModel.dispatch(TrackingScreenAction.START)
+      }
+    }
+  )
+
   LaunchedEffect(Unit) {
     viewModel.navigationEvent.collect { event ->
       when (event) {
         is TrackerNavigationEvent.EditTrail -> onNavigateToEditTrail(event.tripId)
+        is TrackerNavigationEvent.Blocked -> when (event.blocker) {
+          RecordingBlocker.MISSING_PERMISSION ->
+            locationPermissionRequest.launch(recordingPermissions())
+          RecordingBlocker.LOCATION_DISABLED ->
+            Toast.makeText(context, R.string.tracking_location_disabled, Toast.LENGTH_LONG).show()
+        }
       }
     }
   }
+
+  // There is no broadcast for a permission being granted in Settings, so look again whenever the
+  // screen comes back.
+  val lifecycleOwner = LocalLifecycleOwner.current
+  DisposableEffect(lifecycleOwner) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_RESUME) viewModel.recheck()
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+  }
+
   Map(viewModel)
 }
+
+private fun recordingPermissions(): Array<String> = buildList {
+  add(Manifest.permission.ACCESS_FINE_LOCATION)
+  add(Manifest.permission.ACCESS_COARSE_LOCATION)
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    add(Manifest.permission.POST_NOTIFICATIONS)
+  }
+}.toTypedArray()
 
 @Composable
 fun Map(viewModel: TrackerViewModel) {
   when (val state: TrackerUiState = viewModel.state.collectAsState().value) {
     is TrackerUiState.Loading -> LoadingState()
-    is TrackerUiState.Success -> {
-      if (state.showLabelSheet && state.activeTripId != null) {
-        TransportModeLabelSheet(
-          tripId = state.activeTripId,
-          onLabel = { tripId, mode ->
-            viewModel.dispatch(TrackingScreenAction.LABEL_TRIP(tripId, mode))
-          },
-          onDismiss = {},
-        )
-      }
-      Map(viewModel, state)
-    }
+    is TrackerUiState.Success -> Map(viewModel, state)
   }
 }
 

@@ -24,6 +24,7 @@ compile-sdk = "37"
 databinding-ktx = "6.1.0"
 dokka = "2.2.0"
 flexbox = "3.0.0"
+geosense = "0.1.0-SNAPSHOT"
 glide = "5.0.9"
 google-play-services-location = "21.4.0"
 gson = "2.14.0"
@@ -91,6 +92,7 @@ coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 databinding-ktx = { module = "com.github.wada811:DataBinding-ktx", version.ref = "databinding-ktx" }
 dokka-gradle-plugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
 flexbox = { module = "com.google.android.flexbox:flexbox", version.ref = "flexbox" }
+geosense-android = { module = "com.silnea.geosense:geosense-android", version.ref = "geosense" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
 google-play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "google-play-services-location" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }

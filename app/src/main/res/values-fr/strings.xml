@@ -161,4 +161,8 @@
     <item>@string/gender_female</item>
     <item>@string/gender_other</item>
   </string-array>
+
+  <string name="recording_notification_channel">Enregistrement de parcours</string>
+  <string name="recording_notification_title">Enregistrement de votre parcours</string>
+  <string name="recording_notification_text">Votre position est enregistrée jusqu\'à la fin du parcours.</string>
 </resources>

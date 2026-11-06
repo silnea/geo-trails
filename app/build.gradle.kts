@@ -93,6 +93,7 @@ dependencies {
   implementation(projects.core.common)
   implementation(projects.infrastructure)
   implementation(projects.presentation)
+  implementation(libs.geosense.android)
 
   testImplementation(libs.junit)
   androidTestImplementation(libs.androidx.test.ext.junit)
