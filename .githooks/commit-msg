@@ -1,0 +1,23 @@
+#!/bin/sh
+# Checks the commit message against standards/commits.md.
+# Enable once per clone: git config core.hooksPath .githooks
+
+line=$(grep -v '^#' "$1" | head -n 1)
+
+case "$line" in
+  "Merge "*|"Revert "*|"fixup! "*|"squash! "*) exit 0 ;;
+esac
+
+if ! printf '%s\n' "$line" | grep -Eq '^(feat|fix|refactor|test|docs|chore): [a-z0-9].*[^.]$'; then
+  echo "Commit message must be 'type: summary'" >&2
+  echo "  type: feat, fix, refactor, test, docs or chore" >&2
+  echo "  summary: lowercase, no full stop" >&2
+  echo "Got: $line" >&2
+  exit 1
+fi
+
+if [ ${#line} -gt 60 ]; then
+  echo "Commit message is ${#line} characters; keep it under 60." >&2
+  echo "Got: $line" >&2
+  exit 1
+fi
