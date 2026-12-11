@@ -22,3 +22,11 @@ jobs:
             echo "::error::PR title is ${#TITLE} characters; keep it under 60. Got: $TITLE"
             exit 1
           fi
+      - name: Check the branch name against standards/branches.md
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if ! printf '%s\n' "$BRANCH" | grep -Eq '^(main|develop|release/[0-9]+\.[0-9]+\.[0-9]+|(feature|bugfix|hotfix)/TK-[1-9][0-9]*-[a-z0-9]+(-[a-z0-9]+)*)$'; then
+            echo "::error::Branch must be feature|bugfix|hotfix/TK-123-short-description, release/1.2.3, main or develop. Got: $BRANCH"
+            exit 1
+          fi
